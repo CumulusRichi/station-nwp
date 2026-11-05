@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const base=path.dirname(fileURLToPath(import.meta.url)), destino=path.join(base,'dist');
 const MAX_ARCHIVOS=20000, MAX_TAMANO=25*1024*1024;
 const permitidos=[
+  /^assets\/sondeo_guias\.json$/,
   /^estadisticos\/estadisticos_fss_pp24h_(pisco|interpolado)\.csv$/,
   /^(observaciones|modelos)\/rs_(arequipa|iquitos|junin|lima|puno|trujillo)\.csv$/,
   /^estadisticos\/(obs|mod)_indices\.csv$/,/^assets\/(portada|pronosticos|mapas|validacion)-(claro|oscuro)\.(mp4|webp)$/, /^index\.html$/, /^observaciones\/(metadata|obs_(t2m|pp6h|tmax|tmin|pp24h))\.csv$/,
@@ -14,7 +15,7 @@ const permitidos=[
   /^mapas\/(departamentos|sectores_climaticos)\.geojson$/,
   /^mapas\/(prec|tmax|tmin|piscopp)_\d{8}\.tif$/,
   /^mapas\/20\d{6}(00|12)\/[^/]+\.tif$/];
-const obligatorios=['index.html','observaciones/metadata.csv','modelos/ciclos.json',
+const obligatorios=['index.html','assets/sondeo_guias.json','observaciones/metadata.csv','modelos/ciclos.json',
   'mapas/departamentos.geojson','mapas/sectores_climaticos.geojson',
   ...['t2m','pp6h','tmax','tmin','pp24h'].map(v=>`observaciones/obs_${v}.csv`)];
 
@@ -81,6 +82,7 @@ await writeFile(path.join(destino,'catalogos/mapas.json'),JSON.stringify(mapas))
 await writeFile(path.join(destino,'catalogos/estadisticos.json'),JSON.stringify(estadisticos));
 console.log(`Preparados ${archivos.length+2} archivos (${(total/1024/1024).toFixed(1)} MiB) para Cloudflare.`);
 console.log('Catálogos locales de mapas y estadísticos actualizados. No se modificaron los datos de origen.');
+
 
 
 
