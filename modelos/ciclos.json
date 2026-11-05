@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-11-05T21:24:39Z",
+  "actualizacion": "2026-11-05T21:52:27Z",
   "ciclos": {
     "2026102600": {
       "gfs": [
@@ -1048,6 +1048,27 @@
         "tmax",
         "tmin",
         "pp24h"
+      ],
+      "wrf1_cn": [
+        "pp24h",
+        "pp6h",
+        "t2m",
+        "tmax",
+        "tmin"
+      ],
+      "wrf2_cusco": [
+        "pp24h",
+        "pp6h",
+        "t2m",
+        "tmax",
+        "tmin"
+      ],
+      "wrf2_lima": [
+        "pp24h",
+        "pp6h",
+        "t2m",
+        "tmax",
+        "tmin"
       ]
     },
     "2026110412": {
@@ -1125,6 +1146,27 @@
         "tmax",
         "tmin",
         "pp24h"
+      ],
+      "wrf1_cn": [
+        "pp24h",
+        "pp6h",
+        "t2m",
+        "tmax",
+        "tmin"
+      ],
+      "wrf2_cusco": [
+        "pp24h",
+        "pp6h",
+        "t2m",
+        "tmax",
+        "tmin"
+      ],
+      "wrf2_lima": [
+        "pp24h",
+        "pp6h",
+        "t2m",
+        "tmax",
+        "tmin"
       ]
     }
   }
