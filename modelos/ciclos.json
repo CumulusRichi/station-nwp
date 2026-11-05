@@ -1,17 +1,20 @@
 {
-  "actualizacion": "2026-11-05T21:52:27Z",
+  "actualizacion": "2026-11-05T23:49:34Z",
   "ciclos": {
     "2026102600": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -23,7 +26,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -37,12 +40,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -89,13 +89,6 @@
       ]
     },
     "2026102612": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -104,6 +97,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -119,16 +119,19 @@
       ]
     },
     "2026102700": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -140,7 +143,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -154,12 +157,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -206,13 +206,6 @@
       ]
     },
     "2026102712": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -221,6 +214,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -236,16 +236,19 @@
       ]
     },
     "2026102800": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -257,7 +260,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -271,12 +274,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -323,14 +323,14 @@
       ]
     },
     "2026102812": {
-      "gfs": [
+      "eta5": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "eta5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -346,16 +346,19 @@
       ]
     },
     "2026102900": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -367,7 +370,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -381,12 +384,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -433,13 +433,6 @@
       ]
     },
     "2026102912": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -448,6 +441,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -463,16 +463,19 @@
       ]
     },
     "2026103000": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -484,7 +487,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -498,12 +501,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -550,13 +550,6 @@
       ]
     },
     "2026103012": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -565,6 +558,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -580,16 +580,19 @@
       ]
     },
     "2026103100": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -601,7 +604,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -615,6 +618,22 @@
         "tmin",
         "pp24h"
       ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026110100": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "eta22_eqm": [
         "tmax",
         "tmin",
@@ -624,17 +643,8 @@
         "tmax",
         "tmin",
         "pp24h"
-      ]
-    },
-    "2026110100": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
       ],
-      "ecmwf": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -644,16 +654,6 @@
       "wrf5": [
         "t2m",
         "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -700,13 +700,6 @@
       ]
     },
     "2026110112": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -715,6 +708,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -730,16 +730,19 @@
       ]
     },
     "2026110200": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -751,7 +754,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -765,12 +768,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -817,13 +817,6 @@
       ]
     },
     "2026110212": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -832,6 +825,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -847,16 +847,19 @@
       ]
     },
     "2026110300": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -868,7 +871,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -882,12 +885,9 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -934,13 +934,6 @@
       ]
     },
     "2026110312": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -949,6 +942,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -964,16 +964,19 @@
       ]
     },
     "2026110400": {
-      "gfs": [
+      "ecmwf": [
         "t2m",
         "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "ecmwf": [
-        "t2m",
-        "pp6h",
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
         "tmax",
         "tmin",
         "pp24h"
@@ -985,7 +988,7 @@
         "tmin",
         "pp24h"
       ],
-      "wrf5": [
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -999,12 +1002,30 @@
         "tmin",
         "pp24h"
       ],
-      "eta22_eqm": [
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
       ],
-      "eta22_scal": [
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -1048,37 +1069,9 @@
         "tmax",
         "tmin",
         "pp24h"
-      ],
-      "wrf1_cn": [
-        "pp24h",
-        "pp6h",
-        "t2m",
-        "tmax",
-        "tmin"
-      ],
-      "wrf2_cusco": [
-        "pp24h",
-        "pp6h",
-        "t2m",
-        "tmax",
-        "tmin"
-      ],
-      "wrf2_lima": [
-        "pp24h",
-        "pp6h",
-        "t2m",
-        "tmax",
-        "tmin"
       ]
     },
     "2026110412": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
         "t2m",
         "pp6h",
@@ -1087,6 +1080,13 @@
         "pp24h"
       ],
       "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
@@ -1102,35 +1102,7 @@
       ]
     },
     "2026110500": {
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
       "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
         "t2m",
         "pp6h",
         "tmax",
@@ -1147,26 +1119,54 @@
         "tmin",
         "pp24h"
       ],
-      "wrf1_cn": [
-        "pp24h",
-        "pp6h",
+      "eta5": [
         "t2m",
+        "pp6h",
         "tmax",
-        "tmin"
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
       ],
       "wrf2_cusco": [
-        "pp24h",
-        "pp6h",
         "t2m",
+        "pp6h",
         "tmax",
-        "tmin"
+        "tmin",
+        "pp24h"
       ],
       "wrf2_lima": [
-        "pp24h",
-        "pp6h",
         "t2m",
+        "pp6h",
         "tmax",
-        "tmin"
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
       ]
     }
   }
