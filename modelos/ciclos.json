@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-11-05T14:58:09Z",
+  "actualizacion": "2026-11-05T20:43:39Z",
   "ciclos": {
     "2026102600": {
       "gfs": [
@@ -1095,7 +1095,21 @@
         "tmin",
         "pp24h"
       ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
         "t2m",
         "pp6h",
         "tmax",
