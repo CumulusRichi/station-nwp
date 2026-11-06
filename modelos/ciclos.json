@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-11-05T23:49:34Z",
+  "actualizacion": "2026-11-06T04:36:58Z",
   "ciclos": {
     "2026102600": {
       "ecmwf": [
@@ -1155,6 +1155,29 @@
         "pp24h"
       ],
       "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026110512": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
