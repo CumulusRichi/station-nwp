@@ -427,7 +427,7 @@ body.hmap-activo .contenedor{width:100%;max-width:none}
 
 <style id="vistaCuatroMapas">
 #paginaMapas .cmp-vistas{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:12px 0 8px}
-#paginaMapas #cmpVistaTitulo{flex:0 0 100%;margin:0 0 2px;text-align:center}
+#paginaMapas .cmp-vistas>.cmp-etiqueta{flex:0 0 100%;margin:0 0 2px;text-align:center}
 #paginaValidacion .ventana-nota:empty{display:none}
 #paginaMapas .cmp-vistas button{font:inherit;font-size:11px;padding:7px 9px;min-height:32px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--navy);cursor:pointer}
 #paginaMapas .cmp-vistas button.activo{background:#2b4d3e;border-color:#2b4d3e;color:#fff}
@@ -479,15 +479,15 @@ body.hmap-activo .contenedor{width:100%;max-width:none}
 @media(max-width:650px){#paginaPronosticos #sondeoGrafica{height:550px}#paginaPronosticos .sondeo-leyenda{gap:8px 13px;font-size:11px}#paginaPronosticos .sondeo-tabla th,#paginaPronosticos .sondeo-tabla td{padding:5px 7px}#paginaPronosticos .sondeo-viento{font-size:12px}#paginaPronosticos .sondeo-tabla-wrap{padding:6px}#paginaPronosticos .mapa-leyenda{gap:5px}}
 </style>
 <style id="vistaVerificacionEspacial">
-/* Tercera vista: estilos limitados al visor de Mapas. */
-#paginaMapas #cmpVistas button[data-valor="fss"]{flex:0 0 auto}
-#paginaMapas #cmpVistas button:disabled{opacity:.45;cursor:not-allowed}
+/* Verificación de precipitación: estilos limitados a Mapas. */
+#paginaMapas #cmpVerificacionPP button[data-valor="fss"]{flex:0 0 auto}
+#paginaMapas #cmpVerificacionPP button:disabled{opacity:.45;cursor:not-allowed}
 #paginaMapas #cmpDisposicion.hmap-fss{overflow:auto;background:var(--surface);overscroll-behavior:contain}
 #paginaMapas .hmap-fss>:is(#cmpPaneles,#cmpSelectoresCapas,#cmpDivisor,#cmpLeyenda){display:none!important}
-#paginaMapas #cmpFss{padding:16px;min-height:100%;color:var(--ink);font-family:var(--font)}
-#paginaMapas #cmpFss[hidden]{display:none!important}
-#paginaMapas #cmpFss h2{font-size:22px;color:var(--ink);margin:0 0 4px;font-weight:700}
-#paginaMapas #cmpFss h3{font-size:14px;margin:0 0 8px;color:var(--ink)}
+#paginaMapas :is(#cmpFss,#cmpMode){padding:16px;min-height:100%;color:var(--ink);font-family:var(--font)}
+#paginaMapas :is(#cmpFss,#cmpMode)[hidden]{display:none!important}
+#paginaMapas :is(#cmpFss,#cmpMode) h2{font-size:22px;color:var(--ink);margin:0 0 4px;font-weight:700}
+#paginaMapas :is(#cmpFss,#cmpMode) h3{font-size:14px;margin:0 0 8px;color:var(--ink)}
 #paginaMapas .fss-subtitulo,#paginaMapas .fss-nota{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0 8px}
 #paginaMapas .fss-controles{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:10px 12px;border:1px solid var(--line);background:var(--accent);margin:12px 0}
 #paginaMapas .fss-control{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
@@ -497,16 +497,20 @@ body.hmap-activo .contenedor{width:100%;max-width:none}
 #paginaMapas .fss-umbrales button.activo{background:#2b4d3e;color:white;border-color:#2b4d3e}
 #paginaMapas .fss-umbrales button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #paginaMapas .fss-marco{border:1px solid var(--line);padding:12px;margin-top:12px;background:var(--surface)}
-#paginaMapas #cmpFssGrafica{width:100%;height:clamp(275px,43vh,470px);min-width:0}
+#paginaMapas :is(#cmpFssGrafica,#cmpModeGrafica){width:100%;height:clamp(275px,43vh,470px);min-width:0}
 #paginaMapas .fss-scroll{overflow-x:auto;max-width:100%}
 #paginaMapas .fss-tabla{border-collapse:collapse;width:100%;min-width:510px;font-size:12px;color:var(--ink)}
 #paginaMapas .fss-tabla th,#paginaMapas .fss-tabla td{padding:8px;border:1px solid var(--line);text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 #paginaMapas .fss-tabla thead{background:var(--accent)}
 #paginaMapas .fss-tabla th:first-child{text-align:center}
 #paginaMapas .fss-tabla small{display:block;font-size:10px;font-weight:400;color:var(--muted);margin-top:3px}
-#paginaMapas #cmpFssEstado{padding:12px;border:1px solid var(--line);background:var(--accent);font-size:13px;line-height:1.5;margin:10px 0}
-#paginaMapas #cmpFssEstado:empty{display:none}
-@media(max-width:600px){#paginaMapas #cmpFss{padding:10px}#paginaMapas #cmpFss h2{font-size:18px}#paginaMapas .fss-controles{gap:9px;padding:8px}#paginaMapas .fss-marco{padding:8px}#paginaMapas #cmpFssGrafica{height:300px}.fss-tabla th,.fss-tabla td{padding:6px!important}}
+#paginaMapas :is(#cmpFssEstado,#cmpModeEstado){padding:12px;border:1px solid var(--line);background:var(--accent);font-size:13px;line-height:1.5;margin:10px 0}
+#paginaMapas :is(#cmpFssEstado,#cmpModeEstado):empty{display:none}
+@media(max-width:600px){#paginaMapas :is(#cmpFss,#cmpMode){padding:10px}#paginaMapas :is(#cmpFss,#cmpMode) h2{font-size:18px}#paginaMapas .fss-controles{gap:9px;padding:8px}#paginaMapas .fss-marco{padding:8px}#paginaMapas :is(#cmpFssGrafica,#cmpModeGrafica){height:300px}.fss-tabla th,.fss-tabla td{padding:6px!important}}
+
+#paginaMapas #cmpMode .fss-tabla{min-width:920px}
+#paginaMapas #cmpMode .fss-tabla thead th{white-space:normal}
+#paginaMapas #cmpMode .fss-tabla th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
 </style>
 <style id="ajustesFssYMovil">.estadisticos-tabla td.mejor-valor,.fss-tabla td.mejor-valor{font-weight:700}
 @media(max-width:700px){#paginaPronosticos .r-pron-selector .selector-sondaje,#paginaPronosticos .r-pron-selector #btnResetEstacion{grid-column:1 / -1;justify-self:stretch;width:100%;min-width:0;margin-inline:0}#paginaPronosticos .r-pron-selector .selector-sondaje select{width:100%;min-width:0;box-sizing:border-box}}
@@ -881,7 +885,7 @@ function paddingPeru(m){return Math.min(48,m.getSize().y*.08);}
 function encuadrarPeru(m){const y=paddingPeru(m)/2;m.fitBounds(limites,{paddingTopLeft:[15,y],paddingBottomRight:[15,y],animate:false});}
 function limitarZoom(mapa){const minimo=Math.max(0,mapa.getBoundsZoom(L.latLngBounds(limites),false,L.point(30,paddingPeru(mapa))));mapa.setMinZoom(minimo);return minimo;}
 function ajustarVisores(){
-const fg=document.getElementById('cmpFssGrafica');if(vistaMapas==='fss'&&fg?.data&&fg.offsetWidth)Plotly.Plots.resize(fg).catch(()=>{});
+const fg=document.getElementById(vistaMapas==='mode'?'cmpModeGrafica':'cmpFssGrafica');if(esVerificacionPP()&&fg?.data&&fg.offsetWidth)Plotly.Plots.resize(fg).catch(()=>{});
 sincronizando=true;
 try{for(const {mapa} of visores.values()){if(!mapa.getContainer().offsetWidth||!mapa.getContainer().offsetHeight)continue;mapa.invalidateSize({pan:false});const minimo=limitarZoom(mapa);if(vistaCompartida)mapa.setView(vistaCompartida.centro,Math.max(minimo,vistaCompartida.zoom),{animate:false,reset:true});else encuadrarPeru(mapa);}}finally{sincronizando=false;}
 }
@@ -920,6 +924,7 @@ function vacio(contenedor,titulo,texto){contenedor.replaceChildren();const d=doc
 // Capas independientes, con idéntica cámara, recortadas mediante divisorias nativas.
 let cantidadCapas=2,cortes=[50],productos=['obs_interpolado','gfs','ecmwf','wrf5'];
 let vistaMapas='comparacion';
+function esVerificacionPP(){return vistaMapas==='fss'||vistaMapas==='mode';}
 const enLectura=new Map();
 function nombreProducto(p){return p==='obs_interpolado'?'INTERPOLADO':p==='obs_pisco'?'PISCO':nombres[p]||p;}
 function entradaProducto(p){return p.startsWith('obs_')?catalogo.find(e=>e.modelo==='observado'&&e.fecha===fecha&&e.variable===variable&&e.fuente===(p==='obs_pisco'?'pisco':'interpolado')):catalogo.find(e=>e.modelo===p&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());}
@@ -931,11 +936,11 @@ function pasaFiltroVisible(valor,v){const limite=limiteVisible(v);return limite=
 function textoFiltroVisible(){const limite=limiteVisible();return limite===null?'Mostrando todos los valores':'Mostrando valores '+(variable==='tmin'?'≤':'≥')+limite+' '+variables[variable].unidad;}
 function prepararFiltroVisible(){
 let grupo=document.getElementById('cmpFiltroVisual');if(!grupo){grupo=document.createElement('div');grupo.id='cmpFiltroVisual';grupo.innerHTML='<input id="cmpFiltroRango" type="range" min="0" step="1"><div id="cmpFiltroMarcas" aria-hidden="true"></div><output id="cmpFiltroTexto" for="cmpFiltroRango"></output>';document.getElementById('cmpVistas').before(grupo);grupo.querySelector('#cmpFiltroRango').addEventListener('input',e=>{seleccionVisible[variable]=Number(e.target.value);actualizarFiltroVisible();datosContexto();const nota=document.querySelector('#cmpLeyenda small');if(variable==='pp24h'&&nota)nota.textContent='Precipitación mínima representada: '+limiteVisible()+' mm.';if(!redibujadoVisible)redibujadoVisible=requestAnimationFrame(()=>{redibujadoVisible=0;for(const visor of visores.values())if(visor.capa)visor.capa.updateColors(visor.pintar);});});}
-grupo.hidden=vistaMapas==='fss';if(grupo.hidden)return;const rango=document.getElementById('cmpFiltroRango'),pasos=pasosVisibles[variable];rango.max=String(pasos.length-1);rango.value=String(seleccionVisible[variable]);rango.setAttribute('aria-label',variable==='pp24h'?'Precipitación mínima visible':variable==='tmin'?'Temperatura mínima: mostrar valores iguales o inferiores al límite':'Temperatura máxima: mostrar valores iguales o superiores al límite');rango.setAttribute('aria-valuetext',textoFiltroVisible());const marcas=document.getElementById('cmpFiltroMarcas');marcas.replaceChildren(...pasos.map(p=>{const s=document.createElement('span');s.textContent=p===null?'Todo':String(p);return s;}));document.getElementById('cmpFiltroTexto').textContent=textoFiltroVisible();
+grupo.hidden=esVerificacionPP();if(grupo.hidden)return;const rango=document.getElementById('cmpFiltroRango'),pasos=pasosVisibles[variable];rango.max=String(pasos.length-1);rango.value=String(seleccionVisible[variable]);rango.setAttribute('aria-label',variable==='pp24h'?'Precipitación mínima visible':variable==='tmin'?'Temperatura mínima: mostrar valores iguales o inferiores al límite':'Temperatura máxima: mostrar valores iguales o superiores al límite');rango.setAttribute('aria-valuetext',textoFiltroVisible());const marcas=document.getElementById('cmpFiltroMarcas');marcas.replaceChildren(...pasos.map(p=>{const s=document.createElement('span');s.textContent=p===null?'Todo':String(p);return s;}));document.getElementById('cmpFiltroTexto').textContent=textoFiltroVisible();
 }
 function actualizarFiltroVisible(){prepararFiltroVisible();}
 
-function datosContexto(){const destino=document.getElementById('cmpContexto');if(!destino)return;const modelo=vistaMapas==='fss'||productos.slice(0,cantidadCapas).some(p=>!p.startsWith('obs_')),lista=document.createElement('dl');const filas=[['Fecha válida',corta(fecha)],['Variable',variables[variable].nombre]];if(modelo)filas.push(['Inicialización',corta(sumar(fecha,-antelacion))+' · '+ciclo+' UTC'],['Antelación',antelacion+' '+(antelacion===1?'día':'días')]);filas.push(['Período local',variable==='pp24h'?corta(fecha)+' 07:00 → '+corta(sumar(fecha,1))+' 07:00':corta(fecha)+(variable==='tmin'?' · 01:00–11:00':' · 12:00–23:00')]);for(const [etiqueta,valor] of filas){const fila=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=etiqueta;dd.textContent=valor;fila.append(dt,dd);lista.append(fila);}destino.replaceChildren(lista);const nota=document.createElement('small');nota.textContent='Hora local de Perú.'+(variable==='pp24h'?' Precipitación mínima representada: '+(vistaMapas==='fss' ? .1 : limiteVisible('pp24h'))+' mm.':'')+' Interpolado y PISCO son productos basados en observaciones.';destino.append(nota);}
+function datosContexto(){const destino=document.getElementById('cmpContexto');if(!destino)return;const modelo=esVerificacionPP()||productos.slice(0,cantidadCapas).some(p=>!p.startsWith('obs_')),lista=document.createElement('dl');const filas=[['Fecha válida',corta(fecha)],['Variable',variables[variable].nombre]];if(modelo)filas.push(['Inicialización',corta(sumar(fecha,-antelacion))+' · '+ciclo+' UTC'],['Antelación',antelacion+' '+(antelacion===1?'día':'días')]);filas.push(['Período local',variable==='pp24h'?corta(fecha)+' 07:00 → '+corta(sumar(fecha,1))+' 07:00':corta(fecha)+(variable==='tmin'?' · 01:00–11:00':' · 12:00–23:00')]);for(const [etiqueta,valor] of filas){const fila=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=etiqueta;dd.textContent=valor;fila.append(dt,dd);lista.append(fila);}destino.replaceChildren(lista);const nota=document.createElement('small');nota.textContent=esVerificacionPP()?'Hora local de Perú. Referencia observada: PISCO.':'Hora local de Perú.'+(variable==='pp24h'?' Precipitación mínima representada: '+limiteVisible('pp24h')+' mm.':'')+' Interpolado y PISCO son productos basados en observaciones.';destino.append(nota);}
 function actualizarCortes(){if(vistaMapas==='cuatro')return;const area=document.getElementById('cmpDisposicion');area.style.setProperty('--corte-1',cortes[0]+'%');area.style.setProperty('--corte-2',(cortes[1]??100)+'%');for(let i=0;i<cantidadCapas;i++){const panel=document.getElementById('cmpCapa'+i);if(panel){const izquierda=i===0?0:cortes[i-1],derecha=i===cantidadCapas-1?0:100-cortes[i];panel.style.clipPath=`inset(0 ${derecha}% 0 ${izquierda}%)`;}}for(let i=0;i<cantidadCapas-1;i++){const b=document.getElementById('cmpMando'+i);if(!b)continue;const minimo=i===0?0:cortes[i-1]+8,maximo=i===cantidadCapas-2?100:cortes[i+1]-8;b.parentElement.style.left=cortes[i]+'%';b.setAttribute('aria-valuemin',String(Math.floor(minimo)));b.setAttribute('aria-valuemax',String(Math.ceil(maximo)));b.setAttribute('aria-valuenow',String(Math.round(cortes[i])));b.setAttribute('aria-valuetext',Math.round(cortes[i])+' % del ancho del mapa');}}
 function ponerCorte(i,valor){const minimo=i===0?0:cortes[i-1]+8,maximo=i===cantidadCapas-2?100:cortes[i+1]-8;cortes[i]=Math.max(minimo,Math.min(maximo,valor));actualizarCortes();}
 function crearMandos(){if(vistaMapas==='cuatro')return;const root=document.getElementById('cmpDivisor'),area=document.getElementById('cmpDisposicion');for(let i=0;i<cantidadCapas-1;i++){const linea=document.createElement('div');linea.className='hmap-divisor';const b=document.createElement('button');b.type='button';b.id='cmpMando'+i;b.className='hmap-mando';b.textContent='↔';b.setAttribute('role','slider');b.setAttribute('aria-label','Divisoria '+(i+1)+' entre las capas '+(i+1)+' y '+(i+2));b.setAttribute('aria-orientation','horizontal');let pulsado=false;b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();pulsado=true;b.setPointerCapture(e.pointerId);});b.addEventListener('pointermove',e=>{if(!pulsado)return;const r=area.getBoundingClientRect();if(r.width)ponerCorte(i,(e.clientX-r.left)/r.width*100);});for(const evento of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evento,()=>{pulsado=false;});b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const paso=e.shiftKey?10:2;ponerCorte(i,e.key==='Home'?0:e.key==='End'?100:cortes[i]+(e.key==='ArrowLeft'?-paso:paso));});linea.append(b);root.append(linea);}actualizarCortes();}
@@ -966,10 +971,10 @@ if(visor.capa){visor.capa.remove();visor.capa=null;}
 if(visor.consultar)mapa.off('click',visor.consultar);
 mapa.closePopup();div.parentElement.querySelector('.hmap-sin-datos')?.remove();
 if(!entrada){const n=document.createElement('div');n.className='hmap-sin-datos';n.textContent=nombreProducto(producto)+': sin datos para esta selección.';div.parentElement.append(n);return;}const raster=await leerRaster(entrada.ruta);if(!vigente())return;if(entrada.fuente==='pisco'&&Number.isFinite(raster.noDataValue))raster.noDataValue=Math.fround(raster.noDataValue);const valido=v=>v!==null&&v!==undefined&&Number.isFinite(v)&&v!==raster.noDataValue;
-const pintar=valores=>{const v=valores[0];if(!valido(v)||!pasaFiltroVisible(v,variableActual))return null;return escala.find(([a,b])=>v>=a&&v<b)?.[2]||null;};const capa=new GeoRasterLayer({georaster:raster,opacity:.88,resolution:64,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,resampleMethod:'nearest',pixelValuesToColorFn:pintar});capa.addTo(mapa);Object.assign(visores.get('panel'+i),{capa,pintar});visor.consultar=e=>{const p=Number(raster.projection)===3857?L.CRS.EPSG3857.project(e.latlng):{x:e.latlng.lng,y:e.latlng.lat},fila=Math.floor((raster.ymax-p.y)/raster.pixelHeight),col=Math.floor((p.x-raster.xmin)/raster.pixelWidth);let valor='Sin datos en esta ubicación';if(fila>=0&&fila<raster.height&&col>=0&&col<raster.width){const v=raster.values[0][fila][col];if(valido(v))valor=`<strong>${v.toFixed(variableActual==='pp24h'?2:1)} ${unidad}</strong>`;}L.popup().setLatLng(e.latlng).setContent(`<strong>${titulo} · ${variables[variableActual].nombre}</strong><br>${valor}${esObs?'':`<br>Inicialización: ${corta(entrada.inicio)} ${entrada.ciclo} UTC`}<br>Fecha válida: ${corta(entrada.fecha)}`).openOn(mapa);};mapa.on("click",visor.consultar);
+const pintar=valores=>{const v=valores[0];if(!valido(v)||!pasaFiltroVisible(v,variableActual))return null;return escala.find(([a,b])=>v>=a&&v<b)?.[2]||null;};const capa=new GeoRasterLayer({georaster:raster,opacity:.88,resolution:64,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,resampleMethod:'nearest',pixelValuesToColorFn:pintar});capa.addTo(mapa);Object.assign(visores.get('panel'+i),{capa,pintar});visor.consultar=e=>{const p=Number(raster.projection)===3857?L.CRS.EPSG3857.project(e.latlng):{x:e.latlng.lng,y:e.latlng.lat},fila=Math.floor((raster.ymax-p.y)/raster.pixelHeight),col=Math.floor((p.x-raster.xmin)/raster.pixelWidth);let valor='Sin datos en esta ubicación';if(fila>=0&&fila<raster.height&&col>=0&&col<raster.width){const v=raster.values[0][fila][col];if(valido(v))valor=`<strong>${v.toFixed(variableActual==='pp24h'?2:1)} ${unidad}</strong>`;}L.popup().setLatLng(e.latlng).setContent(valor).openOn(mapa);};mapa.on("click",visor.consultar);
 }catch(error){if(!vigente()||error.name==='AbortError')return;const v=visores.get('panel'+i);if(v){v.mapa.remove();visores.delete('panel'+i);}vacio(div,'No se pudo cargar '+titulo,error.message);}}
 function actualizar(foco){
-if(vistaMapas!=='fss'&&!document.getElementById('cmpDisposicion').classList.contains('hmap-fss')&&document.getElementById('cmpDisposicion').classList.contains('hmap-cuatro')===(vistaMapas==='cuatro')&&visores.size===cantidadCapas){
+if(!esVerificacionPP()&&!document.getElementById('cmpDisposicion').classList.contains('hmap-fss')&&document.getElementById('cmpDisposicion').classList.contains('hmap-cuatro')===(vistaMapas==='cuatro')&&visores.size===cantidadCapas){
   actualizarVistasFss();prepararFiltroVisible();controles();
   document.getElementById('cmpSelectoresCapas').replaceChildren();selectoresCapas();datosContexto();
   for(let i=0;i<cantidadCapas;i++)refrescarCapa(i);
@@ -977,10 +982,11 @@ if(vistaMapas!=='fss'&&!document.getElementById('cmpDisposicion').classList.cont
   document.getElementById('cmpResumen').textContent=existentes.length+' de '+Object.keys(nombres).length+' modelos disponibles';
   estado('');return;
 }
-destruir();if(vistaMapas==='fss'&&variable!=='pp24h')vistaMapas='comparacion';actualizarVistasFss();prepararFiltroVisible();const areaFss=document.getElementById('cmpDisposicion');areaFss.classList.toggle('hmap-fss',vistaMapas==='fss');const panelFss=document.getElementById('cmpFss');if(panelFss)panelFss.hidden=vistaMapas!=='fss';if(vistaMapas==='fss'){areaFss.classList.remove('hmap-cuatro');controles();datosContexto();estado('');mostrarFss(version);return;}document.getElementById('cmpDisposicion').classList.toggle('hmap-cuatro',vistaMapas==='cuatro');controles();selectoresCapas();datosContexto();const token=version,root=document.getElementById('cmpPaneles');for(let i=0;i<cantidadCapas;i++){const panel=document.createElement('article');panel.id='cmpCapa'+i;panel.className='hmap-capa';const d=document.createElement('div');d.id='cmpMapa_panel'+i;d.className='cmp-mapa';panel.append(d);root.append(panel);cargarPanel(i,entradaProducto(productos[i]),token);}crearMandos();const existentes=catalogo.filter(e=>e.modelo!=='observado'&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());document.getElementById('cmpResumen').textContent=existentes.length+' de '+Object.keys(nombres).length+' modelos disponibles';estado('');const modo=document.getElementById('cmpNumeroCapas');if(modo){modo.textContent=cantidadCapas===2?'Comparar 3 TIFF':'Comparar 2 TIFF';modo.setAttribute('aria-pressed',String(cantidadCapas===3));}if(Number.isInteger(foco))document.querySelector('#cmpSeleccionCapa'+foco+' [aria-pressed="true"]')?.focus({preventScroll:true});requestAnimationFrame(ajustarVisores);}
-// FSS precalculado: cada referencia se lee una vez y solo al seleccionarla.
-let fssPromesas=new Map(),fssUmbral=10,fssReferencia='piscopp';
-const fssUmbrales=[.1,1,5,10,25,50],fssReferencias={piscopp:{nombre:'PISCO',archivo:'estadisticos_fss_pp24h_pisco.csv'},interpolado:{nombre:'Interpolado',archivo:'estadisticos_fss_pp24h_interpolado.csv'}};
+destruir();if(esVerificacionPP()&&variable!=='pp24h')vistaMapas='comparacion';actualizarVistasFss();prepararFiltroVisible();const areaFss=document.getElementById('cmpDisposicion');areaFss.classList.toggle('hmap-fss',esVerificacionPP());const panelFss=document.getElementById('cmpFss');if(panelFss)panelFss.hidden=vistaMapas!=='fss';const panelMode=document.getElementById('cmpMode');if(panelMode)panelMode.hidden=vistaMapas!=='mode';if(esVerificacionPP()){areaFss.classList.remove('hmap-cuatro');controles();datosContexto();estado('');if(vistaMapas==='mode')mostrarMode(version);else mostrarFss(version);return;}document.getElementById('cmpDisposicion').classList.toggle('hmap-cuatro',vistaMapas==='cuatro');controles();selectoresCapas();datosContexto();const token=version,root=document.getElementById('cmpPaneles');for(let i=0;i<cantidadCapas;i++){const panel=document.createElement('article');panel.id='cmpCapa'+i;panel.className='hmap-capa';const d=document.createElement('div');d.id='cmpMapa_panel'+i;d.className='cmp-mapa';panel.append(d);root.append(panel);cargarPanel(i,entradaProducto(productos[i]),token);}crearMandos();const existentes=catalogo.filter(e=>e.modelo!=='observado'&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());document.getElementById('cmpResumen').textContent=existentes.length+' de '+Object.keys(nombres).length+' modelos disponibles';estado('');const modo=document.getElementById('cmpNumeroCapas');if(modo){modo.textContent=cantidadCapas===2?'Comparar 3 TIFF':'Comparar 2 TIFF';modo.setAttribute('aria-pressed',String(cantidadCapas===3));}if(Number.isInteger(foco))document.querySelector('#cmpSeleccionCapa'+foco+' [aria-pressed="true"]')?.focus({preventScroll:true});requestAnimationFrame(ajustarVisores);}
+// Verificación precalculada: los CSV se cargan solo al abrir cada sección.
+const fssPromesas=new Map(),fssReferencia='piscopp';
+let fssUmbral=10;
+const fssUmbrales=[.1,1,5,10,25,50],fssReferencias={piscopp:{nombre:'PISCO',archivo:'estadisticos_fss_pp24h_pisco.csv'}};
 const fssColores={gfs:'#1976d2',ecmwf:'#df3636',eta5:'#348e3b',wrf5:'#b58a00',mpas15:'#8e35b0',eta22_scal:'#8d6657',eta22_eqm:'#008a9b'};
 function fssNumero(v){return v===null||v===undefined||String(v).trim()===''?null:Number.isFinite(Number(v))?Number(v):null;}
 function fssFiltrar(filas,f,inicio,u,referencia){return filas.filter(r=>r.observado===referencia&&r.variable==='pp24h'&&r.fecha_valida===f&&r.inicializacion===inicio&&fssNumero(r.umbral_mm)===u&&fssNumero(r.cobertura_minima_ventana)===.5&&fssNumero(r.antelacion_dias)===antelacion&&fssNumero(r.dia_pronostico)===antelacion+1);}
@@ -1005,21 +1011,19 @@ if(f.estado==='ok'&&(fssNumero(f.fss)===null||Number(f.fss)<0||Number(f.fss)>1||
 function prepararFss(){
 let p=document.getElementById('cmpFss');if(p)return p;
 p=document.createElement('section');p.id='cmpFss';p.hidden=true;p.setAttribute('aria-label','Fractions Skill Score de precipitación');
-p.innerHTML='<h2>Fractions Skill Score</h2><p class="fss-subtitulo" id="cmpFssContexto"></p><div class="fss-controles"><div class="fss-control"><strong>REFERENCIA</strong><div class="fss-umbrales" id="cmpFssReferencias" role="group" aria-label="Referencia observada para FSS"></div></div><div class="fss-control"><strong>UMBRAL (mm en 24 h)</strong><div class="fss-umbrales" id="cmpFssUmbrales" role="group" aria-label="Umbral de precipitación para FSS"></div></div></div><p id="cmpFssEstado" role="status" aria-live="polite"></p><div class="fss-marco" id="cmpFssMarco" hidden><h3>Concordancia según el tamaño de ventana</h3><div id="cmpFssGrafica" aria-label="FSS de cada modelo según el tamaño de ventana"></div></div><div class="fss-marco" id="cmpFssTablaMarco" hidden><h3>FSS por modelo y ventana</h3><div class="fss-scroll" id="cmpFssTabla"></div></div><p class="fss-nota" id="cmpFssSoporte"></p><p class="fss-nota">Cuanto más próximo a 1, mayor semejanza entre las áreas con lluvia que alcanza o supera el umbral. No es un porcentaje de aciertos: resume el dominio nacional evaluado. Distancias aproximadas en dirección norte–sur; — indica un resultado no disponible. La negrita señala el mayor FSS de cada columna.</p>';
+p.innerHTML='<h2>Fractions Skill Score</h2><p class="fss-subtitulo" id="cmpFssContexto"></p><p class="fss-nota">Referencia: PISCO. Cada simulación se compara con la precipitación observada de PISCO.</p><div class="fss-controles"><div class="fss-control"><strong>UMBRAL (mm en 24 h)</strong><div class="fss-umbrales" id="cmpFssUmbrales" role="group" aria-label="Umbral de precipitación para FSS"></div></div></div><p id="cmpFssEstado" role="status" aria-live="polite"></p><div class="fss-marco" id="cmpFssMarco" hidden><h3>Concordancia según el tamaño de ventana</h3><div id="cmpFssGrafica" aria-label="FSS de cada modelo según el tamaño de ventana"></div></div><div class="fss-marco" id="cmpFssTablaMarco" hidden><h3>FSS por modelo y ventana</h3><div class="fss-scroll" id="cmpFssTabla"></div></div><p class="fss-nota" id="cmpFssSoporte"></p><p class="fss-nota">En cada ventana se calcula qué fracción de las celdas alcanza o supera el umbral, tanto en el modelo como en PISCO. El FSS resume la semejanza entre esas fracciones en el dominio evaluado: 1 indica coincidencia y 0, ausencia de concordancia. No es un porcentaje de aciertos ni mide por sí solo el error en milímetros. Una ventana mayor permite examinar la lluvia a una escala más amplia y tolera más desplazamiento; compare modelos con el mismo umbral y ventana. Los kilómetros son aproximados en dirección norte–sur. — significa resultado no disponible o no definido, no cero. La negrita señala el mayor FSS de cada columna.</p>';
 document.getElementById('cmpDisposicion').append(p);
-for(const [clave,config]of Object.entries(fssReferencias).reverse())document.getElementById('cmpFssReferencias').append(boton(config.nombre,clave,clave===fssReferencia,()=>{fssReferencia=clave;actualizar();}));
 for(const u of fssUmbrales)document.getElementById('cmpFssUmbrales').append(boton(String(u),String(u),u===fssUmbral,()=>{fssUmbral=u;actualizar();}));
 return p;
 }
 function actualizarVistasFss(){
-for(const b of document.querySelectorAll('#cmpVistas button')){const activo=b.dataset.valor===vistaMapas;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));if(b.dataset.valor==='fss'){b.disabled=variable!=='pp24h';b.title=b.disabled?'Disponible para precipitación acumulada en 24 horas':'Fractions Skill Score';}}
+for(const b of document.querySelectorAll('#cmpVistas button, #cmpVerificacionPP button')){const activo=b.dataset.valor===vistaMapas;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));if(['fss','mode'].includes(b.dataset.valor)){b.disabled=variable!=='pp24h';b.title=b.disabled?'Disponible para precipitación acumulada en 24 horas':b.dataset.valor==='mode'?'Verificación por objetos de lluvia':'Fractions Skill Score';}}
 }
 async function mostrarFss(token){
 const f=fecha,inicio=inicializacion(),u=fssUmbral,referencia=fssReferencia,nombreRef=fssReferencias[referencia].nombre,panel=prepararFss();panel.hidden=false;
 const aviso=document.getElementById('cmpFssEstado'),marco=document.getElementById('cmpFssMarco'),tablaMarco=document.getElementById('cmpFssTablaMarco');
 marco.hidden=true;tablaMarco.hidden=true;document.getElementById('cmpFssSoporte').textContent='';
 document.getElementById('cmpFssContexto').textContent='Precipitación acumulada en 24 horas · Fecha válida '+corta(f)+' · Inicialización '+corta(sumar(f,-antelacion))+' '+ciclo+' UTC · Dominio nacional';
-for(const b of document.querySelectorAll('#cmpFssReferencias button')){const activo=b.dataset.valor===referencia;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));}
 for(const b of document.querySelectorAll('#cmpFssUmbrales button')){const activo=Number(b.dataset.valor)===u;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));}
 aviso.textContent='Cargando resultados FSS…';
 try{
@@ -1043,20 +1047,136 @@ if(valores.some(v=>v!==null)){trazas.push({x:ventanas,y:valores,name:nombre,lege
 }
 vmDestacarMejores(tabla);document.getElementById('cmpFssTabla').replaceChildren(tabla);marco.hidden=false;tablaMarco.hidden=false;
 const n=fssNumero(ref.n_celdas_comunes),porcentaje=fssNumero(ref.porcentaje_celdas_observado_evaluables??ref.porcentaje_celdas_pisco_evaluables);
-document.getElementById('cmpFssSoporte').textContent='Se usan celdas con datos en '+nombreRef+' y en todos los campos comparados. Cada ventana necesita datos válidos en al menos la mitad de sus celdas. '+(n===null?'':'Área evaluada: '+n.toLocaleString('es-PE')+' celdas'+(porcentaje===null?'':' ('+porcentaje.toFixed(1)+' % de las celdas válidas de '+nombreRef+')')+'.');
+document.getElementById('cmpFssSoporte').textContent='Se evalúa la máscara común: celdas con datos válidos en '+nombreRef+' y en todos los campos incluidos en la comparación. Los faltantes no se consideran lluvia cero. Para calcular una fracción, al menos la mitad de las celdas de la ventana debe tener datos válidos. '+(n===null?'':'Área evaluada: '+n.toLocaleString('es-PE')+' celdas'+(porcentaje===null?'':' ('+porcentaje.toFixed(1)+' % de las celdas válidas de '+nombreRef+')')+'.');
 const margen=(ventanas.at(-1)-ventanas[0])*.03||.4;
 await Plotly.react('cmpFssGrafica',trazas,{margin:{l:52,r:14,t:10,b:90},font:{size:12},xaxis:{title:{text:'Tamaño de ventana (celdas)'},tickmode:'array',tickvals:ventanas,ticktext:ventanas.map(w=>w+'×'+w),range:[ventanas[0]-margen,ventanas.at(-1)+margen],fixedrange:true},yaxis:{title:{text:'FSS'},range:[0,1],dtick:.2,fixedrange:true},legend:{orientation:'h',x:.5,xanchor:'center',y:-.25,yanchor:'top',font:{size:12},groupclick:'togglegroup'},hovermode:'closest',uirevision:f+'|'+inicio+'|'+u+'|'+referencia},{responsive:true,displayModeBar:false,displaylogo:false});
 }catch(e){if(token!==version||vistaMapas!=='fss')return;marco.hidden=true;tablaMarco.hidden=true;aviso.textContent=e.message;document.getElementById('cmpResumen').textContent='FSS no disponible';}
 }
 
+// MODE: una fila por modelo, inicialización, horizonte, umbral y radio.
+const modePromesas=new Map();
+let modeUmbral=10,modeRadio=22.239;
+const modeResumenCampos=[
+'n_objetos_modelo_sin_asociar','n_objetos_observado_sin_asociar',
+'area_objetos_modelo_km2_nominal','area_objetos_observado_km2_nominal',
+'intensidad_media_objetos_modelo_mm','intensidad_media_objetos_observado_mm',
+'distancia_centroides_grupos_media_km_nominal','distancia_centroides_grupos_max_km_nominal','iou_grupos'];
+function modeFiltrar(filas,f,inicio,u){
+return filas.filter(r=>r.observado==='piscopp'&&r.variable==='pp24h'&&r.fecha_valida===f&&r.inicializacion===inicio&&fssNumero(r.umbral_mm)===u&&fssNumero(r.antelacion_dias)===antelacion&&fssNumero(r.dia_pronostico)===antelacion+1);
+}
+async function cargarMode(){
+const ruta='estadisticos/estadisticos_mode_pp24h_pisco.csv';
+if(!modePromesas.has(ruta)){
+const promesa=(async()=>{
+const respuesta=await fetch(ruta,{cache:'no-cache'});
+if(!respuesta.ok)throw new Error(respuesta.status===404?'El resumen MODE todavía no está publicado.':'No se pudo leer MODE (HTTP '+respuesta.status+').');
+const texto=await respuesta.text();if(/^\s*</.test(texto))throw new Error('Se recibió una página HTML en lugar del CSV de MODE.');
+const p=Papa.parse(texto,{header:true,skipEmptyLines:'greedy',transformHeader:h=>h.replace(/^\uFEFF/,'').trim()});
+if(p.errors.length)throw new Error('CSV de MODE no válido: '+p.errors[0].message);
+const requeridos=['observado','variable','fecha_valida','inicializacion','ciclo_utc','antelacion_dias','dia_pronostico','modelo','umbral_mm','radio_objetivo_km','radio_real_km_nominal','n_celdas_comunes','firma_grilla','firma_mascara','estado','estado_resumen','n_objetos_modelo','n_objetos_observado','n_grupos_asociados',...modeResumenCampos];
+if(requeridos.some(k=>!p.meta.fields.includes(k)))throw new Error('El CSV de MODE no contiene el resumen de objetos, intensidades y grupos esperado.');
+const claves=new Set();
+for(const r of p.data){
+if(r.observado!=='piscopp'||r.variable!=='pp24h')continue;
+const clave=[r.fecha_valida,r.inicializacion,r.modelo,r.umbral_mm,r.radio_objetivo_km].join('|');
+if(claves.has(clave))throw new Error('El CSV de MODE contiene resultados duplicados.');claves.add(clave);
+if(r.inicializacion.slice(8)!==r.ciclo_utc)throw new Error('Ciclo e inicialización no coinciden en MODE.');
+if(r.estado==='ok'){
+for(const k of ['radio_objetivo_km','radio_real_km_nominal','n_objetos_modelo','n_objetos_observado','n_grupos_asociados'])if(fssNumero(r[k])===null||Number(r[k])<0)throw new Error('Hay resultados MODE sin radio o conteos válidos.');
+const iou=fssNumero(r.iou_grupos);if(iou!==null&&(iou<0||iou>1))throw new Error('Hay una superposición MODE fuera del intervalo 0–1.');
+}
+}return p.data;
+})().catch(error=>{modePromesas.delete(ruta);throw error;});
+modePromesas.set(ruta,promesa);
+}return modePromesas.get(ruta);
+}
+function prepararMode(){
+let p=document.getElementById('cmpMode');if(p)return p;
+p=document.createElement('section');p.id='cmpMode';p.hidden=true;p.setAttribute('aria-label','MODE de precipitación');
+p.innerHTML=`<h2>MODE · Objetos de lluvia</h2>
+<p class="fss-subtitulo" id="cmpModeContexto"></p>
+<p class="fss-nota">Referencia: PISCO. Cada simulación se compara con la precipitación observada de PISCO.</p>
+<div class="fss-controles">
+ <div class="fss-control"><strong>UMBRAL (mm en 24 h)</strong><div class="fss-umbrales" id="cmpModeUmbrales" role="group" aria-label="Umbral de precipitación para MODE"></div></div>
+ <div class="fss-control"><strong>RADIO DE SUAVIZADO</strong><div class="fss-umbrales" id="cmpModeRadios" role="group" aria-label="Radio de suavizado para MODE"></div></div>
+</div>
+<p id="cmpModeEstado" role="status" aria-live="polite"></p>
+<div class="fss-marco" id="cmpModeTablaMarco" hidden><h3 id="cmpModeTablaTitulo">Resumen por modelo</h3><p class="fss-nota">M / O = modelo / observado (PISCO). Los conteos corresponden a objetos, no a estaciones.</p><div class="fss-scroll" id="cmpModeTabla" tabindex="0" role="region" aria-label="Tabla MODE; desplazamiento horizontal disponible"></div></div>
+<div class="fss-marco" id="cmpModeMarco" hidden><h3>Superposición de grupos asociados según el suavizado</h3><div id="cmpModeGrafica" aria-label="Superposición IoU de grupos asociados según el radio de suavizado"></div></div>
+<p class="fss-nota" id="cmpModeSoporte"></p>
+<p class="fss-nota"><strong>Cómo leer MODE.</strong> Primero se suaviza el campo y se aplica el umbral para delimitar zonas conectadas de lluvia (objetos). El radio 0 conserva el campo sin suavizar; un radio mayor destaca estructuras más amplias y puede unir o eliminar objetos pequeños. El radio no es una ventana FSS ni una distancia máxima de asociación. Compare modelos con el mismo umbral y radio.</p>
+<p class="fss-nota">MODE asocia objetos por sus características espaciales y de intensidad; un grupo puede reunir varios objetos. No produce un único puntaje global. Menos desplazamiento y más superposición de los grupos asociados indican mejor correspondencia espacial; las áreas e intensidades M/O deben ser semejantes. Revise también los objetos sin asociar: la superposición no los incluye y no basta para ordenar modelos.</p>
+<p class="fss-nota">IoU = área de intersección / área de unión de los grupos asociados (0–100 %); 100 % indica superposición completa de esos grupos, no 100 % de aciertos del pronóstico. Sin grupos asociados, distancia e IoU no se definen. Las intensidades son promedios del campo original dentro de los objetos; no tienen por qué superar el umbral aplicado al campo suavizado. Áreas y distancias son aproximaciones nominales de la grilla. — indica un valor no disponible o no definido; cero se muestra como 0. La ausencia de objetos en ambos campos no se presenta como verificación perfecta.</p>`;
+document.getElementById('cmpDisposicion').append(p);
+for(const u of fssUmbrales)document.getElementById('cmpModeUmbrales').append(boton(String(u),String(u),u===modeUmbral,()=>{modeUmbral=u;actualizar();}));
+return p;
+}
+function modeFormato(valor,decimales=0){const n=fssNumero(valor);return n===null?'—':n.toLocaleString('es-PE',{minimumFractionDigits:decimales,maximumFractionDigits:decimales});}
+function modeRadioTexto(r){return r===0?'Sin suavizar':'≈ '+modeFormato(r,1)+' km';}
+function modeTabla(filas,radio){
+const tabla=document.createElement('table');tabla.className='fss-tabla';
+const columnas=[['Modelo',''],['Objetos','M / O'],['Sin asociar','M / O'],['Área de objetos','M / O · km² aprox.'],['Intensidad media','M / O · mm'],['Grupos asociados','N.º'],['Desplazamiento','Media / máximo · km aprox.'],['Superposición','IoU · %']];
+const cabecera=tabla.createTHead().insertRow();
+for(const [titulo,unidad]of columnas){const th=document.createElement('th');th.scope='col';th.textContent=titulo;if(unidad){const small=document.createElement('small');small.textContent=unidad;th.append(small);}cabecera.append(th);}
+const cuerpo=tabla.createTBody();
+for(const modelo of Object.keys(nombres)){
+const r=filas.find(r=>r.modelo===modelo&&fssNumero(r.radio_objetivo_km)===radio),ok=r?.estado==='ok',resumen=ok&&r.estado_resumen==='ok';
+const par=(a,b,decimales=0)=>resumen?modeFormato(r[a],decimales)+' / '+modeFormato(r[b],decimales):'—';
+const valores=[ok?modeFormato(r.n_objetos_modelo)+' / '+modeFormato(r.n_objetos_observado):'—',
+par('n_objetos_modelo_sin_asociar','n_objetos_observado_sin_asociar'),
+par('area_objetos_modelo_km2_nominal','area_objetos_observado_km2_nominal'),
+par('intensidad_media_objetos_modelo_mm','intensidad_media_objetos_observado_mm',2),
+ok?modeFormato(r.n_grupos_asociados):'—',
+par('distancia_centroides_grupos_media_km_nominal','distancia_centroides_grupos_max_km_nominal',1),
+resumen&&fssNumero(r.iou_grupos)!==null?modeFormato(Number(r.iou_grupos)*100,1):'—'];
+const fila=cuerpo.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=modelo==='ecmwf'?'ECMWF':nombres[modelo];fila.append(th);
+for(const valor of valores){const td=fila.insertCell();td.textContent=valor;if(valor==='—')td.title=r?.detalle_resumen||r?.detalle||r?.estado||'Modelo no disponible para esta selección';}
+}return tabla;
+}
+async function mostrarMode(token){
+const f=fecha,inicio=inicializacion(),u=modeUmbral,panel=prepararMode();panel.hidden=false;
+const aviso=document.getElementById('cmpModeEstado'),marco=document.getElementById('cmpModeMarco'),tablaMarco=document.getElementById('cmpModeTablaMarco');
+marco.hidden=true;tablaMarco.hidden=true;document.getElementById('cmpModeSoporte').textContent='';
+document.getElementById('cmpModeRadios').replaceChildren();
+document.getElementById('cmpModeContexto').textContent='Precipitación acumulada en 24 horas · Fecha válida '+corta(f)+' · Inicialización '+corta(sumar(f,-antelacion))+' '+ciclo+' UTC · Dominio nacional';
+for(const b of document.querySelectorAll('#cmpModeUmbrales button')){const activo=Number(b.dataset.valor)===u;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));}
+aviso.textContent='Cargando resultados MODE…';
+try{
+const todas=await cargarMode();if(token!==version||vistaMapas!=='mode')return;
+const filas=modeFiltrar(todas,f,inicio,u),validas=filas.filter(r=>r.estado==='ok'&&Object.hasOwn(nombres,r.modelo));
+const radios=[...new Set(filas.map(r=>fssNumero(r.radio_objetivo_km)).filter(r=>r!==null&&r>=0))].sort((a,b)=>a-b);
+if(radios.length&&!radios.includes(modeRadio))modeRadio=radios.reduce((a,b)=>Math.abs(b-modeRadio)<Math.abs(a-modeRadio)?b:a);
+for(const radio of radios)document.getElementById('cmpModeRadios').append(boton(modeRadioTexto(radio),String(radio),radio===modeRadio,()=>{modeRadio=radio;actualizar();}));
+const seleccion=validas.filter(r=>Number(r.radio_objetivo_km)===modeRadio),disponibles=new Set(seleccion.map(r=>r.modelo));
+document.getElementById('cmpResumen').textContent=disponibles.size+' de '+Object.keys(nombres).length+' modelos con MODE disponible';
+if(!validas.length){aviso.textContent=filas.some(r=>r.estado==='sin_insumo_fss'&&/PISCO|observado/i.test(r.detalle))?'Sin PISCO disponible para verificar esta fecha. No se asignan resultados cero.':filas.length?'MODE no disponible para esta selección: '+[...new Set(filas.map(r=>r.detalle||r.estado))].join(' · '):'Sin resultados MODE para esta fecha, inicialización y ciclo.';return;}
+if(new Set(validas.map(r=>r.firma_mascara)).size>1||new Set(validas.map(r=>r.firma_grilla)).size>1)throw new Error('Los modelos no comparten la misma grilla y máscara de evaluación MODE.');
+const parciales=seleccion.filter(r=>r.estado_resumen!=='ok');
+aviso.textContent='Resultados disponibles para '+disponibles.size+' modelos.'+(parciales.length?' Algunos resúmenes geométricos no están disponibles; se conservan sus conteos.':'')+' — indica un valor no disponible o no definido.';
+document.getElementById('cmpModeTablaTitulo').textContent='Resumen por modelo · Umbral '+u+' mm · '+modeRadioTexto(modeRadio);
+document.getElementById('cmpModeTabla').replaceChildren(modeTabla(filas,modeRadio));tablaMarco.hidden=false;
+const ref=seleccion[0]||validas[0];
+document.getElementById('cmpModeSoporte').textContent='Se usan las celdas comunes de PISCO y los campos comparados, con la misma máscara preparada para FSS. Los faltantes no se sustituyen por lluvia cero. Área evaluable: '+modeFormato(ref.n_celdas_comunes)+' celdas. Grilla nominal: ≈ '+modeFormato(ref.resolucion_km_nominal,1)+' km; radio aplicado: '+modeFormato(ref.radio_real_km_nominal,1)+' km. Las áreas, intensidades y geometrías resumidas se limitan a esta máscara. Asociación configurada con interés mínimo '+modeFormato(ref.interes_minimo,2)+' (no es una probabilidad de acierto).';
+const trazas=[];
+for(const m of Object.keys(nombres)){
+const valores=radios.map(radio=>{const r=validas.find(r=>r.modelo===m&&Number(r.radio_objetivo_km)===radio);return r?.estado_resumen==='ok'&&fssNumero(r.iou_grupos)!==null?Number(r.iou_grupos)*100:null;});
+if(valores.some(v=>v!==null))trazas.push({x:radios,y:valores,name:m==='ecmwf'?'ECMWF':nombres[m],type:'scatter',mode:'lines+markers',connectgaps:false,line:{color:fssColores[m],width:2},marker:{size:6},hovertemplate:'<b>%{fullData.name}</b><br>Radio: %{x:.1f} km<br>IoU de grupos asociados: %{y:.1f} %<extra></extra>'});
+}
+if(trazas.length){marco.hidden=false;await Plotly.react('cmpModeGrafica',trazas,{margin:{l:60,r:14,t:10,b:90},font:{size:12},xaxis:{title:{text:'Radio de suavizado (km nominales)'},tickmode:'array',tickvals:radios,ticktext:radios.map(r=>r===0?'0':r.toFixed(1)),fixedrange:true},yaxis:{title:{text:'IoU de grupos asociados (%)'},range:[0,100],dtick:20,fixedrange:true},legend:{orientation:'h',x:.5,xanchor:'center',y:-.25,yanchor:'top',font:{size:12}},hovermode:'closest',uirevision:f+'|'+inicio+'|'+u},{responsive:true,displayModeBar:false,displaylogo:false});}
+}catch(error){if(token!==version||vistaMapas!=='mode')return;marco.hidden=true;tablaMarco.hidden=true;aviso.textContent=error.message;document.getElementById('cmpResumen').textContent='MODE no disponible';}
+}
+
 let fechaInicialElegida=false;
 function elegirFechaInicial(){if(fechaInicialElegida)return;fechaInicialElegida=true;const actual=hoy(),primera=sumar(actual,-3),fechas=catalogo.filter(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha>=primera&&e.fecha<=actual).map(e=>e.fecha).sort();if(!fechas.length)return;fecha=fechas.at(-1);productos[0]=catalogo.some(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha===fecha&&e.fuente==='interpolado')?'obs_interpolado':'obs_pisco';productos[1]='gfs';}
-async function refrescar(){fssPromesas.clear();const b=document.getElementById('cmpRefrescar');b.disabled=true;destruir();estado('Consultando mapas disponibles…');try{await listado();elegirFechaInicial();cache.clear();actualizar();}catch(error){catalogo=[];actualizar();estado(error.message,true);}finally{b.disabled=false;}}
+async function refrescar(){fssPromesas.clear();modePromesas.clear();const b=document.getElementById('cmpRefrescar');b.disabled=true;destruir();estado('Consultando mapas disponibles…');try{await listado();elegirFechaInicial();cache.clear();actualizar();}catch(error){catalogo=[];actualizar();estado(error.message,true);}finally{b.disabled=false;}}
 function abrir(){if(pagina.hidden)return;if(!iniciado){iniciado=true;fecha=hoy();controles();refrescar();}else requestAnimationFrame(ajustarVisores);}
-const vistas=document.createElement('div');vistas.id='cmpVistas';vistas.className='cmp-vistas';vistas.setAttribute('role','group');vistas.setAttribute('aria-label','Vista de mapas');
-const tituloVista=document.createElement('span');tituloVista.id='cmpVistaTitulo';tituloVista.className='cmp-etiqueta';tituloVista.textContent='VISTA';vistas.setAttribute('aria-labelledby',tituloVista.id);vistas.append(tituloVista);
-for(const [valor,texto] of [['comparacion','Comparación'],['cuatro','Múltiple'],['fss','FSS']]){const b=boton(texto,valor,valor===vistaMapas,()=>{if(vistaMapas===valor)return;vistaMapas=valor;cantidadCapas=valor==='cuatro'?4:2;for(const otro of vistas.querySelectorAll('button')){const activo=otro.dataset.valor===valor;otro.classList.toggle('activo',activo);otro.setAttribute('aria-pressed',String(activo));}actualizar();});vistas.append(b);}
-document.getElementById('cmpContexto').after(vistas);prepararFiltroVisible();
+function crearGrupoVistas(id,titulo,opciones){
+const grupo=document.createElement('div');grupo.id=id;grupo.className='cmp-vistas';grupo.setAttribute('role','group');
+const etiqueta=document.createElement('span');etiqueta.id=id+'Titulo';etiqueta.className='cmp-etiqueta';etiqueta.textContent=titulo;grupo.setAttribute('aria-labelledby',etiqueta.id);grupo.append(etiqueta);
+for(const [valor,texto]of opciones)grupo.append(boton(texto,valor,valor===vistaMapas,()=>{if(vistaMapas===valor)return;vistaMapas=valor;if(valor==='comparacion'||valor==='cuatro')cantidadCapas=valor==='cuatro'?4:2;actualizar();}));
+return grupo;
+}
+document.getElementById('cmpContexto').after(crearGrupoVistas('cmpVistas','VISTA',[['comparacion','Comparación'],['cuatro','Múltiple']]),crearGrupoVistas('cmpVerificacionPP','VERIFICACIÓN PP',[['fss','FSS'],['mode','MODE']]));prepararFiltroVisible();
 window.vmComparador={ajustar:ajustarVisores,encuadrar(){vistaCompartida=null;ajustarVisores();},};
 document.getElementById('cmpRefrescar').addEventListener('click',refrescar);new MutationObserver(()=>requestAnimationFrame(abrir)).observe(pagina,{attributes:true,attributeFilter:['hidden']});window.addEventListener('hashchange',()=>requestAnimationFrame(abrir));window.addEventListener('DOMContentLoaded',abrir,{once:true});requestAnimationFrame(abrir);
 
@@ -2386,7 +2506,7 @@ const mapa=root.querySelector('.panel-mapa'),ubicacion=crear('div','s-val-ubicac
 barra.remove();function seleccionActiva(){const nombre=document.querySelector('[data-val-tab][aria-selected="true"]').dataset.valTab;for(const [n,p] of paneles)p.hidden=n!==nombre;filasCiclo.get(nombre).append(ciclo);ubicaciones.get(nombre).append(filaSeleccion);}
 seleccionActiva();validacion.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){seleccionActiva();requestAnimationFrame(ajustar);}});
 // Visor de dos TIFF, sin barra superior ni acciones adicionales.
-const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVistas'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
+const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVistas'),$('cmpVerificacionPP'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
 let raf=0;const tamanos=new WeakMap();
 function ajustar(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--hmap-top',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');for(const m of [mapa,valMapaObj,dep.mapa,reg.mapa])if(m){const e=m.getContainer(),w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)continue;const previo=tamanos.get(m);if(!previo||previo[0]!==w||previo[1]!==h){m.invalidateSize({pan:false});limitarMapaPeru(m);tamanos.set(m,[w,h]);}}if(!maps.hidden)window.vmComparador?.ajustar();});}
 function navegar(){document.body.classList.toggle('hmap-activo',(location.hash||'#inicio').slice(1).split('?')[0]==='mapas');ajustar();}window.addEventListener('hashchange',navegar);window.addEventListener('resize',ajustar);
@@ -2540,7 +2660,13 @@ var MODELS = [ [ "GFS", .5, "0,50°" ], [ "ECMWF", .25, "0,25°" ], [ "ETA", .3,
 var AXP = [ [ -79.4, -3 ], [ -79, -4.8 ], [ -78.2, -7 ], [ -77.4, -9.5 ], [ -76.3, -11.5 ], [ -75, -13 ], [ -73.5, -14.5 ], [ -71.8, -15.5 ], [ -70.3, -16.5 ], [ -69.5, -17.8 ] ];
 function axL(lat) { if (lat >= AXP[0][1]) return AXP[0][0]; for (var i = 0; i < AXP.length - 1; i++) { var a = AXP[i], b = AXP[i + 1]; if (lat <= a[1] && lat >= b[1]) return mx(a[0], b[0], (a[1] - lat) / (a[1] - b[1])); } return AXP[AXP.length - 1][0]; }
 function segD(px, py, a, b) { var dx = b[0] - a[0], dy = b[1] - a[1], t = cl(((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy), 0, 1); return M.sqrt(sq(px - a[0] - t * dx) + sq(py - a[1] - t * dy)); }
-function inP(x, y) { for (var r = 0; r < RINGS.length; r++) { var P = RINGS[r], c2 = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) { var a = P[i], b = P[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c2 = !c2; } if (c2) return true; } return false; }
+var windSeeds = [];
+function prepareWindSeeds() {
+  windSeeds = []; if (!CLIPP) return;
+  var hit = document.createElement("canvas").getContext("2d");
+  for (var lat = GA0; lat < GA1; lat += .18) for (var lon = GL0; lon < GL1; lon += .18)
+    if (hit.isPointInPath(CLIPP, X(lon), Y(lat))) windSeeds.push([lon, lat]);
+}
 function rdp(P, eps) {
   var n = P.length; if (n < 3) return P;
   var keep = new Uint8Array(n), st = [ [ 0, n - 1 ] ], i; keep[0] = keep[n - 1] = 1;
@@ -2587,7 +2713,10 @@ function wnd(lon, lat, t) {
   u = u * bl + 2.2 * M.sin(lat * .9 + t * .4 + lon * .5) - 2.5 * M.exp(-sq((lon + 72) / 2) - sq((lat + 9) / 5));
   v = v * bl + 1.8 * M.cos(lon * .8 - t * .35 + lat * .4); WU = u; WV = v;
 }
-function spawn(p) { for (var k = 0; k < 10; k++) { plon[p] = GL0 + M.random() * GW; plat[p] = GA0 + M.random() * GH; if (inP(plon[p], plat[p])) break; } page[p] = (M.random() * 90) | 0; }
+function spawn(p) {
+  var q = windSeeds[(M.random() * windSeeds.length) | 0] || STN[p % STN.length];
+  plon[p] = q[0]; plat[p] = q[1]; page[p] = (M.random() * 90) | 0;
+}
 function stepWind(still) {
   var cls = [ "112,152,136", "160,200,182", "214,238,228", "238,226,160" ], segs = [ [], [], [], [] ];
   for (var p = 0; p < NPT; p++) {
@@ -2602,11 +2731,12 @@ function stepWind(still) {
 }
 var SIMT = 0;
 function size() {
-  W = root.clientWidth; H = root.clientHeight; if (!W || !H) return;
+  var nw = root.clientWidth, nh = root.clientHeight; if (!nw || !nh || (c && nw === W && nh === H)) return;
+  W = nw; H = nh;
   cvs.width = M.round(W * DPR); cvs.height = M.round(H * DPR); c = cvs.getContext("2d");
   S = M.max(10, M.min((H - 70) / GH, W * .92 / (GW * .988))); K = S * .988; ox = (W - GW * K) / 2; oy = (H - GH * S) / 2;
   TC = document.createElement("canvas"); TC.width = cvs.width; TC.height = cvs.height; tx = TC.getContext("2d");
-  mkPaths(); var i;
+  mkPaths(); prepareWindSeeds(); var i;
   NPT = W < 520 ? 450 : 800; plon = new Float32Array(NPT); plat = new Float32Array(NPT); page = new Uint16Array(NPT); for (i = 0; i < NPT; i++) spawn(i);
   if (RM) for (i = 0; i < 70; i++) { SIMT = i * .1; stepWind(true); }
   draw(TT);
@@ -2667,7 +2797,7 @@ function parseObs(t) {
 }
 function loadData() {
   if (!window.fetch || !window.Path2D) return;
-  fetch("mapas/departamentos.geojson").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) { if (buildGeo(g)) { mkPaths(); for (var i = 0; i < NPT; i++) spawn(i); } }).catch(function () {});
+  fetch("mapas/departamentos.geojson").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (g) { if (buildGeo(g) && c) { mkPaths(); prepareWindSeeds(); tx.clearRect(0, 0, TC.width, TC.height); for (var i = 0; i < NPT; i++) spawn(i); if (RM) { for (i = 0; i < 70; i++) stepWind(true); draw(99); } } }).catch(function () {});
   fetch("observaciones/metadata.csv").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { var o = parseObs(t); if (o) OBS = o; }).catch(function () {});
 }
 function boot() {
@@ -2689,6 +2819,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 </script>
 </body>
 </html>
+
 
 
 

@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 const base=path.dirname(fileURLToPath(import.meta.url)), destino=path.join(base,'dist');
 const MAX_ARCHIVOS=20000, MAX_TAMANO=25*1024*1024;
 const permitidos=[
+  /^estadisticos\/estadisticos_mode_pp24h_pisco\.csv$/,
   /^assets\/sondeo_guias\.json$/,
   /^estadisticos\/estadisticos_fss_pp24h_(pisco|interpolado)\.csv$/,
   /^(observaciones|modelos)\/rs_(arequipa|iquitos|junin|lima|puno|trujillo)\.csv$/,
@@ -82,6 +83,7 @@ await writeFile(path.join(destino,'catalogos/mapas.json'),JSON.stringify(mapas))
 await writeFile(path.join(destino,'catalogos/estadisticos.json'),JSON.stringify(estadisticos));
 console.log(`Preparados ${archivos.length+2} archivos (${(total/1024/1024).toFixed(1)} MiB) para Cloudflare.`);
 console.log('Catálogos locales de mapas y estadísticos actualizados. No se modificaron los datos de origen.');
+
 
 
 
