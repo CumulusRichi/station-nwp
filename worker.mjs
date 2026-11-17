@@ -28,9 +28,42 @@ function destinoSeguro(valor, origen) {
   } catch { return '/'; }
 }
 function formulario(destino, mensaje = '', status = 200) {
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Acceso · NWP-STATION</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#eef2f6;color:#19334e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.acceso{width:min(100%,420px);padding:38px 32px;background:white;border:1px solid #d9e0e8;border-radius:16px;box-shadow:0 14px 50px #102e4810}.institucion{font-size:11px;letter-spacing:.17em;font-weight:750;color:#637b8e}h1{font-size:28px;letter-spacing:-.04em;margin:14px 0 10px}p{font-size:13px;line-height:1.65;color:#63768a;margin:0 0 24px}label{display:block;font-size:12px;font-weight:650;margin-bottom:8px}input{width:100%;padding:13px;border:1px solid #c8d4df;border-radius:7px;font:inherit;font-size:16px}input:focus{outline:2px solid #75a9be;outline-offset:2px}button{width:100%;margin-top:16px;padding:13px;background:#123653;color:white;border:0;border-radius:7px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}button:hover{background:#205574}.mensaje{color:#a33232;font-size:12px;min-height:18px;margin:12px 0 0}.pie{margin-top:24px;border-top:1px solid #e3e9ee;padding-top:16px;font-size:10px;color:#718495}@media(max-width:450px){.acceso{padding:30px 24px}}
-</style></head><body><main class="acceso"><div class="institucion">SENAMHI</div><h1>NWP-STATION</h1><p>Ingrese la contraseña de acceso para consultar la plataforma.</p><form method="post" action="/_auth/login"><input type="hidden" name="next" value="${escapar(destino)}"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required autofocus maxlength="512"><button type="submit">Ingresar</button><div class="mensaje" role="status">${escapar(mensaje)}</div></form><div class="pie">Modelos atmosféricos, observaciones y evaluación de pronósticos.</div></main></body></html>`;
+  const html = `<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Acceso · Verificación de modelos · SENAMHI</title>
+<style>
+:root{--verde:#1c362c;--verde-700:#2b4e40;--menta:#94cab1;--tinta:#222a27;--muted:#5c6d64;--linea:#dbe5df;--font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px;background:radial-gradient(ellipse at 12% 12%,#345d49 0,transparent 50%),radial-gradient(ellipse at 90% 85%,#284d3b 0,transparent 55%),#12211b;color:var(--tinta);font-family:var(--font);line-height:1.55}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#94cab108 1px,transparent 1px),linear-gradient(90deg,#94cab108 1px,transparent 1px);background-size:64px 64px}
+.acceso{position:relative;width:min(100%,460px);background:#fff;border:1px solid #547060;border-radius:6px;box-shadow:0 24px 70px #06150d55;overflow:hidden}
+.cabecera{padding:30px 34px 27px;background:linear-gradient(125deg,#1c362c,#244235);border-bottom:3px solid var(--menta);color:#fff}
+.institucion{display:flex;align-items:center;gap:16px;margin-bottom:24px}.institucion strong{font-size:19px;letter-spacing:.18em;font-weight:750}.institucion span{border-left:1px solid #547060;padding-left:16px;font-size:10px;line-height:1.5;letter-spacing:.1em;color:#bdd5c8;text-transform:uppercase}
+h1{font-size:32px;line-height:1.12;letter-spacing:-.035em;margin:0;font-weight:700}h1 span{display:block;color:var(--menta)}
+.cuerpo{padding:28px 34px 30px}.sobretitulo{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--verde-700);text-transform:uppercase}.descripcion{font-size:14px;line-height:1.65;color:var(--muted);margin:0 0 24px}
+label{display:block;font-size:13px;font-weight:650;color:var(--verde);margin-bottom:8px}
+input{width:100%;padding:13px 12px;border:1px solid #aebfb4;border-radius:2px;background:#fbfdfc;color:var(--tinta);font:inherit;font-size:16px;min-height:48px}
+input:focus{outline:2px solid #347257;outline-offset:3px;border-color:#347257}
+button{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:18px;min-height:48px;padding:12px 16px;background:var(--verde-700);color:#fff;border:1px solid var(--verde-700);border-radius:2px;font:600 14px var(--font);cursor:pointer}
+button:hover{background:var(--verde);border-color:var(--verde)}button:focus-visible{outline:2px solid #347257;outline-offset:3px}
+.mensaje{color:#a33232;font-size:13px;min-height:20px;margin:12px 0 0;line-height:1.5}
+.pie{margin-top:22px;border-top:1px solid var(--linea);padding-top:16px;font-size:11px;line-height:1.6;color:var(--muted)}
+@media(max-width:450px){body{padding:20px 16px}.cabecera{padding:26px 24px}.cuerpo{padding:24px}h1{font-size:30px}.institucion{gap:12px}.institucion span{padding-left:12px}}
+</style>
+</head>
+<body>
+<main class="acceso" aria-labelledby="tituloAcceso">
+<header class="cabecera"><div class="institucion"><strong>SENAMHI</strong><span>Modelamiento<br>atmosférico</span></div><h1 id="tituloAcceso">Verificación <span>de modelos</span></h1></header>
+<div class="cuerpo"><p class="sobretitulo">Acceso a la plataforma</p><p class="descripcion">Ingrese la contraseña para consultar los pronósticos, las observaciones y la verificación de modelos.</p>
+<form method="post" action="/_auth/login"><input type="hidden" name="next" value="${escapar(destino)}"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required autofocus maxlength="512" aria-describedby="mensajeAcceso"><button type="submit"><span>Ingresar</span><span aria-hidden="true">→</span></button><div class="mensaje" id="mensajeAcceso" role="status" aria-live="polite">${escapar(mensaje)}</div></form>
+<footer class="pie">SENAMHI · Subdirección de Cambio Climático y Modelamiento Atmosférico.</footer></div>
+</main>
+</body>
+</html>`;
   const h = headersPrivados({'Content-Type':'text/html; charset=utf-8'});
   h.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
   return new Response(html, {status, headers:h});
@@ -155,3 +188,4 @@ export default {
     }
   }
 };
+
