@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NWP Station · C5 · SENAMHI</title>
+<title>NWP Station · C6 · SENAMHI</title>
 <meta content="Pronósticos de modelos atmosféricos, observaciones de estaciones y evaluación de su desempeño. Verificación de modelos · SENAMHI." name="description"/>
 <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -1414,18 +1414,38 @@ body.analysis-full.nwp-live #paginaMapas #cmpDisposicion.c4-expanded #cmpVistaMa
 body.analysis-full.nwp-live #paginaMapas #cmpDisposicion.c4-expanded #cmpAnalisisIntegrado{height:100%!important}
 body.analysis-full .ws-map-stage{visibility:hidden!important}
 @media(max-width:800px){body .masthead .marca-texto strong{font-size:16px!important}body .masthead .marca-texto small{font-size:11px!important}}
+</style><style id="c6-layout">
+:root{--nwp-rail:0px}
+body .masthead #barraPrincipal{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(16px,2.4vw,40px)!important;width:100%;height:52px!important;min-height:0!important;padding:0 clamp(12px,1.5vw,24px)!important}
+body .masthead #barraPrincipal .nav{position:static!important;display:flex!important;align-items:center;justify-content:flex-start;flex:0 0 auto;width:auto!important;gap:clamp(4px,.6vw,12px)!important;margin:0!important}
+body .masthead #barraPrincipal .nav a{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1.1 var(--font)!important;padding:8px 9px!important;min-width:0;white-space:nowrap;border-radius:4px}
+#barraPrincipal .nav a span{font-size:17px;line-height:1}#barraPrincipal .marca-plataforma{width:auto!important;border-left:1px solid #78918466;padding-left:clamp(12px,1.6vw,26px);margin:0!important}
+body .masthead #barraPrincipal #temaApariencia{position:static!important;inset:auto!important;margin:0 0 0 auto!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:0!important;display:grid!important;place-items:center;align-self:center;font:26px/1 system-ui!important;padding:0!important}
+body #contenidoPrincipal :is(#valInfo,#infoEstacion){text-align:center!important}
+body #contenidoPrincipal .ficha-estacion{width:fit-content;max-width:100%;margin:6px auto 0;grid-template-columns:max-content minmax(0,auto);text-align:left}
+#contenidoPrincipal .ficha-estacion dt{text-align:right}
+body #contenidoPrincipal :is(#valInfo,#infoEstacion)>strong{display:block;text-align:center}
+body.nwp-live #contenidoPrincipal #paginaPronosticos .ws-tools :is(#ciclosChecks,#sondeoCiclos):not([hidden]){width:100%!important;max-width:250px!important;margin-inline:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px!important}
+body.nwp-live #contenidoPrincipal #paginaPronosticos :is(#ciclosChecks,#sondeoCiclos)>:is(label,button){margin:0!important;width:100%!important;min-width:0!important;max-width:none!important;justify-content:center}
+#btnSoloObservado,#ciclosChecks .sin-ciclos{grid-column:1/-1}
+#paginaMapas .hmap-sidebar #cmpVerificacionPP{display:flex!important;justify-content:center;gap:6px;margin:6px auto 8px}
+#paginaMapas .hmap-sidebar #cmpVerificacionPP button:disabled{opacity:.48;cursor:not-allowed}
+@media(max-width:800px){
+body .masthead #barraPrincipal{height:74px!important;display:grid!important;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:37px 37px;gap:0!important;padding:0 9px!important}
+#barraPrincipal .marca-plataforma{grid-area:1/1;border:0;padding:0}
+body .masthead #barraPrincipal #temaApariencia{grid-area:1/2;height:35px!important}
+body .masthead #barraPrincipal .nav{grid-area:2/1/3/3;width:100%!important;justify-content:space-between}
+body .masthead #barraPrincipal .nav a{padding:6px 3px!important;gap:4px;flex:1;font-size:12px!important}
+#barraPrincipal .nav a span{font-size:14px}
+}
+@media(max-width:365px){body .masthead #barraPrincipal .nav a{font-size:11px!important;padding-inline:1px!important}}
 </style></head>
 <body>
 
 
-<aside class="ws-rail" id="wsRail" aria-label="Navegación del espacio de trabajo">
-<a class="ws-rail-link" data-rail-page="inicio" href="#inicio"><span class="ws-rail-icon">⌂</span>Inicio</a>
-<a class="ws-rail-link" data-rail-page="pronosticos" href="#pronosticos"><span class="ws-rail-icon">≋</span>Pronósticos</a>
-<a class="ws-rail-link" data-rail-page="mapas" href="#mapas"><span class="ws-rail-icon">▦</span>Mapas</a>
-<a class="ws-rail-link" data-rail-page="validacion" href="#validacion"><span class="ws-rail-icon">◫</span>Verificación</a>
-</aside>
+
 <a class="saltar-contenido" href="#contenidoPrincipal">Ir al contenido</a>
-<header class="masthead"><div class="masthead-bar"><a aria-label="Verificación de modelos, inicio" class="marca-plataforma" href="#inicio"><span class="sello-senamhi">SENAMHI</span><span class="marca-separador"></span><span class="marca-texto"><strong>Verificación de modelos</strong><small>Modelos y observaciones</small></span></a><nav aria-label="Navegación principal" class="nav"><a aria-current="page" class="activo" data-seccion="inicio" href="#inicio">Inicio</a><a data-seccion="pronosticos" href="#pronosticos">Pronósticos</a><a data-seccion="mapas" href="#mapas">Mapas</a><a data-seccion="validacion" href="#validacion">Verificación</a></nav><button aria-label="Activar modo oscuro" aria-pressed="false" class="tema-control tema-boton" id="temaApariencia" type="button">☾</button></div><div class="masthead-scale"></div></header>
+<header class="masthead"><div class="masthead-bar" id="barraPrincipal"><nav aria-label="Navegación principal" class="nav"><a aria-current="page" class="activo" data-seccion="inicio" href="#inicio"><span aria-hidden="true">⌂</span>Inicio</a><a data-seccion="pronosticos" href="#pronosticos"><span aria-hidden="true">≋</span>Pronósticos</a><a data-seccion="mapas" href="#mapas"><span aria-hidden="true">▦</span>Mapas</a><a data-seccion="validacion" href="#validacion"><span aria-hidden="true">◫</span>Verificación</a></nav><a aria-label="Verificación de modelos, inicio" class="marca-plataforma" href="#inicio"><span class="sello-senamhi">SENAMHI</span><span class="marca-separador"></span><span class="marca-texto"><strong>Verificación de modelos</strong><small>Modelos y observaciones</small></span></a><button aria-label="Activar modo oscuro" aria-pressed="false" class="tema-control tema-boton" id="temaApariencia" type="button">☾</button></div><div class="masthead-scale"></div></header>
 <main class="contenedor" id="contenidoPrincipal" tabindex="-1">
 <section aria-labelledby="tituloInicio" class="pagina pagina-activa" data-pagina="inicio" id="paginaInicio"><div class="portada"><div class="portada-texto"><p class="sobretitulo">SENAMHI · MODELAMIENTO ATMOSFÉRICO</p><h1 id="tituloInicio">Verificación <span>de modelos</span></h1><p class="portada-lema">El pronóstico, frente a la observación.</p><p class="portada-descripcion">Pronósticos de modelos atmosféricos, observaciones y evaluación de su desempeño en el Perú.</p><div class="portada-modelos"><span>GFS</span><span>ECMWF</span><span>ETA</span><span>WRF</span><span>WRF LIM</span><span>WRF CN</span><span>WRF CUS</span><span>MPAS</span><span>ETA22-SCA</span><span>ETA22-EQM</span><span>WRF8 ENS</span></div></div><div class="portada-arte"><div class="sen-atmo-v3"><canvas class="sen-globe" aria-hidden="true"></canvas>
 
@@ -1758,7 +1778,8 @@ for(const b of document.querySelectorAll('#cmpVerificacionPP button')){
 function actualizarAnalisisPP(){
  const root=document.getElementById('cmpAnalisisIntegrado'),out=document.getElementById('cmpAnalisisContenido');
  if(!root||!out)return;
- root.hidden=vistaMapas!=='comparacion'||variable!=='pp24h';
+ if(vistaMapas!=='comparacion'||variable!=='pp24h')analisisPP='ninguno';
+ root.hidden=analisisPP==='ninguno';
  document.getElementById('cmpDisposicion').classList.toggle('c2-con-analisis',!root.hidden);
  if(root.hidden){analisisPP='ninguno';root.classList.remove('c2-activo');}
  actualizarVistasFss();
@@ -1935,7 +1956,7 @@ const etiqueta=document.createElement('span');etiqueta.id=id+'Titulo';etiqueta.c
 for(const [valor,texto]of opciones)grupo.append(boton(texto,valor,valor===vistaMapas,()=>{if(vistaMapas===valor)return;vistaCompartida=null;vistaMapas=valor;if(valor==='comparacion'||valor==='cuatro')cantidadCapas=valor==='cuatro'?4:2;actualizar();}));
 return grupo;
 }
-document.getElementById('cmpContexto').after(crearGrupoVistas('cmpVistas','VISTA',[['comparacion','Comparación'],['cuatro','Múltiple']]));document.getElementById('cmpAnalisisAcciones').append(crearGrupoAnalisis());prepararFiltroVisible();
+document.getElementById('cmpContexto').after(crearGrupoVistas('cmpVistas','VISTA',[['comparacion','Comparación'],['cuatro','Múltiple']]));prepararFiltroVisible();document.getElementById('cmpFiltroVisual').after(crearGrupoAnalisis());
 window.vmComparador={
  ajustar:ajustarVisores,
  encuadrar(){vistaCompartida=null;ajustarVisores();},
@@ -3290,7 +3311,7 @@ const mapa=root.querySelector('.panel-mapa'),ubicacion=crear('div','s-val-ubicac
 barra.remove();function seleccionActiva(){const nombre=document.querySelector('[data-val-tab][aria-selected="true"]').dataset.valTab;for(const [n,p] of paneles)p.hidden=n!==nombre;filasCiclo.get(nombre).append(ciclo);ubicaciones.get(nombre).append(filaSeleccion);}
 seleccionActiva();validacion.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){seleccionActiva();requestAnimationFrame(ajustar);}});
 // Visor de dos TIFF, sin barra superior ni acciones adicionales.
-const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVistas'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
+const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVerificacionPP'),$('cmpVistas'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
 let raf=0;const tamanos=new WeakMap();
 function ajustar(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--hmap-top',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');for(const m of [mapa,valMapaObj,dep.mapa,reg.mapa])if(m){const e=m.getContainer(),w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)continue;const previo=tamanos.get(m);if(!previo||previo[0]!==w||previo[1]!==h){const nacional=!previo||!m._loaded||m.getBounds().contains([[-18.6,-81.6],[.2,-68.4]]);m.invalidateSize({pan:false});if(nacional)encuadreNacional(m);else limitarMapaPeru(m);tamanos.set(m,[w,h]);}}if(!maps.hidden)window.vmComparador?.ajustar();});}
 function navegar(){document.body.classList.toggle('hmap-activo',(location.hash||'#inicio').slice(1).split('?')[0]==='mapas');ajustar();}window.addEventListener('hashchange',navegar);window.addEventListener('resize',ajustar);
@@ -3648,17 +3669,11 @@ function buildValidation(){
   workspaces.push(tab);
  }
 }
-function hydrateRail(){
- const rail=$('wsRail');if(!rail)return;
- function update(){const route=(location.hash.slice(1).split('?')[0]||'inicio');for(const a of rail.querySelectorAll('[data-rail-page]')){
-  const on=a.dataset.railPage===route;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
- }}window.addEventListener('hashchange',update);update();
-}
 const reset=$('paginaInicio');if(reset){
  const launch=create('a','ws-launch-workspace','Abrir espacio de trabajo  ↗');launch.href='#pronosticos';
  const hero=reset.querySelector('.portada-texto');if(hero)hero.append(launch);
 }
-buildForecast();buildValidation();hydrateRail();
+buildForecast();buildValidation();
 })();
 </script>
 
