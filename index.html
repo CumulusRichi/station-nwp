@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NWP Station · C3 Lienzo integrado · SENAMHI</title>
+<title>NWP Station · C4 · SENAMHI</title>
 <meta content="Pronósticos de modelos atmosféricos, observaciones de estaciones y evaluación de su desempeño. Verificación de modelos · SENAMHI." name="description"/>
 <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -1352,15 +1352,40 @@ body.nwp-live :is(button,select):focus-visible{outline:2px solid var(--blue)!imp
 }
 </style>
 
-</head>
+<style id="c4-layout">
+:root{--nwp-rail:76px}
+body.nwp-live{--c4-space:calc(100dvh - var(--nwp-head) - var(--c3-mobile-h,0px));--c3-result-height:calc(var(--c4-space) * .52)}
+body.nwp-live:has(.pagina:not([hidden]) .ws-workspace:not([hidden]) .ws-results.c4-expanded){--c3-result-height:calc(var(--c4-space) * .79)}
+.ws-results-body :is(.grafica,.val-grafica,#graficaEnsamble,#depCajas,#regCajas){height:clamp(285px,calc(var(--c3-result-height) - 92px),570px)!important;min-width:0}
+#paginaPronosticos #sondeoGrafica{height:clamp(420px,calc(var(--c3-result-height) - 90px),680px)}
+body.nwp-live .ws-results-header small{display:none}
+body.nwp-live .ws-results-header strong{font-size:13px!important}
+.c3-result-toggle{font-size:12px;min-height:28px;padding:3px 9px}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis{display:flex!important;flex-direction:column;overflow:hidden!important}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis #cmpVistaMapa{height:50%!important;min-height:0!important;flex:none}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis.c4-expanded #cmpVistaMapa{height:24%!important}
+body.nwp-live #paginaMapas #cmpAnalisisIntegrado{overflow:auto;min-height:0;flex:1}
+#cmpAnalisisAcciones{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+body.nwp-live .ws-tools [hidden]{display:none!important}
+@media(max-width:800px){:root{--nwp-rail:0px}}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content>.panel-mapa,
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content>.panel-mapa :is(#mapa,#valMapa,#depMapa,#regMapa){min-height:0!important;max-height:100%!important}
+body.nwp-live .pagina,body.nwp-live .ws-map-stage,body.nwp-live .ws-results{animation:none!important;transition:none!important}
+#paginaMapas #cmpAnalisisContenido :is(#cmpFssGrafica,#cmpModeGrafica){height:clamp(285px,38dvh,460px)!important}
+body.nwp-live #paginaMapas #cmpDisposicion.c4-expanded #cmpAnalisisContenido :is(#cmpFssGrafica,#cmpModeGrafica){height:clamp(320px,49dvh,550px)!important}
+body.nwp-live #paginaPronosticos .ws-tools #estadoVisor:not([hidden]){display:block!important;position:static!important;margin:8px 10px;font-size:12px}
+body.nwp-live #paginaPronosticos .ws-tools [hidden],body.nwp-live #paginaValidacion .ws-tools [hidden]{display:none!important}
+#paginaMapas #cmpAnalisisIntegrado .c2-analisis-cabecera{background:var(--surface)}
+#sondeoResultado:has(#sondeoGrafica[style*="visibility: hidden"])>:not(#sondeoEstado){display:none!important}
+</style></head>
 <body>
 
-<div id="nwpPersistentSurface" aria-hidden="true"><div id="nwpPersistentMap"></div><div id="nwpPersistentHint">Mapa base persistente · la información temática cambia según el módulo</div></div>
+
 <aside class="ws-rail" id="wsRail" aria-label="Navegación del espacio de trabajo">
 <a class="ws-rail-link" data-rail-page="inicio" href="#inicio"><span class="ws-rail-icon">⌂</span>Inicio</a>
-<a class="ws-rail-link" data-rail-page="pronosticos" href="#pronosticos"><span class="ws-rail-icon">≋</span>Pronóst.</a>
+<a class="ws-rail-link" data-rail-page="pronosticos" href="#pronosticos"><span class="ws-rail-icon">≋</span>Pronósticos</a>
 <a class="ws-rail-link" data-rail-page="mapas" href="#mapas"><span class="ws-rail-icon">▦</span>Mapas</a>
-<a class="ws-rail-link" data-rail-page="validacion" href="#validacion"><span class="ws-rail-icon">◫</span>Verific.</a>
+<a class="ws-rail-link" data-rail-page="validacion" href="#validacion"><span class="ws-rail-icon">◫</span>Verificación</a>
 </aside>
 <a class="saltar-contenido" href="#contenidoPrincipal">Ir al contenido</a>
 <header class="masthead"><div class="masthead-bar"><a aria-label="Verificación de modelos, inicio" class="marca-plataforma" href="#inicio"><span class="sello-senamhi">SENAMHI</span><span class="marca-separador"></span><span class="marca-texto"><strong>Verificación de modelos</strong><small>Modelos y observaciones</small></span></a><nav aria-label="Navegación principal" class="nav"><a aria-current="page" class="activo" data-seccion="inicio" href="#inicio">Inicio</a><a data-seccion="pronosticos" href="#pronosticos">Pronósticos</a><a data-seccion="mapas" href="#mapas">Mapas</a><a data-seccion="validacion" href="#validacion">Verificación</a></nav><button aria-label="Activar modo oscuro" aria-pressed="false" class="tema-control tema-boton" id="temaApariencia" type="button">☾</button></div><div class="masthead-scale"></div></header>
@@ -1546,7 +1571,7 @@ try{for(const {mapa} of visores.values())if(mapa!==origen)mapa.setView(vistaComp
 }
 function paddingPeru(m){return Math.min(48,m.getSize().y*.08);}
 function encuadrarPeru(m){const y=paddingPeru(m)/2;m.fitBounds(limites,{paddingTopLeft:[15,y],paddingBottomRight:[15,y],animate:false});}
-function limitarZoom(mapa){const minimo=Math.max(0,mapa.getBoundsZoom(L.latLngBounds(limites),false,L.point(30,paddingPeru(mapa))));mapa.setMinZoom(minimo);return minimo;}
+function limitarZoom(mapa){mapa.setMinZoom(0);const minimo=Math.max(0,mapa.getBoundsZoom(L.latLngBounds(limites),false,L.point(30,paddingPeru(mapa))));mapa.setMinZoom(minimo);return minimo;}
 function ajustarVisores(){
 const fg=document.getElementById(analisisPP==='mode'?'cmpModeGrafica':'cmpFssGrafica');if(analisisPP!=='ninguno'&&fg?.data&&fg.offsetWidth)Plotly.Plots.resize(fg).catch(()=>{});
 sincronizando=true;
@@ -1606,7 +1631,7 @@ function actualizarFiltroVisible(){prepararFiltroVisible();}
 function datosContexto(){const destino=document.getElementById('cmpContexto');if(!destino)return;const modelo=esVerificacionPP()||productos.slice(0,cantidadCapas).some(p=>!p.startsWith('obs_')),lista=document.createElement('dl');const filas=[['Fecha válida',corta(fecha)],['Variable',variables[variable].nombre]];if(modelo)filas.push(['Inicialización',corta(sumar(fecha,-antelacion))+' · '+ciclo+' UTC'],['Antelación',antelacion+' '+(antelacion===1?'día':'días')]);filas.push(['Período local',variable==='pp24h'?corta(fecha)+' 07:00 → '+corta(sumar(fecha,1))+' 07:00':corta(fecha)+(variable==='tmin'?' · 01:00–11:00':' · 12:00–23:00')]);for(const [etiqueta,valor] of filas){const fila=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=etiqueta;dd.textContent=valor;fila.append(dt,dd);lista.append(fila);}destino.replaceChildren(lista);const nota=document.createElement('small');nota.textContent=esVerificacionPP()?'Hora local de Perú. Referencia observada: PISCO.':'Hora local de Perú.'+(variable==='pp24h'?' Precipitación mínima representada: '+limiteVisible('pp24h')+' mm.':'')+' Interpolado y PISCO son productos basados en observaciones.';destino.append(nota);}
 function actualizarCortes(){if(vistaMapas==='cuatro')return;const area=document.getElementById('cmpDisposicion');area.style.setProperty('--corte-1',cortes[0]+'%');area.style.setProperty('--corte-2',(cortes[1]??100)+'%');for(let i=0;i<cantidadCapas;i++){const panel=document.getElementById('cmpCapa'+i);if(panel){const izquierda=i===0?0:cortes[i-1],derecha=i===cantidadCapas-1?0:100-cortes[i];panel.style.clipPath=`inset(0 ${derecha}% 0 ${izquierda}%)`;}}for(let i=0;i<cantidadCapas-1;i++){const b=document.getElementById('cmpMando'+i);if(!b)continue;const minimo=i===0?0:cortes[i-1]+8,maximo=i===cantidadCapas-2?100:cortes[i+1]-8;b.parentElement.style.left=cortes[i]+'%';b.setAttribute('aria-valuemin',String(Math.floor(minimo)));b.setAttribute('aria-valuemax',String(Math.ceil(maximo)));b.setAttribute('aria-valuenow',String(Math.round(cortes[i])));b.setAttribute('aria-valuetext',Math.round(cortes[i])+' % del ancho del mapa');}}
 function ponerCorte(i,valor){const minimo=i===0?0:cortes[i-1]+8,maximo=i===cantidadCapas-2?100:cortes[i+1]-8;cortes[i]=Math.max(minimo,Math.min(maximo,valor));actualizarCortes();}
-function crearMandos(){if(vistaMapas==='cuatro')return;const root=document.getElementById('cmpDivisor'),area=document.getElementById('cmpDisposicion');for(let i=0;i<cantidadCapas-1;i++){const linea=document.createElement('div');linea.className='hmap-divisor';const b=document.createElement('button');b.type='button';b.id='cmpMando'+i;b.className='hmap-mando';b.textContent='↔';b.setAttribute('role','slider');b.setAttribute('aria-label','Divisoria '+(i+1)+' entre las capas '+(i+1)+' y '+(i+2));b.setAttribute('aria-orientation','horizontal');let pulsado=false;b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();pulsado=true;b.setPointerCapture(e.pointerId);});b.addEventListener('pointermove',e=>{if(!pulsado)return;const r=area.getBoundingClientRect();if(r.width)ponerCorte(i,(e.clientX-r.left)/r.width*100);});for(const evento of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evento,()=>{pulsado=false;});b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const paso=e.shiftKey?10:2;ponerCorte(i,e.key==='Home'?0:e.key==='End'?100:cortes[i]+(e.key==='ArrowLeft'?-paso:paso));});linea.append(b);root.append(linea);}actualizarCortes();}
+function crearMandos(){if(vistaMapas==='cuatro')return;const root=document.getElementById('cmpDivisor'),area=document.getElementById('cmpVistaMapa')||document.getElementById('cmpDisposicion');for(let i=0;i<cantidadCapas-1;i++){const linea=document.createElement('div');linea.className='hmap-divisor';const b=document.createElement('button');b.type='button';b.id='cmpMando'+i;b.className='hmap-mando';b.textContent='↔';b.setAttribute('role','slider');b.setAttribute('aria-label','Divisoria '+(i+1)+' entre las capas '+(i+1)+' y '+(i+2));b.setAttribute('aria-orientation','horizontal');let pulsado=false;b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();pulsado=true;b.setPointerCapture(e.pointerId);});b.addEventListener('pointermove',e=>{if(!pulsado)return;const r=area.getBoundingClientRect();if(r.width)ponerCorte(i,(e.clientX-r.left)/r.width*100);});for(const evento of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(evento,()=>{pulsado=false;});b.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const paso=e.shiftKey?10:2;ponerCorte(i,e.key==='Home'?0:e.key==='End'?100:cortes[i]+(e.key==='ArrowLeft'?-paso:paso));});linea.append(b);root.append(linea);}actualizarCortes();}
 function selectoresCapas(){
 const root=document.getElementById('cmpSelectoresCapas');root.style.setProperty('--numero-capas',cantidadCapas);
 for(let i=0;i<cantidadCapas;i++){
@@ -1628,14 +1653,14 @@ async function leerRaster(ruta){if(cache.has(ruta)){const raster=cache.get(ruta)
 let departamentosPromesa=null;
 function cargarDepartamentos(){if(!departamentosPromesa)departamentosPromesa=fetch('mapas/departamentos.geojson',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('Límites departamentales no disponibles');return r.json();}).then(geo=>{if(geo.type!=='FeatureCollection'||!geo.features?.length||geo.features.some(f=>!['Polygon','MultiPolygon'].includes(f.geometry?.type)))throw new Error('GeoJSON departamental no válido');return geo;}).catch(e=>{departamentosPromesa=null;throw e;});return departamentosPromesa;}
 async function agregarDepartamentos(mapa,token){try{const geo=await cargarDepartamentos();if(token!==version||!mapa.getContainer().isConnected)return;const pane=mapa.createPane('limitesDepartamentales');pane.style.zIndex='450';pane.style.pointerEvents='none';L.geoJSON(geo,{pane:'limitesDepartamentales',interactive:false,renderer:L.canvas({pane:'limitesDepartamentales',padding:.2}),smoothFactor:1,style:{color:'#344f63',weight:.9,opacity:.85,fill:false}}).addTo(mapa);}catch(error){if(token===version){estado('No se pudieron cargar los límites departamentales.',true);console.warn(error);}}}
-async function cargarPanel(i,entrada,token){const div=document.getElementById('cmpMapa_panel'+i),producto=productos[i],esObs=producto.startsWith('obs_'),titulo=nombreProducto(producto),variableActual=variable,unidad=variables[variableActual].unidad,escala=variableActual==='pp24h'?lluvia:temperatura;const revision=(revisionesPanel[i]||0)+1;revisionesPanel[i]=revision;const vigente=()=>version===token&&revisionesPanel[i]===revision;try{let mapa=visores.get("panel"+i)?.mapa;if(!mapa){div.replaceChildren();mapa=L.map(div,{zoomControl:vistaMapas==='cuatro'||i===cantidadCapas-1,scrollWheelZoom:true,zoomSnap:0,zoomDelta:.25});if(vistaCompartida)mapa.setView(vistaCompartida.centro,vistaCompartida.zoom,{animate:false,reset:true});else encuadrarPeru(mapa);visores.set('panel'+i,{mapa});limitarZoom(mapa);mapa.on('moveend',()=>sincronizarVista(mapa));L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{className:'vm-fondo-neutro',maxZoom:18,keepBuffer:2,attribution:'&copy; OpenStreetMap'}).addTo(mapa);agregarDepartamentos(mapa,token);}
+async function cargarPanel(i,entrada,token){const div=document.getElementById('cmpMapa_panel'+i),producto=productos[i],esObs=producto.startsWith('obs_'),titulo=nombreProducto(producto),variableActual=variable,unidad=variables[variableActual].unidad,escala=variableActual==='pp24h'?lluvia:temperatura;const revision=(revisionesPanel[i]||0)+1;revisionesPanel[i]=revision;const vigente=()=>version===token&&revisionesPanel[i]===revision;try{let mapa=visores.get("panel"+i)?.mapa;if(!mapa){div.replaceChildren();mapa=L.map(div,{zoomControl:vistaMapas==='cuatro'||i===cantidadCapas-1,scrollWheelZoom:true,trackResize:false,zoomSnap:0,zoomDelta:.25});if(vistaCompartida)mapa.setView(vistaCompartida.centro,vistaCompartida.zoom,{animate:false,reset:true});else encuadrarPeru(mapa);visores.set('panel'+i,{mapa});limitarZoom(mapa);mapa.on('moveend',()=>sincronizarVista(mapa));L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{className:'vm-fondo-neutro',maxZoom:18,keepBuffer:2,attribution:'&copy; OpenStreetMap'}).addTo(mapa);agregarDepartamentos(mapa,token);}
 const visor=visores.get('panel'+i);
 if(visor.capa){visor.capa.remove();visor.capa=null;}
 if(visor.consultar)mapa.off('click',visor.consultar);
 mapa.closePopup();div.parentElement.querySelector('.hmap-sin-datos')?.remove();
 if(!entrada){const n=document.createElement('div');n.className='hmap-sin-datos';n.textContent=nombreProducto(producto)+': sin datos para esta selección.';div.parentElement.append(n);return;}const raster=await leerRaster(entrada.ruta);if(!vigente())return;if(entrada.fuente==='pisco'&&Number.isFinite(raster.noDataValue))raster.noDataValue=Math.fround(raster.noDataValue);const valido=v=>v!==null&&v!==undefined&&Number.isFinite(v)&&v!==raster.noDataValue;
 const pintar=valores=>{const v=valores[0];if(!valido(v)||!pasaFiltroVisible(v,variableActual))return null;return escala.find(([a,b])=>v>=a&&v<b)?.[2]||null;};const capa=new GeoRasterLayer({georaster:raster,opacity:.88,resolution:64,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,resampleMethod:'nearest',pixelValuesToColorFn:pintar});capa.addTo(mapa);Object.assign(visores.get('panel'+i),{capa,pintar});visor.consultar=e=>{const p=Number(raster.projection)===3857?L.CRS.EPSG3857.project(e.latlng):{x:e.latlng.lng,y:e.latlng.lat},fila=Math.floor((raster.ymax-p.y)/raster.pixelHeight),col=Math.floor((p.x-raster.xmin)/raster.pixelWidth);let valor='Sin datos en esta ubicación';if(fila>=0&&fila<raster.height&&col>=0&&col<raster.width){const v=raster.values[0][fila][col];if(valido(v))valor=`<strong>${v.toFixed(variableActual==='pp24h'?2:1)} ${unidad}</strong>`;}L.popup().setLatLng(e.latlng).setContent(valor).openOn(mapa);};mapa.on("click",visor.consultar);
-}catch(error){if(!vigente()||error.name==='AbortError')return;const v=visores.get('panel'+i);if(v){v.mapa.remove();visores.delete('panel'+i);}vacio(div,'No se pudo cargar '+titulo,error.message);}}
+}catch(error){if(!vigente()||error.name==='AbortError')return;const v=visores.get('panel'+i);if(v){div.parentElement.querySelector('.hmap-sin-datos')?.remove();const aviso=document.createElement('div');aviso.className='hmap-sin-datos';aviso.textContent='No se pudo cargar '+titulo+'. '+error.message;div.parentElement.append(aviso);}else vacio(div,'No se pudo cargar '+titulo,error.message);}}
 function actualizar(foco){
 if(vistaMapas!=='comparacion'||variable!=='pp24h')analisisPP='ninguno';
 if(!esVerificacionPP()&&!document.getElementById('cmpDisposicion').classList.contains('hmap-fss')&&document.getElementById('cmpDisposicion').classList.contains('hmap-cuatro')===(vistaMapas==='cuatro')&&visores.size===cantidadCapas){
@@ -1855,8 +1880,8 @@ if(trazas.length){marco.hidden=false;await Plotly.react('cmpModeGrafica',trazas,
 
 let fechaInicialElegida=false;
 function elegirFechaInicial(){if(fechaInicialElegida)return;fechaInicialElegida=true;const actual=hoy(),primera=sumar(actual,-3),fechas=catalogo.filter(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha>=primera&&e.fecha<=actual).map(e=>e.fecha).sort();if(!fechas.length)return;fecha=fechas.at(-1);productos[0]=catalogo.some(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha===fecha&&e.fuente==='interpolado')?'obs_interpolado':'obs_pisco';productos[1]='gfs';}
-async function refrescar(){fssPromesas.clear();modePromesas.clear();const b=document.getElementById('cmpRefrescar');b.disabled=true;destruir();estado('Consultando mapas disponibles…');try{await listado();elegirFechaInicial();cache.clear();actualizar();}catch(error){catalogo=[];actualizar();estado(error.message,true);}finally{b.disabled=false;}}
-function abrir(){if(pagina.hidden)return;if(!iniciado){iniciado=true;fecha=hoy();controles();refrescar();}else requestAnimationFrame(ajustarVisores);}
+async function refrescar(){fssPromesas.clear();modePromesas.clear();const b=document.getElementById('cmpRefrescar');b.disabled=true;estado('Consultando mapas disponibles…');try{await listado();elegirFechaInicial();cache.clear();actualizar();}catch(error){catalogo=[];actualizar();estado(error.message,true);}finally{b.disabled=false;}}
+function abrir(){if(pagina.hidden)return;if(!iniciado){iniciado=true;fecha=hoy();actualizar();refrescar();}else requestAnimationFrame(ajustarVisores);}
 function crearGrupoAnalisis(){
  const grupo=document.createElement('div');grupo.id='cmpVerificacionPP';grupo.className='cmp-vistas';grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Evaluación de precipitación');
  for(const [valor,texto] of [['fss','FSS'],['mode','MODE']])grupo.append(boton(texto,valor,false,()=>{
@@ -1869,7 +1894,7 @@ function crearGrupoAnalisis(){
 function crearGrupoVistas(id,titulo,opciones){
 const grupo=document.createElement('div');grupo.id=id;grupo.className='cmp-vistas';grupo.setAttribute('role','group');
 const etiqueta=document.createElement('span');etiqueta.id=id+'Titulo';etiqueta.className='cmp-etiqueta';etiqueta.textContent=titulo;grupo.setAttribute('aria-labelledby',etiqueta.id);grupo.append(etiqueta);
-for(const [valor,texto]of opciones)grupo.append(boton(texto,valor,valor===vistaMapas,()=>{if(vistaMapas===valor)return;vistaMapas=valor;if(valor==='comparacion'||valor==='cuatro')cantidadCapas=valor==='cuatro'?4:2;actualizar();}));
+for(const [valor,texto]of opciones)grupo.append(boton(texto,valor,valor===vistaMapas,()=>{if(vistaMapas===valor)return;vistaCompartida=null;vistaMapas=valor;if(valor==='comparacion'||valor==='cuatro')cantidadCapas=valor==='cuatro'?4:2;actualizar();}));
 return grupo;
 }
 document.getElementById('cmpContexto').after(crearGrupoVistas('cmpVistas','VISTA',[['comparacion','Comparación'],['cuatro','Múltiple']]));document.getElementById('cmpAnalisisAcciones').append(crearGrupoAnalisis());prepararFiltroVisible();
@@ -2172,10 +2197,17 @@ option.textContent=`${estacion.estacion} (${estacion.codigo})`;
 select.appendChild(option);
 }}
 
+function encuadreNacional(m){
+ if(!m||!m.getContainer().clientWidth||!m.getContainer().clientHeight)return;
+ if(m._loaded)m.stop();
+ m.invalidateSize({pan:false});m.setMinZoom(0);
+ const p=Math.max(6,Math.min(22,Math.round(Math.min(m.getSize().x,m.getSize().y)*.04)));
+ m.fitBounds([[-18.6,-81.6],[.2,-68.4]],{padding:[p,p],animate:false});
+}
 function limitarMapaPeru(m){if(!m||!m.getContainer().offsetWidth||!m.getContainer().offsetHeight)return;const bounds=L.latLngBounds([[-19,-82],[1,-68]]),minimo=Math.max(0,Math.floor(m.getBoundsZoom(bounds,false,L.point(20,20))));m.setMinZoom(minimo);}
 function iniciarMapa(){
 const tactil=window.matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
-mapa=L.map("mapa",{zoomControl:true,preferCanvas:true,renderer:L.canvas({tolerance:tactil?12:0})}).setView([-9.2,-75.0],5);limitarMapaPeru(mapa);
+mapa=L.map("mapa",{zoomControl:true,preferCanvas:true,renderer:L.canvas({tolerance:tactil?12:0}),trackResize:false,zoomSnap:0.25});encuadreNacional(mapa);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(mapa);
 capaEstaciones=L.layerGroup().addTo(mapa);
 }
@@ -2251,7 +2283,8 @@ marcador.addTo(capaEstaciones);
 for(const e of grupo)marcadores[e.codigo]=marcador;
 limites.push([estacion.latitud,estacion.longitud]);
 }
-if(limites.length===1)mapa.setView(limites[0],11);
+if(!departamento&&!provincia)encuadreNacional(mapa);
+else if(limites.length===1)mapa.setView(limites[0],11);
 else if(limites.length>1)mapa.fitBounds(limites,{padding:[30,30],maxZoom:11});
 resaltarEstacion(codigo,false);
 window.VmSondeos?.actualizarMarcadores();
@@ -2856,8 +2889,8 @@ inicioPronosticos=(async()=>{
 const estado=document.getElementById("estadoVisor");estado.hidden=false;estado.textContent="Cargando estaciones e inicializaciones…";
 try{
 if(!mapa)iniciarMapa();
-await Promise.all([cargarManifiesto(),cargarEstaciones()]);
 window.VmSondeos?.cargarMapa().catch(console.warn);
+await Promise.all([cargarManifiesto(),cargarEstaciones()]);
 actualizarMapa();actualizarSelectorCiclos();actualizarVariablesDisponibles();estado.hidden=true;
 }catch(error){inicioPronosticos=null;estado.hidden=false;estado.textContent="No se pudieron cargar los datos. Vuelva a abrir Pronósticos para reintentar.";console.error(error);throw error;}
 })();return inicioPronosticos;
@@ -2921,7 +2954,7 @@ valActualizarMapa();valResaltarEstacion(estacion.codigo,true);await valActualiza
 }
 function valIniciarMapa(){
 const tactil=window.matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0;
-valMapaObj=L.map("valMapa",{zoomControl:true,preferCanvas:true,renderer:L.canvas({tolerance:tactil?12:0})}).setView([-9.2,-75.0],5);limitarMapaPeru(valMapaObj);
+valMapaObj=L.map("valMapa",{zoomControl:true,preferCanvas:true,renderer:L.canvas({tolerance:tactil?12:0}),trackResize:false,zoomSnap:0.25});encuadreNacional(valMapaObj);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(valMapaObj);
 valCapa=L.layerGroup().addTo(valMapaObj);
 }
@@ -2977,7 +3010,8 @@ marcador.addTo(valCapa);
 for(const e of grupo)valMarcadores[e.codigo]=marcador;
 limites.push([estacion.latitud,estacion.longitud]);
 }
-if(limites.length===1)valMapaObj.setView(limites[0],11);
+if(!departamento&&!provincia)encuadreNacional(valMapaObj);
+else if(limites.length===1)valMapaObj.setView(limites[0],11);
 else if(limites.length>1)valMapaObj.fitBounds(limites,{padding:[30,30],maxZoom:11});
 valResaltarEstacion(codigo,false);
 }
@@ -3058,9 +3092,10 @@ estado.textContent=resultado.fechas.length?`Series disponibles: ${valFecha(resul
 }
 async function prepararValidacion(){
 try{
+if(!valMapaObj)valIniciarMapa();
 if(!val.listo){await Promise.all([manifiesto?Promise.resolve():cargarManifiesto(),estaciones.length?Promise.resolve():cargarEstaciones()]);
 const select=document.getElementById("valDepartamento");select.replaceChildren(new Option("Seleccione departamento",""));for(const d of [...new Set(valEstacionesDiarias().map(e=>e.departamento))].sort((a,b)=>a.localeCompare(b,"es")))select.add(new Option(d,d));
-valIniciarMapa();valActualizarProvincias();
+valActualizarProvincias();
 const previa=valEstacionesDiarias().find(e=>e.codigo===document.getElementById("estacionSelect").value);
 if(previa){select.value=previa.departamento;valActualizarProvincias();document.getElementById("valProvincia").value=previa.provincia;valActualizarEstaciones(previa.codigo);}
 val.listo=true;valActualizarMapa();}
@@ -3070,7 +3105,7 @@ if(seccionActiva==="validacion"){if(!document.getElementById("valPorDepartamento
 document.getElementById("valDepartamento").addEventListener("change",()=>{valActualizarProvincias();valActualizarMapa();valActualizar();});
 document.getElementById("valProvincia").addEventListener("change",()=>{valActualizarEstaciones();valActualizarMapa();valActualizar();});
 document.getElementById("valEstacion").addEventListener("change",async()=>{const codigo=document.getElementById("valEstacion").value;valResaltarEstacion(codigo,true);await valActualizar();if(codigo)irAResultado("valTituloResultado");});
-document.getElementById("valReset").addEventListener("click",()=>{document.getElementById("valDepartamento").value="";valActualizarProvincias();valActualizarMapa();if(valMapaObj)valMapaObj.setView([-9.2,-75],5);valActualizar();});
+document.getElementById("valReset").addEventListener("click",()=>{document.getElementById("valDepartamento").value="";valActualizarProvincias();valActualizarMapa();if(valMapaObj)encuadreNacional(valMapaObj);valActualizar();});
 document.getElementById("paginaValidacion").addEventListener("click",event=>{
 const b=event.target.closest("button");if(!b)return;
 if(b.dataset.validacionCiclo){val.ciclo=b.dataset.validacionCiclo;++val.solicitud;++dep.solicitud;++reg.solicitud;for(const boton of document.querySelectorAll("#validacionCiclos button"))boton.setAttribute("aria-pressed",String(boton.dataset.validacionCiclo===val.ciclo));if(!document.getElementById("valPorDepartamento").hidden)prepararDepartamento();else if(!document.getElementById("valPorRegion").hidden)prepararRegion();else valActualizar();return;}
@@ -3125,7 +3160,7 @@ function depEscala(){return escalaTerritorialComun(dep.datos,catalogoTerritorial
 function depActualizarMapa(){
 if(!dep.mapa||!dep.geo)return;const escala=depEscala();
 const estilo=f=>{const clave=depClave(depNombre(f)),media=depResumen(dep.grupos.get(clave)?.modelos.get(dep.modelo)||[],dep.metrica).media;return{color:clave===dep.seleccion?"#183e60":"#718596",weight:clave===dep.seleccion?2.8:.8,fillColor:colorEscalaTerritorial(escala,media),fillOpacity:.85};};
-if(!dep.capa){dep.capa=L.geoJSON(dep.geo,{style:estilo,onEachFeature:(f,capa)=>{capa.bindTooltip("");capa.on("click",()=>{dep.seleccion=depClave(depNombre(f));depActualizarVista();irAResultado(prefijo+"Tabla");});}}).addTo(dep.mapa);limitarMapaPeru(dep.mapa);dep.mapa.fitBounds(dep.capa.getBounds(),{padding:[15,15]});}else dep.capa.setStyle(estilo);
+if(!dep.capa){dep.capa=L.geoJSON(dep.geo,{style:estilo,onEachFeature:(f,capa)=>{capa.bindTooltip("");capa.on("click",()=>{dep.seleccion=depClave(depNombre(f));depActualizarVista();irAResultado(prefijo+"Tabla");});}}).addTo(dep.mapa);limitarMapaPeru(dep.mapa);encuadreNacional(dep.mapa);}else dep.capa.setStyle(estilo);
 dep.capa.eachLayer(capa=>{const nombre=depNombre(capa.feature),r=depResumen(dep.grupos.get(depClave(nombre))?.modelos.get(dep.modelo)||[],dep.metrica);capa.setTooltipContent(`<strong>${escaparHTML(nombre)}</strong><br>${MODELOS_VALIDACION[dep.modelo].nombre} · ${depEtiquetas[dep.metrica]}: ${depFormatear(r.media)}<br>Promedio de ${r.n} estaciones`);});
 ui.getElementById("depLeyenda").innerHTML=leyendaEscalaTerritorial(escala,depEtiquetas[dep.metrica],depUnidad());
 ui.getElementById("depTituloMapa").innerHTML=`${MODELOS_VALIDACION[dep.modelo].nombre} · ${depEtiquetas[dep.metrica]}<small>Promedio entre estaciones · ${nombreDia(dep.horizonte)} · ${val.ciclo}Z</small>`;
@@ -3147,34 +3182,35 @@ contenedor.innerHTML=html+"</tbody></table></div></div>";vmDestacarMejores(conte
 }
 async function depCajas(){
 const grupo=dep.grupos.get(dep.seleccion),panel=ui.getElementById("depPanelCajas"),trazas=[],categorias=[];
-if(!dep.seleccion||!grupo){panel.hidden=true;Plotly.purge(ui.getElementById("depCajas"));return;}
+if(!dep.seleccion||!grupo){panel.hidden=true;window.Plotly?.purge(ui.getElementById("depCajas"));return;}
 for(const modelo of Object.keys(MODELOS_VALIDACION)){const r=depResumen(grupo.modelos.get(modelo)||[],dep.metrica);if(!r.n)continue;const nombre=`${MODELOS_VALIDACION[modelo].nombre} (n=${r.n})`,color=MODELOS_VALIDACION[modelo].colores.at(-2);categorias.push(nombre);
 trazas.push({type:"box",name:nombre,x:r.pares.map(()=>nombre),y:r.pares.map(p=>p.valor),text:r.pares.map(p=>`${p.fila.estacion||p.fila.codigo} (${p.fila.codigo}) · n=${p.fila.n}`),boxpoints:"all",jitter:.25,pointpos:0,boxmean:false,marker:{color,size:5,opacity:.65},line:{color,width:1.5},fillcolor:`rgba(${parseInt(color.slice(1,3),16)},${parseInt(color.slice(3,5),16)},${parseInt(color.slice(5,7),16)},0.18)`,showlegend:false,hoveron:"points+boxes"});
 trazas.push({type:"scatter",mode:"markers",x:[nombre],y:[r.media],marker:{symbol:"diamond",color:"#111111",size:8},name:"Media",showlegend:false,hovertemplate:`${MODELOS_VALIDACION[modelo].nombre}<br>Media: %{y:.3f} ${depUnidad()}<br>Mediana: ${r.mediana.toFixed(3)}<br>${r.n} estaciones<extra></extra>`});}
-panel.hidden=!trazas.length;if(!trazas.length){Plotly.purge(ui.getElementById("depCajas"));return;}
+panel.hidden=!trazas.length;if(!trazas.length){window.Plotly?.purge(ui.getElementById("depCajas"));return;}
 ui.getElementById("depTituloCajas").textContent=`${depEtiquetas[dep.metrica]} por estación · ${nombreDia(dep.horizonte)} · ${val.ciclo}Z`;
 await Plotly.react(ui.getElementById("depCajas"),trazas,{margin:{l:60,r:20,t:20,b:105},paper_bgcolor:"#fff",plot_bgcolor:"#fff",font:{family:"Arial, sans-serif",color:"#263d52"},xaxis:{type:"category",categoryorder:"array",categoryarray:categorias,tickangle:-25,automargin:true},yaxis:{title:{text:depEtiquetas[dep.metrica]+(depUnidad()?` (${depUnidad()})`:"")},gridcolor:"#e7edf2",zeroline:true,...(["rmse","mae"].includes(dep.metrica)?{rangemode:"tozero"}:["pod","far","csi"].includes(dep.metrica)?{range:[-.03,1.03]}:dep.metrica==="spearman"?{range:[-1.03,1.03]}:{})},showlegend:false},CONFIG_PLOTLY);
 if(!ui.getElementById("valPorDepartamento").hidden)await Plotly.Plots.resize(ui.getElementById("depCajas"));
 }
 function depActualizarVista(){depConfigurarControles();if(!dep.geo)return;depActualizarMapa();depTabla();depCajas().catch(console.warn);}
 async function prepararDepartamento(){
+if(!dep.mapa){ui.getElementById("depMapa").replaceChildren();dep.mapa=L.map(ui.getElementById("depMapa"),{preferCanvas:true,scrollWheelZoom:false,trackResize:false,zoomSnap:.25});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(dep.mapa);encuadreNacional(dep.mapa);}
 const solicitud=++dep.solicitud,variable=dep.variable,estado=ui.getElementById("depEstado");estado.textContent=regional?"Cargando estadísticos regionales…":"Cargando estadísticos departamentales…";
 depConfigurarControles();
 const [estadisticos,geometria,metadata]=await Promise.allSettled([cargarEstadisticosDisponibles(variable),dep.geo?Promise.resolve(dep.geo):fetch(depRutaGeoJSON,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(`Falta ${depRutaGeoJSON}`);return r.json();}).then(g=>{if(g.type!=="FeatureCollection"||!g.features?.length||g.features.some(f=>!["Polygon","MultiPolygon"].includes(f.geometry?.type)||!depNombre(f)))throw new Error("GeoJSON de límites no válido o sin nombres");return g;}),cargarCSV("observaciones/metadata.csv").then(filas=>{if(!filas.length||!Object.hasOwn(filas[0],"codigo")||!Object.hasOwn(filas[0],regional?"region":"departamento"))throw new Error("El catálogo no contiene la columna territorial requerida");return new Map(filas.map(f=>[String(f.codigo||"").trim(),f]));})]);
 if(solicitud!==dep.solicitud)return;
 if(geometria.status==="rejected"||metadata.status==="rejected"){
 dep.geo=null;dep.datos=[];dep.grupos.clear();dep.seleccion="";
-if(dep.mapa)dep.mapa.remove();dep.mapa=null;dep.capa=null;
+if(dep.capa)dep.capa.remove();dep.capa=null;
 const mensaje=metadata.status==="rejected"?"Error: no se pudo cargar metadata.csv con su columna territorial. Compruebe el catálogo y pulse Actualizar.":`Error: no se pudo cargar ${depRutaGeoJSON}. Compruebe el archivo y pulse Actualizar.`;
-estado.textContent=mensaje;ui.getElementById("depMapa").textContent=mensaje;
+estado.textContent=mensaje;
 for(const id of ["depTabla","depLeyenda"])ui.getElementById(id).replaceChildren();
 ui.getElementById("depInfo").textContent=regional?"Vista regional no disponible.":"Vista departamental no disponible.";
-ui.getElementById("depPanelCajas").hidden=true;Plotly.purge(ui.getElementById("depCajas"));depConfigurarControles();return;
+ui.getElementById("depPanelCajas").hidden=true;window.Plotly?.purge(ui.getElementById("depCajas"));depConfigurarControles();return;
 }
 dep.geo=geometria.value;catalogoTerritorial=metadata.value;
 if(estadisticos.status==="fulfilled")dep.datos=estadisticos.value;else dep.datos=[];
 depAgrupar();depConfigurarControles();
-if(dep.geo&&!dep.mapa){ui.getElementById("depMapa").replaceChildren();dep.mapa=L.map(ui.getElementById("depMapa"),{preferCanvas:true,scrollWheelZoom:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"&copy; OpenStreetMap"}).addTo(dep.mapa);}
+
 if(dep.mapa)dep.mapa.invalidateSize();
 depActualizarVista();
 const periodos=[...new Set(dep.datos.filter(f=>cicloEstadistico(f)===val.ciclo&&String(f.horizonte||"D1").toUpperCase()===`D${dep.horizonte}`).map(f=>`${valFecha(f.periodo_inicio)} al ${valFecha(f.periodo_fin)}`))];
@@ -3217,9 +3253,9 @@ seleccionActiva();validacion.addEventListener('click',e=>{if(e.target.closest('[
 // Visor de dos TIFF, sin barra superior ni acciones adicionales.
 const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVistas'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
 let raf=0;const tamanos=new WeakMap();
-function ajustar(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--hmap-top',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');for(const m of [mapa,valMapaObj,dep.mapa,reg.mapa])if(m){const e=m.getContainer(),w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)continue;const previo=tamanos.get(m);if(!previo||previo[0]!==w||previo[1]!==h){m.invalidateSize({pan:false});limitarMapaPeru(m);tamanos.set(m,[w,h]);}}if(!maps.hidden)window.vmComparador?.ajustar();});}
+function ajustar(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--hmap-top',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');for(const m of [mapa,valMapaObj,dep.mapa,reg.mapa])if(m){const e=m.getContainer(),w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)continue;const previo=tamanos.get(m);if(!previo||previo[0]!==w||previo[1]!==h){const nacional=!previo||!m._loaded||m.getBounds().contains([[-18.6,-81.6],[.2,-68.4]]);m.invalidateSize({pan:false});if(nacional)encuadreNacional(m);else limitarMapaPeru(m);tamanos.set(m,[w,h]);}}if(!maps.hidden)window.vmComparador?.ajustar();});}
 function navegar(){document.body.classList.toggle('hmap-activo',(location.hash||'#inicio').slice(1).split('?')[0]==='mapas');ajustar();}window.addEventListener('hashchange',navegar);window.addEventListener('resize',ajustar);
-if('ResizeObserver'in window){const anchosGraficas=new WeakMap(),graficas=new ResizeObserver(entradas=>{for(const {target,contentRect} of entradas){const ancho=Math.round(contentRect.width);if(!target.data||!ancho||target.closest('[hidden]')||anchosGraficas.get(target)===ancho)continue;anchosGraficas.set(target,ancho);requestAnimationFrame(()=>{if(target.data&&target.offsetWidth&&!target.closest('[hidden]'))Plotly.Plots.resize(target).catch(()=>{});});}});for(const g of document.querySelectorAll('.grafica,.val-grafica,#depCajas,#regCajas'))graficas.observe(g);const observador=new ResizeObserver(ajustar);for(const n of [document.querySelector('.masthead'),$('cmpDisposicion'),$('mapa'),$('valMapa')])observador.observe(n);}navegar();
+if('ResizeObserver'in window){const anchosGraficas=new WeakMap(),graficas=new ResizeObserver(entradas=>{for(const {target,contentRect} of entradas){const ancho=Math.round(contentRect.width);if(!target.data||!ancho||target.closest('[hidden]')||anchosGraficas.get(target)===ancho)continue;anchosGraficas.set(target,ancho);requestAnimationFrame(()=>{if(target.data&&target.offsetWidth&&!target.closest('[hidden]'))Plotly.Plots.resize(target).catch(()=>{});});}});for(const g of document.querySelectorAll('.grafica,.val-grafica,#depCajas,#regCajas'))graficas.observe(g);const observador=new ResizeObserver(ajustar);for(const n of [document.querySelector('.masthead'),$('cmpDisposicion'),$('mapa'),$('valMapa'),$('depMapa'),$('regMapa')])observador.observe(n);}navegar();
 })();
 
 </script>
@@ -3274,7 +3310,7 @@ function perfilPuntos(rows){return rows.filter(r=>n(r.presion_hpa)!==null&&n(r.p
 function agruparObservados(rows){const groups=new Map();for(const r of rows){if(!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha_sondeo||'')||!r.hora_archivo||!r.codigo_estacion)continue;const key=clave(r);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);}const days=[...new Set([...groups.values()].map(g=>g[0].fecha_sondeo))].sort().slice(-3);return [...groups.values()].filter(g=>days.includes(g[0].fecha_sondeo)).map(g=>{g.sort((a,b)=>(n(a.tiempo_transcurrido_s)??Infinity)-(n(b.tiempo_transcurrido_s)??Infinity));return{meta:g[0],key:clave(g[0]),rows:g,points:perfilPuntos(g)};}).filter(p=>p.points.some(x=>x.t!==null||x.td!==null)).sort((a,b)=>(a.meta.fecha_sondeo+a.meta.hora_archivo).localeCompare(b.meta.fecha_sondeo+b.meta.hora_archivo));}
 function agruparModelos(rows){const g=new Map();for(const r of rows){if(!['gfs','ecmwf','eta5','wrf5','mpas15'].includes(r.modelo)||!r.inicializacion_utc||!r.valido_utc)continue;const key=[r.codigo_estacion,r.modelo,r.inicializacion_utc,r.valido_utc].join('|');if(!g.has(key))g.set(key,[]);g.get(key).push(r);}return [...g.values()].map(rows=>({meta:rows[0],rows,points:perfilPuntos(rows).sort((a,b)=>b.p-a.p)})).filter(p=>p.points.some(x=>x.t!==null||x.td!==null));}
 async function cargarIndices(){if(!indiceCarga)indiceCarga=Promise.allSettled([leer('estadisticos/obs_indices.csv'),leer('estadisticos/mod_indices.csv')]).then(results=>{obsIndices=results[0].status==='fulfilled'?results[0].value:[];modIndices=results[1].status==='fulfilled'?results[1].value:[];});return indiceCarga;}
-async function seleccionar(lugar){entrar();estado.estacion=lugar;$('sondajeSelect').value=lugar;estado.dia=null;estado.inicio=null;actualizarMarcadores();const token=++estado.version;controles().scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('sondeoEstado').textContent='Cargando perfiles de '+lugar+'…';$('sondeoResultado').hidden=false;$('sondeoGrafica').style.visibility='hidden';$('sondeoBarbas').replaceChildren();$('sondeoLeyenda').replaceChildren();$('sondeoIndicesCabecera').replaceChildren();$('sondeoIndicesCuerpo').replaceChildren();$('sondeoIndicesNota').textContent='';$('sondeoFechas').replaceChildren();$('sondeoCiclos').replaceChildren();$('infoEstacion').textContent='Sondeo de '+lugar.toUpperCase();for(const x of document.querySelectorAll('.modelo-input'))x.closest('label').hidden=true;
+async function seleccionar(lugar){entrar();estado.estacion=lugar;const panelResultados=$('sondeoResultado').closest('.ws-results-body');if(panelResultados)panelResultados.scrollTop=0;$('sondajeSelect').value=lugar;estado.dia=null;estado.inicio=null;actualizarMarcadores();const token=++estado.version;$('sondeoEstado').textContent='Cargando perfiles de '+lugar+'…';$('sondeoResultado').hidden=false;$('sondeoGrafica').style.visibility='hidden';$('sondeoBarbas').replaceChildren();$('sondeoLeyenda').replaceChildren();$('sondeoIndicesCabecera').replaceChildren();$('sondeoIndicesCuerpo').replaceChildren();$('sondeoIndicesNota').textContent='';$('sondeoFechas').replaceChildren();$('sondeoCiclos').replaceChildren();$('infoEstacion').textContent='Sondeo de '+lugar.toUpperCase();for(const x of document.querySelectorAll('.modelo-input'))x.closest('label').hidden=true;
 try{const [obs,mod]=await Promise.allSettled([leer('observaciones/rs_'+lugar+'.csv'),leer('modelos/rs_'+lugar+'.csv')]);if(token!==estado.version||!estado.activo)return;if(obs.status!=='fulfilled')throw obs.reason;observados=agruparObservados(obs.value);modelos=mod.status==='fulfilled'?agruparModelos(mod.value):[];if(!observados.length)throw Error('No hay perfiles observados válidos');estado.dia=observados.at(-1).meta.fecha_sondeo;const pred=candidatos().sort((a,b)=>a.meta.inicializacion_utc.localeCompare(b.meta.inicializacion_utc));estado.inicio=pred.at(-1)?.meta.inicializacion_utc||null;const available=new Set(pred.filter(m=>m.meta.inicializacion_utc===estado.inicio).map(m=>m.meta.modelo));const first=available.has('gfs')?'gfs':[...available][0];for(const x of document.querySelectorAll('.modelo-input'))x.checked=x.value===first;await dibujar();if(token!==estado.version)return;await cargarIndices();if(token===estado.version&&estado.activo)tabla();}catch(error){if(token!==estado.version)return;console.error(error);$('sondeoEstado').textContent='No se pudo cargar el sondeo: '+error.message;}}
 function observado(){return observados.find(p=>p.meta.fecha_sondeo===estado.dia);}
 function candidatos(){return modelos.filter(m=>diaModelo(m.meta)===estado.dia);}
@@ -3343,7 +3379,7 @@ for(const columna of columnas){
  }
 }
 }
-montar();return{get activo(){return estado.activo;},cargarMapa,redVisible,seleccionar,salir,dibujar,pintarControles,actualizarMarcadores};
+montar();if(mapa)cargarMapa().catch(console.warn);return{get activo(){return estado.activo;},barbas,cargarMapa,redVisible,seleccionar,salir,dibujar,pintarControles,actualizarMarcadores};
 })();
 
 </script>
@@ -3532,50 +3568,11 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 // This layer only rearranges existing DOM components. It doesn't replace forecasts, validation or GeoTIFF readers.
 const $=id=>document.getElementById(id);
 const create=(tag,cl,text)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(text!==undefined)e.textContent=text;return e;};
-const initialMode=()=>{try{const m=localStorage.getItem('vm-workspace-modo');return ['mapa','analisis','expandido'].includes(m)?m:'analisis';}catch{return 'analisis';}};
-let lastMode=initialMode();
 const workspaces=[];
-function labelFor(section){return section==='pronosticos'?['◈','Explorador de pronósticos','Estaciones, modelos, inicializaciones y series temporales']:['▦','Evaluación espacial','Estaciones, departamentos, regiones y métricas'];}
-function toolbar(scope,section){
- const labels=labelFor(section),bar=create('div','ws-toolbar'),info=create('div','ws-toolbar-label'),symbol=create('span','ws-toolbar-icon',labels[0]),copy=create('div','ws-toolbar-info'),title=create('strong','',labels[1]),subtitle=create('small','',labels[2]);
- copy.append(title,subtitle);info.append(symbol,copy);bar.append(info);
- const modes=create('div','ws-modes');modes.setAttribute('role','group');modes.setAttribute('aria-label','Modo de visualización');
- for(const [mode,name] of [['mapa','Mapa'],['analisis','Análisis'],['expandido','Expandido']]){
-  const b=create('button','ws-mode',name);b.type='button';b.dataset.wsMode=mode;b.setAttribute('aria-pressed',String(mode===lastMode));b.addEventListener('click',()=>setMode(scope,mode));modes.append(b);
- }bar.append(modes);scope.prepend(bar);return bar;
-}
-function resizeCharts(scope){
- requestAnimationFrame(()=>{for(const el of scope.querySelectorAll('.js-plotly-plot')){
- if(el.data&&el.getClientRects().length&&el.offsetWidth&&window.Plotly?.Plots?.resize){try{const promise=Plotly.Plots.resize(el);promise?.catch?.(()=>{});}catch(error){console.warn(error);}}
- }});
-}
-function scheduleMapSizes(){const resize=()=>{
- try{if(typeof mapa!=='undefined'&&mapa?.getContainer()?.offsetWidth)mapa.invalidateSize({pan:false});}catch{}
- try{if(typeof valMapaObj!=='undefined'&&valMapaObj?.getContainer()?.offsetWidth)valMapaObj.invalidateSize({pan:false});}catch{}
- try{if(typeof dep!=='undefined'&&dep?.mapa?.getContainer()?.offsetWidth)dep.mapa.invalidateSize({pan:false});}catch{}
- try{if(typeof reg!=='undefined'&&reg?.mapa?.getContainer()?.offsetWidth)reg.mapa.invalidateSize({pan:false});}catch{}
- window.vmComparador?.ajustar?.();
- };requestAnimationFrame(resize);setTimeout(resize,125);setTimeout(resize,480);}
-function setMode(scope,mode){
- lastMode=mode;try{localStorage.setItem('vm-workspace-modo',mode);}catch{}
- for(const ws of workspaces){ws.dataset.wsMode=mode;for(const b of ws.querySelectorAll('.ws-mode'))b.setAttribute('aria-pressed',String(b.dataset.wsMode===mode));}
- scheduleMapSizes();if(mode!=='mapa'){setTimeout(()=>resizeCharts(scope),100);setTimeout(()=>resizeCharts(scope),480);}
-}
-function makeStage(panel,title){
- const stage=create('div','ws-map-stage'),head=create('div','ws-map-head'),left=create('div'),strong=create('strong','',title),small=create('small','', '  · Geografía compartida'),button=create('button','ws-tiny','↺ Perú');
- button.type='button';button.title='Recuperar el encuadre del Perú';button.addEventListener('click',()=>{
- const mapNode=panel.querySelector('#mapa,#valMapa,#depMapa,#regMapa');const id=mapNode?.id;
- try{const m=id==='mapa'?mapa:id==='valMapa'?valMapaObj:id==='depMapa'?dep?.mapa:reg?.mapa;if(m){m.setView([-9.2,-75],5,{animate:false});storeView({centro:[-9.2,-75],zoom:5});}}catch(error){console.warn('Encuadre',error);}
- });
- const actions=create('div','ws-map-actions'),pin=create('button','ws-tiny ws-pin','▣ Fijar');
- pin.type='button';pin.title='Mantener el mapa visible como ventana flotante mientras explora gráficos';pin.setAttribute('aria-pressed','false');
- pin.addEventListener('click',()=>{
-  const pinned=!stage.classList.contains('ws-pinned');
-  if(pinned){const space=create('div','ws-map-placeholder');space.textContent='Mapa fijado para consultar los resultados';stage.after(space);stage.classList.add('ws-pinned');}
-  else{stage.classList.remove('ws-pinned');stage.parentNode?.querySelector(':scope > .ws-map-placeholder')?.remove();}
-  pin.setAttribute('aria-pressed',String(pinned));pin.textContent=pinned?'▢ Soltar':'▣ Fijar';scheduleMapSizes();
- });
- left.append(strong,small);actions.append(pin,button);head.append(left,actions);const content=create('div','ws-map-content');content.append(panel);stage.append(head,content);return stage;
+const lastMode='analisis';
+function makeStage(panel){
+ const stage=create('div','ws-map-stage'),content=create('div','ws-map-content');
+ content.append(panel);stage.append(content);return stage;
 }
 function resultPane(title,subtitle){
  const root=create('section','ws-results'),head=create('div','ws-results-header'),strong=create('strong','',title),small=create('small','',subtitle),body=create('div','ws-results-body');head.append(strong,small);root.append(head,body);return {root,body};
@@ -3585,9 +3582,9 @@ function buildForecast(){
  const control=row.querySelector('.panel-opciones'),mapPanel=row.querySelector('.panel-mapa'),forecast=page.querySelector('.panel-pronostico');
  if(!control||!mapPanel||!forecast)return;
  const shell=create('div','ws-workspace');shell.dataset.wsMode=lastMode;
- page.querySelector('.cabecera-seccion').after(shell);toolbar(shell,'pronosticos');
+ page.querySelector('.cabecera-seccion').after(shell);
  const core=create('div','ws-core'),aside=create('aside','ws-tools'),asideTitle=create('div','ws-tools-label','Herramientas · Estación y modelos');
- aside.setAttribute('aria-label','Herramientas de pronósticos');aside.append(asideTitle,control,forecast);
+ aside.setAttribute('aria-label','Herramientas de pronósticos');aside.append(asideTitle,control,$('estadoVisor'),forecast);
  const stage=makeStage(mapPanel,'Mapa de estaciones meteorológicas');core.append(aside,stage);
  const {root,body}=resultPane('Panel de análisis','Series, observaciones, ensambles y perfiles');
  // Content previously followed the row, including original plot panels and sondeo controls.
@@ -3600,7 +3597,7 @@ function buildValidation(){
  for(const [id,title] of scopes){
   const tab=$(id),row=tab?.querySelector('.s-val-ubicacion');if(!row)continue;
   tab.classList.add('ws-workspace');tab.dataset.wsMode=lastMode;
-  toolbar(tab,'validacion');row.classList.add('ws-core');
+  row.classList.add('ws-core');
   const aside=row.querySelector('.s-val-opciones'),mapPanel=row.querySelector('.panel-mapa');if(!aside||!mapPanel)continue;
   aside.classList.add('ws-tools');aside.setAttribute('aria-label','Opciones de verificación');
   aside.prepend(create('div','ws-tools-label','Herramientas · '+title));
@@ -3618,54 +3615,11 @@ function hydrateRail(){
   const on=a.dataset.railPage===route;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }}window.addEventListener('hashchange',update);update();
 }
-// Camera continuity across Leaflet instances. The maps remain separate to preserve each scientific module.
-let sharedView=null,lastRoute=(location.hash.slice(1).split('?')[0]||'inicio'),activeTab='valPorEstacion';
-try{const raw=JSON.parse(localStorage.getItem('vm-workspace-vista')||'null');if(validView(raw))sharedView=raw;}catch{}
-function validView(v){return !!(v&&Array.isArray(v.centro)&&v.centro.length===2&&v.centro.every(Number.isFinite)&&Number.isFinite(v.zoom));}
-function storeView(v){if(!validView(v))return;sharedView=v;try{localStorage.setItem('vm-workspace-vista',JSON.stringify(v));}catch{}}
-function mapFor(route){try{
- if(route==='pronosticos')return typeof mapa!=='undefined'?mapa:null;
- if(route==='validacion'){
-  if(activeTab==='valPorDepartamento')return typeof dep!=='undefined'?dep.mapa:null;
-  if(activeTab==='valPorRegion')return typeof reg!=='undefined'?reg.mapa:null;
-  return typeof valMapaObj!=='undefined'?valMapaObj:null;
- }
-}catch{}return null;}
-function viewOfMap(m){if(!m||!m.getCenter)return null;try{const p=m.getCenter();return {centro:[p.lat,p.lng],zoom:m.getZoom()};}catch{return null;}}
-function capture(route){if(route==='mapas'){storeView(window.vmComparador?.obtenerVista?.());return;}
- storeView(viewOfMap(mapFor(route)));
-}
-function apply(route){if(!sharedView)return false;
- if(route==='mapas'){window.vmComparador?.aplicarVista?.(sharedView);window.vmComparador?.ajustar?.();return true;}
- const m=mapFor(route);if(!m)return false;
- try{m.setView(sharedView.centro,sharedView.zoom,{animate:false});m.invalidateSize({pan:false});return true;}catch{return false;}
-}
-let activationToken=0;
-function activateRoute(route){
- // Retry only until the target map exists; do not pull the camera back after the user pans.
- const token=++activationToken;let applied=false;
- for(const delay of [25,180,500,1100,2400,4800])setTimeout(()=>{
- if(token!==activationToken||(location.hash.slice(1).split('?')[0]||'inicio')!==route||applied)return;
- if(['mapas','pronosticos','validacion'].includes(route)){applied=apply(route);scheduleMapSizes();}
- },delay);
-}
-window.addEventListener('hashchange',()=>{
- const route=location.hash.slice(1).split('?')[0]||'inicio';if(route!==lastRoute)capture(lastRoute);
- lastRoute=route;activateRoute(route);
-},true);
-$('paginaValidacion')?.addEventListener('click',event=>{
- const tab=event.target.closest('[data-val-tab]');if(!tab)return;
- capture('validacion');activeTab='valPor'+(tab.dataset.valTab||'Estacion');
- let done=false;for(const delay of [100,350,900,2200])setTimeout(()=>{if(lastRoute==='validacion'&&!done)done=apply('validacion');},delay);
-},true);
-// Resizing Plotly and Leaflet after panel mode switch and tab change.
-window.addEventListener('resize',()=>{scheduleMapSizes();const active=document.querySelector('.pagina:not([hidden])');if(active)resizeCharts(active);});
 const reset=$('paginaInicio');if(reset){
  const launch=create('a','ws-launch-workspace','Abrir espacio de trabajo  ↗');launch.href='#pronosticos';
  const hero=reset.querySelector('.portada-texto');if(hero)hero.append(launch);
 }
-try{buildForecast();buildValidation();hydrateRail();if(['pronosticos','validacion','mapas'].includes(lastRoute))activateRoute(lastRoute);}catch(error){console.error('No se pudo organizar la interfaz de trabajo:',error);}
-window.vmWorkspace={obtenerVista:()=>sharedView,restablecerVista:()=>{storeView({centro:[-9.2,-75],zoom:5});apply(lastRoute);},modo:()=>lastMode};
+buildForecast();buildValidation();hydrateRail();
 })();
 </script>
 
@@ -3675,10 +3629,7 @@ window.vmWorkspace={obtenerVista:()=>sharedView,restablecerVista:()=>{storeView(
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const query=q=>document.querySelector(q);
-let route='inicio',mapBase=null,mapCreated=false,cameraShared=null,knownActive=null;
-const observedMaps=new WeakSet();
-try{const stored=JSON.parse(localStorage.getItem('nwp-c3-camera')||localStorage.getItem('nwp-c2-camera')||'null');if(valid(stored))cameraShared=stored;}catch{}
-function valid(v){return !!(v&&Array.isArray(v.centro)&&v.centro.length===2&&v.centro.every(Number.isFinite)&&Number.isFinite(v.zoom));}
+let route='inicio';
 function actualRoute(){const h=location.hash.slice(1).split('?')[0];return ['pronosticos','validacion','mapas'].includes(h)?h:'inicio';}
 function activeValidation(){return Array.from(document.querySelectorAll('#paginaValidacion [id^="valPor"]')).find(n=>!n.hidden&&n.matches('#valPorEstacion,#valPorDepartamento,#valPorRegion'))||null;}
 function currentScope(){return route==='pronosticos'?query('#paginaPronosticos .ws-workspace'):route==='validacion'?activeValidation():null;}
@@ -3691,51 +3642,20 @@ function currentMap(){try{
  }
  if(route==='mapas')return window.vmComparador?.obtenerMapa?.()||null;
 }catch{}return null;}
-function viewOf(m){try{const pos=m.getCenter();return {centro:[pos.lat,pos.lng],zoom:m.getZoom()};}catch{return null;}}
-function saveCamera(v){if(!valid(v))return;cameraShared=v;
- try{localStorage.setItem('nwp-c3-camera',JSON.stringify(v));}catch{}
- try{mapBase?.setView(v.centro,v.zoom,{animate:false});}catch{}
-}
-function remember(){saveCamera(viewOf(currentMap())||window.vmComparador?.obtenerVista?.());}
-function subscribe(m){if(!m||observedMaps.has(m))return;observedMaps.add(m);m.on('moveend zoomend',()=>{if(m===currentMap())remember();});}
-function makeBase(){if(mapCreated||!window.L)return;mapCreated=true;
- const cam=cameraShared||{centro:[-9.3,-75.1],zoom:5};
- try{mapBase=L.map('nwpPersistentMap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false,keyboard:false}).setView(cam.centro,cam.zoom);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,keepBuffer:1}).addTo(mapBase);
- }catch(e){console.warn('Mapa base',e);}
-}
-function resize(){requestAnimationFrame(()=>{
- try{mapBase?.invalidateSize({pan:false});}catch{}
- const m=currentMap();try{if(m?.getContainer()?.offsetWidth){m.invalidateSize({pan:false});subscribe(m);}}catch{}
- try{window.vmComparador?.ajustar?.();}catch{}
- for(const el of document.querySelectorAll('.pagina:not([hidden]) .js-plotly-plot'))if(el.offsetWidth&&el.data&&window.Plotly?.Plots?.resize){try{Plotly.Plots.resize(el)?.catch?.(()=>{});}catch{}}
- });}
-function selected(){
- if(route==='pronosticos')return !!$('estacionSelect')?.value&&!/seleccione/i.test($('estacionSelect')?.selectedOptions?.[0]?.textContent||'');
- if(route==='validacion'){
-  if(!$('valPorEstacion')?.hidden)return !!$('valEstacion')?.value&&!/seleccione/i.test($('valEstacion')?.selectedOptions?.[0]?.textContent||'');
-  return true;
- }
- return false;
-}
-let userCollapsed=false;
-function updateResults(force){
+function resize(){requestAnimationFrame(()=>{for(const el of document.querySelectorAll('.pagina:not([hidden]) .js-plotly-plot')){
+ if(el.data&&el.clientWidth&&el.clientHeight)window.Plotly?.Plots.resize(el)?.then(()=>{if(el.id==='sondeoGrafica')window.VmSondeos?.barbas();}).catch(()=>{});
+}});}
+function updateResults(){
  const scope=currentScope(),pane=scope?.querySelector('.ws-results');
- if(route==='inicio'||route==='mapas'){document.body.classList.remove('c3-results-visible');return;}
- const has=selected();
- for(const p of document.querySelectorAll('#paginaPronosticos .ws-results,#paginaValidacion .ws-results'))p.classList.add('nwp-gadget-hidden');
- if(pane){pane.classList.toggle('nwp-gadget-hidden',!has);pane.classList.toggle('c3-result-collapsed',userCollapsed);}
- document.body.classList.toggle('c3-results-visible',has);
- if(has&&force){document.body.classList.remove('c3-filters-expanded');}
- resize();
+ const has=route==='pronosticos'?!!($('estacionSelect').value||!$('sondeoResultado').hidden):
+ route==='validacion'&&(scope?.id!=='valPorEstacion'||!!$('valEstacion').value);
+ pane?.classList.toggle('nwp-gadget-hidden',!has);
+ document.body.classList.toggle('c3-results-visible',!!has);
 }
-function bindResultHeaders(){
- for(const pane of document.querySelectorAll('#paginaPronosticos .ws-results,#paginaValidacion .ws-results')){
-  const head=pane.querySelector('.ws-results-header');if(!head||head.querySelector('.c3-result-toggle'))continue;
-  const b=document.createElement('button');b.type='button';b.className='c3-result-toggle';b.textContent='▾';b.title='Contraer o ampliar el análisis';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded','true');
-  head.append(b);b.addEventListener('click',()=>{userCollapsed=!userCollapsed;document.body.classList.toggle('c3-results-collapsed',userCollapsed);for(const e of document.querySelectorAll('.ws-results'))e.classList.toggle('c3-result-collapsed',userCollapsed);
-    for(const n of document.querySelectorAll('.c3-result-toggle')){n.textContent=userCollapsed?'▴':'▾';n.setAttribute('aria-expanded',String(!userCollapsed));}resize();});
- }
+function bindExpansion(head,panel){
+ const b=document.createElement('button');b.type='button';b.className='c3-result-toggle';
+ const update=()=>{const on=panel.classList.contains('c4-expanded');b.textContent=on?'Reducir análisis':'Ampliar análisis';b.setAttribute('aria-expanded',String(on));};
+ b.addEventListener('click',()=>{panel.classList.toggle('c4-expanded');update();resize();});head.append(b);update();
 }
 function bindMobileFilters(){
  const sections=[...document.querySelectorAll('#paginaPronosticos .ws-tools,#paginaValidacion .ws-tools,#paginaMapas .hmap-sidebar')];
@@ -3747,33 +3667,22 @@ function bindMobileFilters(){
  }
 }
 function activateRoute(){
- if(route!=='inicio')remember();route=actualRoute();const live=route!=='inicio';
- document.body.classList.toggle('nwp-live',live);document.body.classList.toggle('nwp-maps',route==='mapas');
- document.body.classList.remove('c3-filters-expanded','c3-results-collapsed');
- document.querySelectorAll('.c3-mobile-toggle').forEach(x=>{x.textContent='Parámetros  ▾';x.setAttribute('aria-expanded','false');});
- const header=query('.masthead');if(header)document.documentElement.style.setProperty('--nwp-head',Math.ceil(header.getBoundingClientRect().height)+'px');
- if(live)makeBase();userCollapsed=false;
- for(const p of document.querySelectorAll('.ws-tools')){p.classList.remove('nwp-gadget-hidden','nwp-gadget-minimized');p.style.removeProperty('width');p.style.removeProperty('height');}
- for(const p of document.querySelectorAll('.ws-results'))p.classList.remove('c3-result-collapsed');
- document.querySelectorAll('.c3-result-toggle').forEach(x=>{x.textContent='▾';x.setAttribute('aria-expanded','true');});
- let token=route;
- for(const delay of [60,240,600,1200,2400])setTimeout(()=>{if(route!==token)return;const m=currentMap();if(m){if(m!==knownActive){
-  if(valid(cameraShared))try{m.setView(cameraShared.centro,cameraShared.zoom,{animate:false});}catch{}
-  knownActive=m;
- }subscribe(m);}
- resize();updateResults(false);
- },delay);
- updateResults(false);
+ route=actualRoute();document.body.classList.toggle('nwp-live',route!=='inicio');document.body.classList.toggle('nwp-maps',route==='mapas');
+ document.body.classList.remove('c3-filters-expanded');
+ for(const b of document.querySelectorAll('.c3-mobile-toggle')){b.textContent='Parámetros  ▾';b.setAttribute('aria-expanded','false');}
+ updateResults();
+ requestAnimationFrame(()=>{if(route==='mapas')window.vmComparador?.encuadrar();else encuadreNacional(currentMap());resize();});
 }
-for(const id of ['estacionSelect','valEstacion','depDepartamento','regDepartamento'])$(id)?.addEventListener('change',()=>setTimeout(()=>updateResults(true),75));
-$('mapa')?.addEventListener('click',()=>setTimeout(()=>updateResults(true),80));
-$('valMapa')?.addEventListener('click',()=>setTimeout(()=>updateResults(true),80));
-for(const id of ['infoEstacion','valInfo'])if($(id))new MutationObserver(()=>setTimeout(()=>updateResults(true),90)).observe($(id),{subtree:true,childList:true,characterData:true});
-$('paginaValidacion')?.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){remember();userCollapsed=false;setTimeout(()=>{resize();updateResults(false);},140);}},true);
-window.addEventListener('resize',()=>{const h=query('.masthead')?.getBoundingClientRect().height;if(h)document.documentElement.style.setProperty('--nwp-head',Math.ceil(h)+'px');resize();});
+for(const pane of document.querySelectorAll('.ws-results'))bindExpansion(pane.querySelector('.ws-results-header'),pane);
+bindExpansion($('cmpAnalisisAcciones'),$('cmpDisposicion'));
+document.addEventListener('change',updateResults);
+for(const id of ['infoEstacion','valInfo','sondeoResultado']){
+ new MutationObserver(updateResults).observe($(id),{attributes:true,attributeFilter:['hidden'],childList:true,subtree:false});
+}
+$('paginaValidacion').addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){updateResults();requestAnimationFrame(()=>encuadreNacional(currentMap()));}});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--nwp-head',Math.ceil(query('.masthead').getBoundingClientRect().height)+'px')).observe(query('.masthead'));
 window.addEventListener('hashchange',activateRoute);
-bindResultHeaders();bindMobileFilters();activateRoute();
-window.nwpLienzo={getMapaBase:()=>mapBase,obtenerMapaActivo:currentMap,capturarVista:remember,restablecerLayout:()=>{userCollapsed=false;document.body.classList.remove('c3-filters-expanded');updateResults(false);resize();}};
+bindMobileFilters();activateRoute();
 })();
 </script>
 
@@ -3792,7 +3701,7 @@ requestAnimationFrame(()=>{try{window.vmComparador?.ajustar?.();}catch{}});
 };
 area.addEventListener('click',e=>{if(e.target.closest('#cmpVerificacionPP button'))setTimeout(update,0);});
 document.getElementById('cmpVistas')?.addEventListener('click',()=>setTimeout(update,40));
-new MutationObserver(update).observe(area,{attributes:true,attributeFilter:['class']});
+
 if('ResizeObserver'in window)new ResizeObserver(()=>{try{window.vmComparador?.ajustar?.();}catch{}}).observe(wrap);
 update();
 })();
