@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NWP Station · C4 · SENAMHI</title>
+<title>NWP Station · C5 · SENAMHI</title>
 <meta content="Pronósticos de modelos atmosféricos, observaciones de estaciones y evaluación de su desempeño. Verificación de modelos · SENAMHI." name="description"/>
 <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -92,7 +92,7 @@
 <script>function temaActual(){return document.documentElement.dataset.tema||"claro";}
 function coloresApariencia(){return temaActual()==="oscuro"?{fondo:"#162330",texto:"#dbe5ee",rejilla:"#344655",neutro:"#f0f4f7"}:{fondo:"#ffffff",texto:"#263d52",rejilla:"#e7edf2",neutro:"#111111"};}
 try{document.documentElement.dataset.tema=localStorage.getItem("vm-apariencia")==="oscuro"?"oscuro":"claro";}catch{document.documentElement.dataset.tema="claro";}
-if(window.Plotly){const dibujar=Plotly.react.bind(Plotly);Plotly.react=function(destino,datos,layout,config){const c=coloresApariencia(),trazas=datos.map(t=>/observado|^media$/i.test(t.name||"")?{...t,line:{...t.line,color:c.neutro},marker:{...t.marker,color:c.neutro}}:t),eje=e=>({...e,color:c.texto,gridcolor:c.rejilla,zerolinecolor:c.rejilla,title:e?.title?{...e.title,font:{...e.title.font,color:c.texto}}:undefined});return dibujar(destino,trazas,{...layout,paper_bgcolor:c.fondo,plot_bgcolor:c.fondo,title:layout?.title?{...(typeof layout.title==="string"?{text:layout.title}:layout.title),font:{...layout.title?.font,color:c.texto}}:undefined,font:{...layout?.font,family:getComputedStyle(document.documentElement).getPropertyValue("--font").trim(),color:c.texto},xaxis:eje(layout?.xaxis),yaxis:eje(layout?.yaxis),legend:{...layout?.legend,font:{...layout?.legend?.font,family:getComputedStyle(document.documentElement).getPropertyValue("--font").trim(),color:c.texto}},hoverlabel:{...layout?.hoverlabel,bgcolor:c.fondo,font:{...layout?.hoverlabel?.font,family:getComputedStyle(document.documentElement).getPropertyValue("--font").trim(),color:c.texto}},annotations:layout?.annotations?.map(a=>({...a,font:{...a.font,color:c.texto}}))},config);};}
+if(window.Plotly){const dibujar=Plotly.react.bind(Plotly);Plotly.react=function(destino,datos,layout,config){const c=coloresApariencia(),trazas=datos.map(t=>/observado|^media$/i.test(t.name||"")?{...t,line:{...t.line,color:c.neutro},marker:{...t.marker,color:c.neutro}}:t),eje=e=>({...e,color:c.texto,gridcolor:c.rejilla,zerolinecolor:c.rejilla,title:e?.title?{...e.title,font:{...e.title.font,color:c.texto}}:undefined});return dibujar(destino,trazas,{...layout,paper_bgcolor:c.fondo,plot_bgcolor:c.fondo,title:layout?.title?{...(typeof layout.title==="string"?{text:layout.title}:layout.title),font:{...layout.title?.font,size:15,color:c.texto}}:undefined,font:{...layout?.font,family:getComputedStyle(document.documentElement).getPropertyValue("--font").trim(),color:c.texto},xaxis:eje(layout?.xaxis),yaxis:eje(layout?.yaxis),legend:{...layout?.legend,font:{...layout?.legend?.font,family:getComputedStyle(document.documentElement).getPropertyValue("--font").trim(),color:c.texto}},hoverlabel:{...layout?.hoverlabel,bgcolor:c.fondo,font:{...layout?.hoverlabel?.font,family:getComputedStyle(document.documentElement).getPropertyValue("--font").trim(),color:c.texto}},annotations:layout?.annotations?.map(a=>({...a,font:{...a.font,color:c.texto}}))},config);};}
 function iniciarApariencia(){const control=document.getElementById("temaApariencia"),actualizar=()=>{const oscuro=temaActual()==="oscuro";control.innerHTML=oscuro?'☀':'☾';control.setAttribute("aria-label",oscuro?"Activar modo claro":"Activar modo oscuro");control.title=control.getAttribute("aria-label");control.setAttribute("aria-pressed",String(oscuro));};actualizar();control.addEventListener("click",()=>{document.documentElement.dataset.tema=temaActual()==="oscuro"?"claro":"oscuro";try{localStorage.setItem("vm-apariencia",temaActual());}catch{}actualizar();for(const g of document.querySelectorAll(".js-plotly-plot"))if(g.data&&g.layout)Plotly.react(g,g.data,g.layout,g._context).catch(console.warn);});}
 </script>
 <style>/* Apariencia y composición compacta de Verificación. */
@@ -1377,6 +1377,43 @@ body.nwp-live #paginaPronosticos .ws-tools #estadoVisor:not([hidden]){display:bl
 body.nwp-live #paginaPronosticos .ws-tools [hidden],body.nwp-live #paginaValidacion .ws-tools [hidden]{display:none!important}
 #paginaMapas #cmpAnalisisIntegrado .c2-analisis-cabecera{background:var(--surface)}
 #sondeoResultado:has(#sondeoGrafica[style*="visibility: hidden"])>:not(#sondeoEstado){display:none!important}
+</style><style id="c5-layout">
+body .masthead .masthead-bar{position:relative;max-width:none!important;padding-right:54px!important}
+body .masthead .marca-texto strong{font-size:clamp(17px,1.35vw,21px)!important}
+body .masthead .marca-texto small{font-size:12px!important}
+body .masthead #temaApariencia{position:absolute!important;inset:7px 12px auto auto!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:23px!important;width:36px!important;height:36px!important}
+body.nwp-live #wsRail a,body #wsRail a{font-size:11px!important}
+body.nwp-live #contenidoPrincipal :is(#paginaPronosticos,#paginaValidacion,#paginaMapas) :is(.ws-tools,.hmap-sidebar) :is(button,label,select,.modelo-check,.ciclo-check,.val-etiqueta,.titulo-pronostico,.cmp-etiqueta,.titulo,.ws-tools-label,.hmap-side-title){font-family:var(--font)!important;font-size:12px!important;line-height:1.3!important}
+body.nwp-live #paginaValidacion .ws-tools .r-val-filtros #validacionCiclos{display:flex!important;width:100%!important;max-width:none!important;justify-content:center!important;gap:5px;margin:0 auto!important}
+#paginaValidacion .ws-tools .r-val-filtros #validacionCiclos button{flex:0 1 65px!important;min-width:0!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) :is(#valInfo,#infoEstacion){text-align:left!important;font-size:13px!important;padding:9px!important}
+.ficha-estacion{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 9px;margin:6px 0 0;font:12px/1.45 var(--font);text-align:left}
+.ficha-estacion dt,.ficha-estacion dd{margin:0;overflow-wrap:anywhere}.ficha-estacion dt{color:var(--muted)}.ficha-estacion dd{color:var(--ink);font-variant-numeric:tabular-nums}
+#paginaValidacion .ws-tools :is(#valEstado,#depEstado,#regEstado){font:12px/1.45 var(--font)!important;text-align:left!important;padding:6px 9px!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results-body :is(.panel-grafica,.grafica,.val-grafica,#depCajas,#regCajas,#sondeoResultado){box-sizing:border-box;width:100%!important;max-width:1040px!important;margin-inline:auto!important}
+body.nwp-live #paginaMapas #cmpAnalisisContenido :is(.fss-marco,#cmpModeGrafica,#cmpFssGrafica){max-width:1040px!important;margin-inline:auto!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results-body :is(h2,h3,.titulo-panel),#paginaMapas #cmpAnalisisContenido>section h2{font-size:16px!important}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis{gap:0!important}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis:not(:has(.c2-activo)) #cmpVistaMapa{height:calc(100% - 40px)!important}
+body.nwp-live #paginaMapas #cmpAnalisisIntegrado{display:flex;flex-direction:column;padding:0!important;overflow:hidden!important}
+#paginaMapas #cmpAnalisisIntegrado .c2-analisis-cabecera{padding:4px 10px!important;flex:0 0 39px;min-height:39px;gap:0;border:0}
+#paginaMapas #cmpAnalisisIntegrado .c2-analisis-cabecera>div:first-child{display:none}
+#paginaMapas #cmpAnalisisAcciones{width:100%;display:flex;flex-wrap:nowrap;gap:5px}
+#paginaMapas #cmpAnalisisContenido{overflow:auto;padding:10px 12px;flex:1;min-height:0}
+#paginaMapas #cmpAnalisisIntegrado:not(.c2-activo) :is(#cmpAnalisisContenido,.c3-result-toggle){display:none!important}
+#paginaMapas #cmpAnalisisIntegrado[hidden]{display:none!important}
+.ws-results-header .analysis-close,#cmpAnalisisAcciones .analysis-close{margin-left:0}
+.analysis-reopen,.analysis-closed :is(.analysis-close,.analysis-expand),.c4-expanded .analysis-expand{display:none!important}
+.analysis-closed .analysis-reopen{display:inline-block!important}
+body.nwp-live:has(.pagina:not([hidden]) .ws-workspace:not([hidden]) .analysis-closed:not(.nwp-gadget-hidden)){--c3-result-height:38px}
+.analysis-closed .ws-results-body{display:none!important}
+body.analysis-full :is(.masthead,#wsRail,.ws-tools,.hmap-sidebar){visibility:hidden!important}
+body.analysis-full.nwp-live :is(#paginaMapas.exp-workspace,#paginaValidacion,#paginaPronosticos){inset:0!important}
+body.analysis-full.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results.c4-expanded,body.analysis-full.nwp-live #paginaMapas #cmpDisposicion.c4-expanded{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:none!important;margin:0!important;z-index:1000!important}
+body.analysis-full.nwp-live #paginaMapas #cmpDisposicion.c4-expanded #cmpVistaMapa{display:none!important}
+body.analysis-full.nwp-live #paginaMapas #cmpDisposicion.c4-expanded #cmpAnalisisIntegrado{height:100%!important}
+body.analysis-full .ws-map-stage{visibility:hidden!important}
+@media(max-width:800px){body .masthead .marca-texto strong{font-size:16px!important}body .masthead .marca-texto small{font-size:11px!important}}
 </style></head>
 <body>
 
@@ -1727,6 +1764,7 @@ function actualizarAnalisisPP(){
  actualizarVistasFss();
  for(const id of ['cmpMode','cmpFss']){const panel=document.getElementById(id);if(panel)panel.hidden=(id==='cmpMode'?'mode':'fss')!==analisisPP;}
  root.classList.toggle('c2-activo',analisisPP!=='ninguno');
+ if(analisisPP==='ninguno'&&document.getElementById('cmpDisposicion').classList.contains('c4-expanded')){document.getElementById('cmpDisposicion').classList.remove('c4-expanded');document.body.classList.remove('analysis-full');}
  const ayuda=document.getElementById('cmpAnalisisInstruccion');if(ayuda)ayuda.hidden=analisisPP!=='ninguno';
  if(root.hidden||analisisPP==='ninguno')return;
  if(analisisPP==='mode')mostrarMode(version);else mostrarFss(version);
@@ -1881,7 +1919,7 @@ if(trazas.length){marco.hidden=false;await Plotly.react('cmpModeGrafica',trazas,
 let fechaInicialElegida=false;
 function elegirFechaInicial(){if(fechaInicialElegida)return;fechaInicialElegida=true;const actual=hoy(),primera=sumar(actual,-3),fechas=catalogo.filter(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha>=primera&&e.fecha<=actual).map(e=>e.fecha).sort();if(!fechas.length)return;fecha=fechas.at(-1);productos[0]=catalogo.some(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha===fecha&&e.fuente==='interpolado')?'obs_interpolado':'obs_pisco';productos[1]='gfs';}
 async function refrescar(){fssPromesas.clear();modePromesas.clear();const b=document.getElementById('cmpRefrescar');b.disabled=true;estado('Consultando mapas disponibles…');try{await listado();elegirFechaInicial();cache.clear();actualizar();}catch(error){catalogo=[];actualizar();estado(error.message,true);}finally{b.disabled=false;}}
-function abrir(){if(pagina.hidden)return;if(!iniciado){iniciado=true;fecha=hoy();actualizar();refrescar();}else requestAnimationFrame(ajustarVisores);}
+function abrir(){if(pagina.hidden){analisisPP='ninguno';actualizarAnalisisPP();return;}if(!iniciado){iniciado=true;fecha=hoy();actualizar();refrescar();}else requestAnimationFrame(ajustarVisores);}
 function crearGrupoAnalisis(){
  const grupo=document.createElement('div');grupo.id='cmpVerificacionPP';grupo.className='cmp-vistas';grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Evaluación de precipitación');
  for(const [valor,texto] of [['fss','FSS'],['mode','MODE']])grupo.append(boton(texto,valor,false,()=>{
@@ -2219,6 +2257,13 @@ if(categoria==="CO"||estado.includes("CONVENCIONAL"))return "Convencional";
 if(estado.includes("AUTOMAT")||["EMA","EAMA","EHA","EHMA","EAA"].includes(categoria))return "Automática";
 return "Sin tipo identificado";
 }
+function mostrarFicha(contenedor,estacion){
+ const ficha=document.createElement('dl');ficha.className='ficha-estacion';
+ for(const [campo,valor] of [['Código',estacion.codigo],['Red',tipoRed(estacion)+(estacion.categoria?' · '+estacion.categoria:'')],['Departamento',estacion.departamento],['Provincia',estacion.provincia],['Latitud',estacion.latitud.toFixed(5)],['Longitud',estacion.longitud.toFixed(5)]]){
+  const etiqueta=document.createElement('dt'),dato=document.createElement('dd');etiqueta.textContent=campo;dato.textContent=valor;ficha.append(etiqueta,dato);
+ }
+ contenedor.append(ficha);
+}
 function actualizarInfoEstacion(){
 if(window.VmSondeos?.activo){window.VmSondeos.pintarControles();return;}
 const contenedor=document.getElementById("infoEstacion"),codigo=document.getElementById("estacionSelect").value;
@@ -2226,10 +2271,7 @@ const estacion=estaciones.find(e=>e.codigo===codigo);
 contenedor.replaceChildren();
 if(!estacion){const mensaje=document.createElement("span");mensaje.className="info-estacion-vacia";mensaje.textContent="Seleccione una estación para consultar su información.";contenedor.appendChild(mensaje);return;}
 const nombre=document.createElement("strong");nombre.textContent=estacion.estacion;contenedor.appendChild(nombre);
-const datos=document.createElement("div");datos.className="info-estacion-datos";
-const detalles=[`Código: ${estacion.codigo}`,`Tipo: ${tipoRed(estacion)}${estacion.categoria?` · ${estacion.categoria}`:""}`,`Departamento: ${estacion.departamento}`,`Provincia: ${estacion.provincia}`,`Latitud: ${estacion.latitud.toFixed(5)} · Longitud: ${estacion.longitud.toFixed(5)}`];
-for(const detalle of detalles){const texto=document.createElement("span");texto.textContent=detalle;datos.appendChild(texto);}
-contenedor.appendChild(datos);
+mostrarFicha(contenedor,estacion);
 }
 function colorEstacion(estacion){const tipo=tipoRed(estacion);return tipo==="Convencional"?"#ce8589":tipo==="Automática"?"#6b98c7":"#9aa3ad";}
 function escaparHTML(valor){return String(valor).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -2964,10 +3006,7 @@ const estacion=estaciones.find(e=>e.codigo===codigo);
 contenedor.replaceChildren();
 if(!estacion){const mensaje=document.createElement("span");mensaje.className="info-estacion-vacia";mensaje.textContent="Seleccione una estación para consultar su información.";contenedor.appendChild(mensaje);return;}
 const nombre=document.createElement("strong");nombre.textContent=estacion.estacion;contenedor.appendChild(nombre);
-const datos=document.createElement("div");datos.className="info-estacion-datos";
-const detalles=[`Código: ${estacion.codigo}`,`Tipo: ${tipoRed(estacion)}${estacion.categoria?` · ${estacion.categoria}`:""}`,`Departamento: ${estacion.departamento}`,`Provincia: ${estacion.provincia}`,`Latitud: ${estacion.latitud.toFixed(5)} · Longitud: ${estacion.longitud.toFixed(5)}`];
-for(const detalle of detalles){const texto=document.createElement("span");texto.textContent=detalle;datos.appendChild(texto);}
-contenedor.appendChild(datos);
+mostrarFicha(contenedor,estacion);
 }
 function valPopupGrupo(grupo){
 const contenedor=document.createElement("div");
@@ -3160,7 +3199,7 @@ function depEscala(){return escalaTerritorialComun(dep.datos,catalogoTerritorial
 function depActualizarMapa(){
 if(!dep.mapa||!dep.geo)return;const escala=depEscala();
 const estilo=f=>{const clave=depClave(depNombre(f)),media=depResumen(dep.grupos.get(clave)?.modelos.get(dep.modelo)||[],dep.metrica).media;return{color:clave===dep.seleccion?"#183e60":"#718596",weight:clave===dep.seleccion?2.8:.8,fillColor:colorEscalaTerritorial(escala,media),fillOpacity:.85};};
-if(!dep.capa){dep.capa=L.geoJSON(dep.geo,{style:estilo,onEachFeature:(f,capa)=>{capa.bindTooltip("");capa.on("click",()=>{dep.seleccion=depClave(depNombre(f));depActualizarVista();irAResultado(prefijo+"Tabla");});}}).addTo(dep.mapa);limitarMapaPeru(dep.mapa);encuadreNacional(dep.mapa);}else dep.capa.setStyle(estilo);
+if(!dep.capa){dep.capa=L.geoJSON(dep.geo,{style:estilo,onEachFeature:(f,capa)=>{capa.bindTooltip("");capa.on("click",()=>{dep.seleccion=depClave(depNombre(f));document.dispatchEvent(new Event("territorioSeleccionado"));depActualizarVista();irAResultado(prefijo+"Tabla");});}}).addTo(dep.mapa);limitarMapaPeru(dep.mapa);encuadreNacional(dep.mapa);}else dep.capa.setStyle(estilo);
 dep.capa.eachLayer(capa=>{const nombre=depNombre(capa.feature),r=depResumen(dep.grupos.get(depClave(nombre))?.modelos.get(dep.modelo)||[],dep.metrica);capa.setTooltipContent(`<strong>${escaparHTML(nombre)}</strong><br>${MODELOS_VALIDACION[dep.modelo].nombre} · ${depEtiquetas[dep.metrica]}: ${depFormatear(r.media)}<br>Promedio de ${r.n} estaciones`);});
 ui.getElementById("depLeyenda").innerHTML=leyendaEscalaTerritorial(escala,depEtiquetas[dep.metrica],depUnidad());
 ui.getElementById("depTituloMapa").innerHTML=`${MODELOS_VALIDACION[dep.modelo].nombre} · ${depEtiquetas[dep.metrica]}<small>Promedio entre estaciones · ${nombreDia(dep.horizonte)} · ${val.ciclo}Z</small>`;
@@ -3647,16 +3686,27 @@ function resize(){requestAnimationFrame(()=>{for(const el of document.querySelec
 }});}
 function updateResults(){
  const scope=currentScope(),pane=scope?.querySelector('.ws-results');
- const has=route==='pronosticos'?!!($('estacionSelect').value||!$('sondeoResultado').hidden):
- route==='validacion'&&(scope?.id!=='valPorEstacion'||!!$('valEstacion').value);
+ const has=route==='pronosticos'?($('estacionSelect').value||!$('sondeoResultado').hidden):
+ route==='validacion'&&(scope?.id==='valPorDepartamento'?dep.seleccion:scope?.id==='valPorRegion'?reg.seleccion:$('valEstacion').value);
+ const key=has?(route==='pronosticos'?($('sondajeSelect').value||$('estacionSelect').value):String(has)):'';
+ if(pane&&pane.dataset.selection!==key){pane.dataset.selection=key;pane.classList.remove('analysis-closed');}
+ if(!has&&pane?.classList.contains('c4-expanded'))salirPantalla();
  pane?.classList.toggle('nwp-gadget-hidden',!has);
  document.body.classList.toggle('c3-results-visible',!!has);
 }
-function bindExpansion(head,panel){
- const b=document.createElement('button');b.type='button';b.className='c3-result-toggle';
- const update=()=>{const on=panel.classList.contains('c4-expanded');b.textContent=on?'Reducir análisis':'Ampliar análisis';b.setAttribute('aria-expanded',String(on));};
- b.addEventListener('click',()=>{panel.classList.toggle('c4-expanded');update();resize();});head.append(b);update();
+function salirPantalla(){
+ document.body.classList.remove('analysis-full');
+ document.querySelectorAll('.c4-expanded').forEach(p=>p.classList.remove('c4-expanded'));
+ resize();
 }
+function bindExpansion(head,panel){
+ const cmp=panel.id==='cmpDisposicion';
+ const add=(label,cls,action)=>{const b=document.createElement('button');b.type='button';b.className='c3-result-toggle '+cls;b.textContent=label;b.addEventListener('click',action);head.append(b);return b;};
+ const expand=add('Ampliar','analysis-expand',()=>{panel.classList.add('c4-expanded');document.body.classList.add('analysis-full');close.focus();resize();});
+ const close=add('Contraer','analysis-close',()=>{salirPantalla();if(cmp){const elegido=$('cmpVerificacionPP').querySelector('[aria-pressed="true"]');elegido?.click();elegido?.focus();}else{panel.classList.add('analysis-closed');reopen.focus();}resize();});
+ const reopen=cmp?null:add('Ver análisis','analysis-reopen',()=>{panel.classList.remove('analysis-closed');expand.focus();resize();});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('analysis-full')){salirPantalla();document.querySelector('.pagina:not([hidden]) .analysis-expand:not([hidden])')?.focus();}});
 function bindMobileFilters(){
  const sections=[...document.querySelectorAll('#paginaPronosticos .ws-tools,#paginaValidacion .ws-tools,#paginaMapas .hmap-sidebar')];
  for(const panel of sections){
@@ -3667,7 +3717,7 @@ function bindMobileFilters(){
  }
 }
 function activateRoute(){
- route=actualRoute();document.body.classList.toggle('nwp-live',route!=='inicio');document.body.classList.toggle('nwp-maps',route==='mapas');
+ salirPantalla();route=actualRoute();document.body.classList.toggle('nwp-live',route!=='inicio');document.body.classList.toggle('nwp-maps',route==='mapas');
  document.body.classList.remove('c3-filters-expanded');
  for(const b of document.querySelectorAll('.c3-mobile-toggle')){b.textContent='Parámetros  ▾';b.setAttribute('aria-expanded','false');}
  updateResults();
@@ -3675,8 +3725,8 @@ function activateRoute(){
 }
 for(const pane of document.querySelectorAll('.ws-results'))bindExpansion(pane.querySelector('.ws-results-header'),pane);
 bindExpansion($('cmpAnalisisAcciones'),$('cmpDisposicion'));
-document.addEventListener('change',updateResults);
-for(const id of ['infoEstacion','valInfo','sondeoResultado']){
+document.addEventListener('change',updateResults);document.addEventListener('territorioSeleccionado',updateResults);
+for(const id of ['infoEstacion','valInfo','depInfo','regInfo','sondeoResultado']){
  new MutationObserver(updateResults).observe($(id),{attributes:true,attributeFilter:['hidden'],childList:true,subtree:false});
 }
 $('paginaValidacion').addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){updateResults();requestAnimationFrame(()=>encuadreNacional(currentMap()));}});
