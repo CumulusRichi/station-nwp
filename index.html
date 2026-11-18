@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NWP Station · C6 · SENAMHI</title>
+<title>NWP Station</title>
 <meta content="Pronósticos de modelos atmosféricos, observaciones de estaciones y evaluación de su desempeño. Verificación de modelos · SENAMHI." name="description"/>
 <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -1439,13 +1439,24 @@ body .masthead #barraPrincipal .nav a{padding:6px 3px!important;gap:4px;flex:1;f
 #barraPrincipal .nav a span{font-size:14px}
 }
 @media(max-width:365px){body .masthead #barraPrincipal .nav a{font-size:11px!important;padding-inline:1px!important}}
+</style><style>
+body .masthead #barraPrincipal .marca-plataforma{border:0;padding:0}
+body .masthead #barraPrincipal .nav{margin-left:auto!important}
+body .masthead #barraPrincipal #temaApariencia{margin:0!important}
+body .masthead #barraPrincipal{column-gap:12px!important}
+body #contenidoPrincipal :is(#paginaMapas,#paginaValidacion,#paginaPronosticos) :is(#cmpVistas,#cmpCiclos,#cmpVerificacionPP,#validacionCiclos,.val-tabs,.r-val-dias .tipo-pronostico,#cmpAntelacion,#cmpVariables,.ws-tools .tipo-pronostico):not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-items:stretch!important;gap:4px!important;width:100%!important;max-width:none!important}
+body #contenidoPrincipal :is(#paginaMapas,#paginaValidacion) :is(.val-tabs,.r-val-dias .tipo-pronostico,#cmpVariables){grid-template-columns:1fr!important}
+body #contenidoPrincipal #paginaMapas #cmpAntelacion{grid-template-columns:repeat(3,minmax(0,1fr))}
+body #contenidoPrincipal :is(#cmpVistas,#cmpCiclos,#cmpVerificacionPP,#validacionCiclos,.val-tabs,.ws-tools .tipo-pronostico,#cmpVariables,#cmpAntelacion)>button{width:100%!important;min-width:0!important;max-width:none!important;min-height:30px!important;margin:0!important;grid-column:auto!important;align-self:stretch!important;border-radius:4px!important}
+#cmpVistasTitulo{grid-column:1/-1}
+@media(max-width:800px){body .masthead #barraPrincipal{grid-template-columns:minmax(0,1fr) 36px;column-gap:4px!important}body .masthead #barraPrincipal .nav{grid-area:2/1;width:100%!important}body .masthead #barraPrincipal #temaApariencia{grid-area:2/2;width:36px!important}#barraPrincipal .marca-plataforma{grid-area:1/1/2/3}}
 </style></head>
 <body>
 
 
 
 <a class="saltar-contenido" href="#contenidoPrincipal">Ir al contenido</a>
-<header class="masthead"><div class="masthead-bar" id="barraPrincipal"><nav aria-label="Navegación principal" class="nav"><a aria-current="page" class="activo" data-seccion="inicio" href="#inicio"><span aria-hidden="true">⌂</span>Inicio</a><a data-seccion="pronosticos" href="#pronosticos"><span aria-hidden="true">≋</span>Pronósticos</a><a data-seccion="mapas" href="#mapas"><span aria-hidden="true">▦</span>Mapas</a><a data-seccion="validacion" href="#validacion"><span aria-hidden="true">◫</span>Verificación</a></nav><a aria-label="Verificación de modelos, inicio" class="marca-plataforma" href="#inicio"><span class="sello-senamhi">SENAMHI</span><span class="marca-separador"></span><span class="marca-texto"><strong>Verificación de modelos</strong><small>Modelos y observaciones</small></span></a><button aria-label="Activar modo oscuro" aria-pressed="false" class="tema-control tema-boton" id="temaApariencia" type="button">☾</button></div><div class="masthead-scale"></div></header>
+<header class="masthead"><div class="masthead-bar" id="barraPrincipal"><a aria-label="Verificación de modelos, inicio" class="marca-plataforma" href="#inicio"><span class="sello-senamhi">SENAMHI</span><span class="marca-separador"></span><span class="marca-texto"><strong>Verificación de modelos</strong><small>Modelos y observaciones</small></span></a><nav aria-label="Navegación principal" class="nav"><a aria-current="page" class="activo" data-seccion="inicio" href="#inicio"><span aria-hidden="true">⌂</span>Inicio</a><a data-seccion="pronosticos" href="#pronosticos"><span aria-hidden="true">≋</span>Pronósticos</a><a data-seccion="mapas" href="#mapas"><span aria-hidden="true">▦</span>Mapas</a><a data-seccion="validacion" href="#validacion"><span aria-hidden="true">◫</span>Verificación</a></nav><button aria-label="Activar modo oscuro" aria-pressed="false" class="tema-control tema-boton" id="temaApariencia" type="button">☾</button></div><div class="masthead-scale"></div></header>
 <main class="contenedor" id="contenidoPrincipal" tabindex="-1">
 <section aria-labelledby="tituloInicio" class="pagina pagina-activa" data-pagina="inicio" id="paginaInicio"><div class="portada"><div class="portada-texto"><p class="sobretitulo">SENAMHI · MODELAMIENTO ATMOSFÉRICO</p><h1 id="tituloInicio">Verificación <span>de modelos</span></h1><p class="portada-lema">El pronóstico, frente a la observación.</p><p class="portada-descripcion">Pronósticos de modelos atmosféricos, observaciones y evaluación de su desempeño en el Perú.</p><div class="portada-modelos"><span>GFS</span><span>ECMWF</span><span>ETA</span><span>WRF</span><span>WRF LIM</span><span>WRF CN</span><span>WRF CUS</span><span>MPAS</span><span>ETA22-SCA</span><span>ETA22-EQM</span><span>WRF8 ENS</span></div></div><div class="portada-arte"><div class="sen-atmo-v3"><canvas class="sen-globe" aria-hidden="true"></canvas>
 
