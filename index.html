@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NWP Station · Lienzo persistente · SENAMHI</title>
+<title>NWP Station · C2 Lienzo inteligente · SENAMHI</title>
 <meta content="Pronósticos de modelos atmosféricos, observaciones de estaciones y evaluación de su desempeño. Verificación de modelos · SENAMHI." name="description"/>
 <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -1028,31 +1028,146 @@ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-head{top:59px;ri
 @media(prefers-reduced-motion:reduce){.nwp-action,.nwp-gadget-btn{transition:none!important}}
 
 </style>
+<style id="nwpC2Css">
+
+/* C2 / LIENZO INTELIGENTE. Map remains present; tools are docked, not draggable. */
+:root{--c2-radius:13px;--c2-gap:12px;--c2-shadow:0 10px 34px rgba(16,43,31,.17)}
+body.nwp-live #nwpPersistentHint{display:none!important}
+body.nwp-live #nwpDockbar{justify-content:space-between;align-items:center;min-height:50px;box-shadow:var(--c2-shadow);border-radius:var(--c2-radius)}
+.nwp-dock-actions{gap:7px!important;justify-content:flex-end;align-items:center}
+#nwpDockbar .nwp-action{min-height:36px;font-size:12px;font-weight:650;padding:7px 13px;white-space:nowrap}
+#nwpDockbar .nwp-action[aria-pressed="true"]{background:#315947;border-color:#315947;color:#fff}
+.c2-mas-contenedor{position:relative}
+#nwpDockbar #nwpBtnMas{min-width:83px;display:flex;justify-content:center;align-items:center;gap:7px}
+.c2-menu{position:absolute;right:0;top:calc(100% + 10px);z-index:1400;width:208px;padding:6px;background:var(--surface);border:1px solid var(--ws-border);border-radius:12px;box-shadow:var(--c2-shadow)}
+.c2-menu[hidden]{display:none!important}
+.c2-menu button{display:block;width:100%;padding:11px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:600 12px var(--font);text-align:left;cursor:pointer}
+.c2-menu button:hover,.c2-menu button:focus-visible{background:var(--accent);outline:0}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools,
+body.nwp-live #paginaValidacion .s-val-ubicacion.ws-core>.s-val-opciones.ws-tools{
+ position:fixed!important;top:calc(var(--nwp-head) + 73px)!important;bottom:14px!important;
+ left:calc(var(--nwp-rail) + 16px)!important;right:auto!important;width:var(--nwp-tools-width)!important;
+ min-width:0!important;max-width:calc(100vw - var(--nwp-rail) - 35px)!important;
+ height:auto!important;max-height:none!important;resize:none!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border-radius:var(--c2-radius)!important;box-shadow:var(--c2-shadow)!important;
+}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools.nwp-gadget-hidden{display:none!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results{
+ position:fixed!important;top:auto!important;bottom:14px!important;right:16px!important;
+ left:calc(var(--nwp-rail) + var(--nwp-tools-width) + 33px)!important;
+ height:clamp(250px,42vh,480px)!important;max-height:calc(100dvh - var(--nwp-head) - 120px)!important;
+ width:auto!important;min-width:0!important;overflow:hidden!important;resize:none!important;
+ border-radius:var(--c2-radius)!important;box-shadow:var(--c2-shadow)!important;
+}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results.nwp-gadget-hidden{display:none!important}
+body.nwp-live.c2-expand :is(#paginaPronosticos,#paginaValidacion) .ws-results{height:calc(100dvh - var(--nwp-head) - 95px)!important}
+body.nwp-live .ws-results-header,body.nwp-live .nwp-gadget-head{cursor:default!important}
+body.nwp-live #paginaValidacion>.val-barra{max-width:min(700px,calc(100vw - var(--nwp-rail) - var(--nwp-tools-width) - 70px))!important;box-shadow:var(--c2-shadow)!important}
+body.nwp-live #paginaValidacion>.val-barra .val-variable .selector-variable,
+body.nwp-live #paginaValidacion>.val-barra .val-tabs{display:flex;flex-wrap:wrap;justify-content:center!important;align-items:center;gap:6px!important}
+body.nwp-live .ws-tools .modelo-checks,body.nwp-live .ws-tools .ciclos-checks,
+body.nwp-live .ws-tools .tipo-pronostico,body.nwp-live .ws-tools .selector-variable{justify-content:center!important;align-items:center;gap:6px!important}
+body.nwp-live .ws-tools .grupo-pronostico{padding:10px!important}
+body.nwp-live .ws-tools .modelo-check{padding:6px 9px!important;min-height:33px!important}
+body.nwp-live .ws-tools .tipo-pronostico button{min-height:36px!important}
+body.nwp-live .ws-tools .controles{gap:12px!important}
+body.nwp-live .ws-tools .grupo-control{max-width:100%;min-width:0}
+body.nwp-live .ws-tools .panel-pronostico{text-align:center}
+body.nwp-live .ws-tools .panel-opciones .r-selector-titulo{text-align:center}
+body.nwp-live .ws-tools .ws-tools-label{justify-content:center}
+body.nwp-live .ws-results-body{overscroll-behavior:contain}
+body.nwp-live #paginaMapas.exp-workspace{
+ inset:calc(var(--nwp-head) + 73px) 16px 14px calc(var(--nwp-rail) + 16px)!important;
+ width:auto!important;height:auto!important;border-radius:var(--c2-radius);box-shadow:var(--c2-shadow);
+}
+body.nwp-live #paginaMapas.exp-workspace.c2-cmp-focus{inset:calc(var(--nwp-head) + 73px) 8px 8px calc(var(--nwp-rail) + 8px)!important}
+body.nwp-live #paginaMapas .hmap-sidebar{z-index:520;left:10px!important;top:10px!important;bottom:10px!important;width:var(--hmap-side)!important}
+body.nwp-live #paginaMapas #cmpDisposicion{inset:9px 9px 9px calc(var(--hmap-side) + 24px)!important}
+body.nwp-live #paginaMapas.nwp-cmp-sidebar-hidden #cmpDisposicion{left:9px!important}
+body.nwp-live #paginaMapas.nwp-cmp-sidebar-hidden .hmap-sidebar{display:none!important}
+#paginaMapas #cmpDisposicion{overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;background:var(--canvas);}
+#paginaMapas #cmpVistaMapa{position:relative;display:block;flex:0 0 auto;width:100%;height:100%;min-height:300px;isolation:isolate;overflow:hidden;background:var(--canvas)}
+#paginaMapas #cmpDisposicion.c2-con-analisis{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#paginaMapas #cmpDisposicion.c2-con-analisis #cmpVistaMapa{height:clamp(330px,60vh,700px)}
+#paginaMapas #cmpDisposicion.c2-vista-multiple{display:block!important;overflow:hidden!important}
+#paginaMapas #cmpDisposicion.c2-vista-multiple #cmpVistaMapa{height:100%!important}
+#paginaMapas #cmpVistaMapa #cmpPaneles,#paginaMapas #cmpVistaMapa #cmpDivisor{inset:0!important}
+#paginaMapas #cmpVistaMapa #cmpLeyenda{z-index:490}
+#paginaMapas .hmap-sidebar #cmpVistas{display:flex;justify-content:center;gap:6px;margin:0 0 12px;padding:10px 4px 13px;border-bottom:1px solid var(--ws-border)}
+#paginaMapas .hmap-sidebar #cmpVistas>.cmp-etiqueta{flex:0 0 100%;margin:0 0 2px;text-align:center}
+#paginaMapas .hmap-sidebar #cmpVistas button{flex:1 1 100px;max-width:150px;border-radius:8px!important;min-height:36px;font-size:12px}
+#paginaMapas #cmpAnalisisIntegrado{flex:0 0 auto;min-height:140px;background:var(--surface);margin:0!important;padding:20px clamp(12px,2vw,27px) 30px;border-top:1px solid var(--ws-border);color:var(--ink)}
+#paginaMapas #cmpAnalisisIntegrado[hidden]{display:none!important}
+#paginaMapas .c2-analisis-cabecera{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:13px;border-bottom:1px solid var(--ws-border)}
+#paginaMapas .c2-sobretitulo{font-size:10px;font-weight:800;letter-spacing:.11em;color:var(--muted)}
+#paginaMapas .c2-analisis-cabecera h3{font-size:19px;font-weight:700;letter-spacing:-.015em;margin:4px 0}
+#paginaMapas .c2-analisis-cabecera p{font-size:12px;line-height:1.5;margin:0;color:var(--muted)}
+#paginaMapas #cmpAnalisisAcciones .cmp-vistas{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:0}
+#paginaMapas #cmpAnalisisAcciones .cmp-vistas button{min-width:70px;min-height:37px;border-radius:9px!important;font-weight:750;font-size:12px;padding:8px 15px}
+#paginaMapas #cmpAnalisisContenido{padding-top:16px;font-size:12px;color:var(--muted);line-height:1.65;min-width:0}
+#paginaMapas #cmpAnalisisInstruccion{margin:4px 0 0;text-align:center;font-size:12px;color:var(--muted)}
+#paginaMapas #cmpAnalisisContenido>section{color:var(--ink);min-width:0}
+#paginaMapas #cmpAnalisisContenido>section h2{font-size:19px;margin-top:8px}
+#paginaMapas #cmpAnalisisContenido>section .fss-controles{justify-content:center;align-items:center;border-radius:9px;gap:10px}
+#paginaMapas #cmpAnalisisContenido>section .fss-control{justify-content:center;gap:8px}
+#paginaMapas #cmpAnalisisContenido :is(#cmpFssGrafica,#cmpModeGrafica){width:100%;height:380px!important}
+#paginaMapas #cmpAnalisisContenido .fss-tabla{text-align:center}
+#paginaMapas #cmpAnalisisContenido [hidden]{display:none!important}
+@media(max-width:1100px){:root{--nwp-tools-width:280px}body.nwp-live #paginaValidacion>.val-barra{max-width:calc(100vw - var(--nwp-rail) - var(--nwp-tools-width) - 70px)!important}}
+@media(max-width:800px){
+ :root{--nwp-tools-width:min(94vw,440px)}
+ body.nwp-live #nwpDockbar{left:8px!important;right:8px!important;padding:6px 8px;min-height:48px}
+ #nwpDockbar .nwp-dock-brand strong{font-size:11px}
+ #nwpDockbar .nwp-dock-actions{gap:4px!important}
+ #nwpDockbar .nwp-action{min-height:34px;font-size:11px;padding:5px 9px}
+ #nwpDockbar #nwpBtnMas{min-width:43px}
+ #nwpDockbar #nwpBtnMas span{display:none}
+ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools,
+ body.nwp-live #paginaValidacion .s-val-ubicacion.ws-core>.s-val-opciones.ws-tools{
+   top:auto!important;left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;max-width:none!important;
+   height:auto!important;max-height:min(58dvh,510px)!important;border-radius:15px 15px 11px 11px!important;
+ }
+ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results{top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;width:auto!important;height:48dvh!important;max-height:68dvh!important}
+ body.nwp-live.c2-expand :is(#paginaPronosticos,#paginaValidacion) .ws-results{height:calc(100dvh - var(--nwp-head) - 68px)!important}
+ body.nwp-live #paginaValidacion>.val-barra{top:calc(var(--nwp-head) + 58px)!important;left:8px!important;right:8px!important;max-width:none!important;gap:7px!important;padding:8px!important}
+ body.nwp-live #paginaMapas.exp-workspace{inset:calc(var(--nwp-head) + 58px) 6px 7px 6px!important}
+ body.nwp-live #paginaMapas .hmap-sidebar{left:7px!important;right:7px!important;top:7px!important;bottom:auto!important;width:auto!important;height:min(34dvh,250px)!important}
+ body.nwp-live #paginaMapas #cmpDisposicion{inset:calc(min(34dvh,250px) + 17px) 7px 7px!important}
+ body.nwp-live #paginaMapas.nwp-cmp-sidebar-hidden #cmpDisposicion{inset:7px!important}
+ #paginaMapas #cmpDisposicion.c2-con-analisis #cmpVistaMapa{height:clamp(290px,51dvh,480px)}
+ #paginaMapas #cmpAnalisisIntegrado{padding:14px 10px 22px}
+ #paginaMapas .c2-analisis-cabecera{justify-content:center;text-align:center}
+ #paginaMapas #cmpAnalisisContenido :is(#cmpFssGrafica,#cmpModeGrafica){height:300px!important}
+}
+@media(max-width:900px){
+ #paginaMapas .hmap-side-body #cmpVistas{grid-column:1 / -1!important;grid-row:1!important;justify-self:stretch;width:100%;padding:7px 3px!important;margin:0 0 5px!important}
+ #paginaMapas #cmpMes{grid-column:1!important;grid-row:2!important;align-self:end}
+ #paginaMapas .hmap-sidebar #cmpFechas{grid-column:1!important;grid-row:3!important}
+ #paginaMapas .hmap-sidebar .cmp-controles{grid-column:2!important;grid-row:2 / span 3!important}
+}
+@media(max-width:440px){#nwpDockbar .nwp-dock-brand{flex:0 1 100px}#nwpDockbar .nwp-dock-brand small{display:none}#nwpDockbar .nwp-action{font-size:10px;padding:5px 6px}#nwpDockbar .nwp-dock-actions{flex-shrink:0}#paginaMapas #cmpAnalisisAcciones .cmp-vistas button{min-width:74px}}
+@media(prefers-reduced-motion:reduce){.nwp-action,.c2-menu button{transition:none!important}}
+
+</style>
 </head>
 <body>
 
 <div id="nwpPersistentSurface" aria-hidden="true"><div id="nwpPersistentMap"></div><div id="nwpPersistentHint">Mapa base persistente · la información temática cambia según el módulo</div></div>
-<nav id="nwpDockbar" aria-label="Herramientas del espacio cartográfico">
- <div class="nwp-dock-brand"><span class="nwp-led"></span><span><strong id="nwpDockStatus">Pronósticos</strong><small id="nwpDockDetail">Mapa y herramientas de análisis</small></span></div>
- <div class="nwp-dock-actions">
-  <button type="button" class="nwp-action" data-nwp-gadget="tools" aria-pressed="true">☷ Herramientas</button>
-  <button type="button" class="nwp-action" data-nwp-gadget="results" aria-pressed="true">▤ Resultados</button>
-  <span class="nwp-divider" aria-hidden="true"></span>
-  <button type="button" class="nwp-action" data-nwp-mode="mapa" aria-pressed="false">Mapa</button>
-  <button type="button" class="nwp-action" data-nwp-mode="analisis" aria-pressed="true">Análisis</button>
-  <button type="button" class="nwp-action" data-nwp-mode="expandido" aria-pressed="false">Expandido</button>
-  <span class="nwp-divider" aria-hidden="true"></span>
-  <button type="button" class="nwp-action" id="nwpCompareExpand" hidden>⛶ Ampliar comparador</button>
-  <button type="button" class="nwp-action" id="nwpResetLayout" title="Restablecer la posición de los gadgets">↺ Ordenar</button>
- </div>
+<nav id="nwpDockbar" aria-label="Barra de herramientas del espacio de trabajo">
+  <div class="nwp-dock-brand"><span class="nwp-led" aria-hidden="true"></span><span><strong id="nwpDockStatus">Pronósticos</strong><small id="nwpDockDetail">Selecciona una estación en el mapa</small></span></div>
+  <div class="nwp-dock-actions">
+    <button class="nwp-action" id="nwpBtnFiltros" type="button" aria-expanded="false">☷ Filtros</button>
+    <button class="nwp-action" id="nwpBtnAnalisis" type="button" aria-expanded="false">▤ Análisis</button>
+    <div class="c2-mas-contenedor"><button class="nwp-action nwp-mas" id="nwpBtnMas" type="button" aria-controls="nwpMasMenu" aria-expanded="false" aria-label="Más opciones">⋯ <span>Más</span></button>
+      <div id="nwpMasMenu" class="c2-menu" hidden role="group" aria-label="Opciones de visualización">
+        <button type="button" id="nwpBtnExpandir">⛶ Ampliar análisis</button>
+        <button type="button" id="nwpBtnRestablecer">↺ Restablecer vista</button>
+        <button type="button" id="nwpBtnPeru">⌖ Ver todo el Perú</button>
+      </div>
+    </div>
+  </div>
 </nav>
-<aside id="nwpCmpWidget" aria-label="Herramienta especializada de mapas">
- <span class="nwp-led"></span><strong>Visor cartográfico</strong>
- <p>El mapa de fondo sigue activo. El comparador es un gadget especializado con sus propias capas GeoTIFF y vistas sincronizadas, para conservar las funciones existentes.</p>
- <button class="nwp-action" type="button" onclick="document.getElementById('nwpCompareExpand')?.click()">⛶ Ampliar o reducir el comparador</button>
- <button class="nwp-action" type="button" onclick="location.hash='#pronosticos'">↩ Estaciones y pronósticos</button>
- <button class="nwp-action" type="button" onclick="location.hash='#validacion'">▤ Abrir verificación</button>
-</aside>
+
 
 <aside class="ws-rail" id="wsRail" aria-label="Navegación del espacio de trabajo">
 <a class="ws-rail-logo" href="#inicio" aria-label="NWP Station: inicio">N</a>
@@ -1187,7 +1302,10 @@ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-head{top:59px;ri
 <div class="cmp-contexto" id="cmpContexto"></div><div class="cmp-cabecera"><h2 id="cmpTitulo"></h2><div class="cmp-acciones"><span class="cmp-resumen" id="cmpResumen"></span><button class="cmp-ampliar cmp-ampliar-todos" id="cmpAmpliarTodos" type="button" disabled aria-pressed="false" aria-controls="cmpGrandes cmpMiniaturas">↗ Ampliar todos</button></div></div>
 <p class="cmp-ayuda">La opción <strong>Ampliar</strong> aumenta un mapa; <strong>Ampliar todos</strong> aumenta todos los modelos. La selección de una celda muestra su valor.</p>
 <div class="cmp-disposicion" id="cmpDisposicion"><div id="cmpPaneles"></div><div id="cmpSelectoresCapas"></div><div id="cmpDivisor"></div></div>
-<div class="cmp-leyenda" id="cmpLeyenda"></div><p aria-live="polite" class="cmp-estado" id="cmpEstado" role="status"></p><button class="cmp-refrescar" id="cmpRefrescar" type="button">Actualizar disponibilidad</button>
+<div class="cmp-leyenda" id="cmpLeyenda"></div><section id="cmpAnalisisIntegrado" class="c2-analisis-pp" aria-labelledby="cmpAnalisisTitulo" hidden>
+ <div class="c2-analisis-cabecera"><div><span class="c2-sobretitulo">EVALUACIÓN ESPACIAL · PISCO</span><h3 id="cmpAnalisisTitulo">Análisis de precipitación</h3><p>Consulta FSS o MODE sin cerrar los mapas comparados.</p></div><div id="cmpAnalisisAcciones"></div></div>
+ <div class="c2-analisis-contenido" id="cmpAnalisisContenido"><p id="cmpAnalisisInstruccion">Selecciona FSS o MODE para explorar sus resultados en esta misma comparación.</p></div>
+</section><p aria-live="polite" class="cmp-estado" id="cmpEstado" role="status"></p><button class="cmp-refrescar" id="cmpRefrescar" type="button">Actualizar disponibilidad</button>
 </div>
 <script>
 (()=>{
@@ -1244,7 +1362,7 @@ function paddingPeru(m){return Math.min(48,m.getSize().y*.08);}
 function encuadrarPeru(m){const y=paddingPeru(m)/2;m.fitBounds(limites,{paddingTopLeft:[15,y],paddingBottomRight:[15,y],animate:false});}
 function limitarZoom(mapa){const minimo=Math.max(0,mapa.getBoundsZoom(L.latLngBounds(limites),false,L.point(30,paddingPeru(mapa))));mapa.setMinZoom(minimo);return minimo;}
 function ajustarVisores(){
-const fg=document.getElementById(vistaMapas==='mode'?'cmpModeGrafica':'cmpFssGrafica');if(esVerificacionPP()&&fg?.data&&fg.offsetWidth)Plotly.Plots.resize(fg).catch(()=>{});
+const fg=document.getElementById(analisisPP==='mode'?'cmpModeGrafica':'cmpFssGrafica');if(analisisPP!=='ninguno'&&fg?.data&&fg.offsetWidth)Plotly.Plots.resize(fg).catch(()=>{});
 sincronizando=true;
 try{for(const {mapa} of visores.values()){if(!mapa.getContainer().offsetWidth||!mapa.getContainer().offsetHeight)continue;mapa.invalidateSize({pan:false});const minimo=limitarZoom(mapa);if(vistaCompartida)mapa.setView(vistaCompartida.centro,Math.max(minimo,vistaCompartida.zoom),{animate:false,reset:true});else encuadrarPeru(mapa);}}finally{sincronizando=false;}
 }
@@ -1282,8 +1400,8 @@ async function listado(){const r=await fetch("https://api.github.com/repos/Cumul
 function vacio(contenedor,titulo,texto){contenedor.replaceChildren();const d=document.createElement("div");d.className="cmp-vacio";const h=document.createElement("strong");h.textContent=titulo;const p=document.createElement("span");p.textContent=texto;d.append(h,p);contenedor.appendChild(d);}
 // Capas independientes, con idéntica cámara, recortadas mediante divisorias nativas.
 let cantidadCapas=2,cortes=[50],productos=['obs_interpolado','gfs','ecmwf','wrf5'];
-let vistaMapas='comparacion';
-function esVerificacionPP(){return vistaMapas==='fss'||vistaMapas==='mode';}
+let vistaMapas='comparacion', analisisPP='ninguno';
+function esVerificacionPP(){return false;} // MODE y FSS integrados debajo del mapa; no reemplazan el visor.
 const enLectura=new Map();
 function nombreProducto(p){return p==='obs_interpolado'?'INTERPOLADO':p==='obs_pisco'?'PISCO':nombres[p]||p;}
 function entradaProducto(p){return p.startsWith('obs_')?catalogo.find(e=>e.modelo==='observado'&&e.fecha===fecha&&e.variable===variable&&e.fuente===(p==='obs_pisco'?'pisco':'interpolado')):catalogo.find(e=>e.modelo===p&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());}
@@ -1333,15 +1451,16 @@ if(!entrada){const n=document.createElement('div');n.className='hmap-sin-datos';
 const pintar=valores=>{const v=valores[0];if(!valido(v)||!pasaFiltroVisible(v,variableActual))return null;return escala.find(([a,b])=>v>=a&&v<b)?.[2]||null;};const capa=new GeoRasterLayer({georaster:raster,opacity:.88,resolution:64,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,resampleMethod:'nearest',pixelValuesToColorFn:pintar});capa.addTo(mapa);Object.assign(visores.get('panel'+i),{capa,pintar});visor.consultar=e=>{const p=Number(raster.projection)===3857?L.CRS.EPSG3857.project(e.latlng):{x:e.latlng.lng,y:e.latlng.lat},fila=Math.floor((raster.ymax-p.y)/raster.pixelHeight),col=Math.floor((p.x-raster.xmin)/raster.pixelWidth);let valor='Sin datos en esta ubicación';if(fila>=0&&fila<raster.height&&col>=0&&col<raster.width){const v=raster.values[0][fila][col];if(valido(v))valor=`<strong>${v.toFixed(variableActual==='pp24h'?2:1)} ${unidad}</strong>`;}L.popup().setLatLng(e.latlng).setContent(valor).openOn(mapa);};mapa.on("click",visor.consultar);
 }catch(error){if(!vigente()||error.name==='AbortError')return;const v=visores.get('panel'+i);if(v){v.mapa.remove();visores.delete('panel'+i);}vacio(div,'No se pudo cargar '+titulo,error.message);}}
 function actualizar(foco){
+if(vistaMapas!=='comparacion'||variable!=='pp24h')analisisPP='ninguno';
 if(!esVerificacionPP()&&!document.getElementById('cmpDisposicion').classList.contains('hmap-fss')&&document.getElementById('cmpDisposicion').classList.contains('hmap-cuatro')===(vistaMapas==='cuatro')&&visores.size===cantidadCapas){
   actualizarVistasFss();prepararFiltroVisible();controles();
   document.getElementById('cmpSelectoresCapas').replaceChildren();selectoresCapas();datosContexto();
   for(let i=0;i<cantidadCapas;i++)refrescarCapa(i);
   const existentes=catalogo.filter(e=>e.modelo!=='observado'&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());
   document.getElementById('cmpResumen').textContent=existentes.length+' de '+Object.keys(nombres).length+' modelos disponibles';
-  estado('');return;
+  estado('');actualizarAnalisisPP();return;
 }
-destruir();if(esVerificacionPP()&&variable!=='pp24h')vistaMapas='comparacion';actualizarVistasFss();prepararFiltroVisible();const areaFss=document.getElementById('cmpDisposicion');areaFss.classList.toggle('hmap-fss',esVerificacionPP());const panelFss=document.getElementById('cmpFss');if(panelFss)panelFss.hidden=vistaMapas!=='fss';const panelMode=document.getElementById('cmpMode');if(panelMode)panelMode.hidden=vistaMapas!=='mode';if(esVerificacionPP()){areaFss.classList.remove('hmap-cuatro');controles();datosContexto();estado('');if(vistaMapas==='mode')mostrarMode(version);else mostrarFss(version);return;}document.getElementById('cmpDisposicion').classList.toggle('hmap-cuatro',vistaMapas==='cuatro');controles();selectoresCapas();datosContexto();const token=version,root=document.getElementById('cmpPaneles');for(let i=0;i<cantidadCapas;i++){const panel=document.createElement('article');panel.id='cmpCapa'+i;panel.className='hmap-capa';const d=document.createElement('div');d.id='cmpMapa_panel'+i;d.className='cmp-mapa';panel.append(d);root.append(panel);cargarPanel(i,entradaProducto(productos[i]),token);}crearMandos();const existentes=catalogo.filter(e=>e.modelo!=='observado'&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());document.getElementById('cmpResumen').textContent=existentes.length+' de '+Object.keys(nombres).length+' modelos disponibles';estado('');const modo=document.getElementById('cmpNumeroCapas');if(modo){modo.textContent=cantidadCapas===2?'Comparar 3 TIFF':'Comparar 2 TIFF';modo.setAttribute('aria-pressed',String(cantidadCapas===3));}if(Number.isInteger(foco))document.querySelector('#cmpSeleccionCapa'+foco+' [aria-pressed="true"]')?.focus({preventScroll:true});requestAnimationFrame(ajustarVisores);}
+destruir();actualizarVistasFss();prepararFiltroVisible();document.getElementById('cmpDisposicion').classList.toggle('hmap-cuatro',vistaMapas==='cuatro');controles();selectoresCapas();datosContexto();const token=version,root=document.getElementById('cmpPaneles');for(let i=0;i<cantidadCapas;i++){const panel=document.createElement('article');panel.id='cmpCapa'+i;panel.className='hmap-capa';const d=document.createElement('div');d.id='cmpMapa_panel'+i;d.className='cmp-mapa';panel.append(d);root.append(panel);cargarPanel(i,entradaProducto(productos[i]),token);}crearMandos();const existentes=catalogo.filter(e=>e.modelo!=='observado'&&e.fecha===fecha&&e.variable===variable&&e.inicializacion===inicializacion());document.getElementById('cmpResumen').textContent=existentes.length+' de '+Object.keys(nombres).length+' modelos disponibles';estado('');const modo=document.getElementById('cmpNumeroCapas');if(modo){modo.textContent=cantidadCapas===2?'Comparar 3 TIFF':'Comparar 2 TIFF';modo.setAttribute('aria-pressed',String(cantidadCapas===3));}if(Number.isInteger(foco))document.querySelector('#cmpSeleccionCapa'+foco+' [aria-pressed="true"]')?.focus({preventScroll:true});requestAnimationFrame(ajustarVisores);actualizarAnalisisPP();}
 const modelosVerificacionPP=Object.keys(nombres).filter(m=>!['wrf2_lima','wrf2_cusco','wrf1_cn'].includes(m));
 // Verificación precalculada: los CSV se cargan solo al abrir cada sección.
 const fssPromesas=new Map(),fssReferencia='piscopp';
@@ -1372,12 +1491,34 @@ function prepararFss(){
 let p=document.getElementById('cmpFss');if(p)return p;
 p=document.createElement('section');p.id='cmpFss';p.hidden=true;p.setAttribute('aria-label','Fractions Skill Score de precipitación');
 p.innerHTML='<h2>Fractions Skill Score</h2><p class="fss-subtitulo" id="cmpFssContexto"></p><p class="fss-nota">Referencia: PISCO. Cada simulación se compara con la precipitación observada de PISCO.</p><div class="fss-controles"><div class="fss-control"><strong>UMBRAL (mm en 24 h)</strong><div class="fss-umbrales" id="cmpFssUmbrales" role="group" aria-label="Umbral de precipitación para FSS"></div></div></div><p id="cmpFssEstado" role="status" aria-live="polite"></p><div class="fss-marco" id="cmpFssTablaMarco" hidden><h3>FSS por modelo y ventana</h3><div class="fss-scroll" id="cmpFssTabla"></div></div><div class="fss-marco" id="cmpFssMarco" hidden><h3>Concordancia según el tamaño de ventana</h3><div id="cmpFssGrafica" aria-label="FSS de cada modelo según el tamaño de ventana"></div></div><p class="fss-nota" id="cmpFssSoporte"></p><p class="fss-nota">En cada ventana se calcula qué fracción de las celdas alcanza o supera el umbral, tanto en el modelo como en PISCO. El FSS resume la semejanza entre esas fracciones en el dominio evaluado: 1 indica coincidencia y 0, ausencia de concordancia. No es un porcentaje de aciertos ni mide por sí solo el error en milímetros. Una ventana mayor permite examinar la lluvia a una escala más amplia y tolera más desplazamiento; compare modelos con el mismo umbral y ventana. Los kilómetros son aproximados en dirección norte–sur. — significa resultado no disponible o no definido, no cero. La negrita señala el mayor FSS de cada columna.</p>';
-document.getElementById('cmpDisposicion').append(p);
+document.getElementById('cmpAnalisisContenido').append(p);
 for(const u of fssUmbrales)document.getElementById('cmpFssUmbrales').append(boton(String(u),String(u),u===fssUmbral,()=>{fssUmbral=u;actualizar();}));
 return p;
 }
 function actualizarVistasFss(){
-for(const b of document.querySelectorAll('#cmpVistas button, #cmpVerificacionPP button')){const activo=b.dataset.valor===vistaMapas;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));if(['fss','mode'].includes(b.dataset.valor)){b.disabled=variable!=='pp24h';b.title=b.disabled?'Disponible para precipitación acumulada en 24 horas':b.dataset.valor==='mode'?'Verificación por objetos de lluvia':'Fractions Skill Score';}}
+for(const b of document.querySelectorAll('#cmpVistas button')){
+ const activo=b.dataset.valor===vistaMapas;
+ b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));
+}
+for(const b of document.querySelectorAll('#cmpVerificacionPP button')){
+ const activo=b.dataset.valor===analisisPP;
+ b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));
+ b.disabled=variable!=='pp24h'||vistaMapas!=='comparacion';
+ b.title=b.disabled?'Disponible únicamente en Comparación de precipitación 24 h':b.dataset.valor==='mode'?'Verificación por objetos de lluvia':'Fractions Skill Score';
+}
+}
+function actualizarAnalisisPP(){
+ const root=document.getElementById('cmpAnalisisIntegrado'),out=document.getElementById('cmpAnalisisContenido');
+ if(!root||!out)return;
+ root.hidden=vistaMapas!=='comparacion'||variable!=='pp24h';
+ document.getElementById('cmpDisposicion').classList.toggle('c2-con-analisis',!root.hidden);
+ if(root.hidden){analisisPP='ninguno';root.classList.remove('c2-activo');}
+ actualizarVistasFss();
+ for(const id of ['cmpMode','cmpFss']){const panel=document.getElementById(id);if(panel)panel.hidden=(id==='cmpMode'?'mode':'fss')!==analisisPP;}
+ root.classList.toggle('c2-activo',analisisPP!=='ninguno');
+ const ayuda=document.getElementById('cmpAnalisisInstruccion');if(ayuda)ayuda.hidden=analisisPP!=='ninguno';
+ if(root.hidden||analisisPP==='ninguno')return;
+ if(analisisPP==='mode')mostrarMode(version);else mostrarFss(version);
 }
 async function mostrarFss(token){
 const f=fecha,inicio=inicializacion(),u=fssUmbral,referencia=fssReferencia,nombreRef=fssReferencias[referencia].nombre,panel=prepararFss();panel.hidden=false;
@@ -1387,7 +1528,7 @@ document.getElementById('cmpFssContexto').textContent='Precipitación acumulada 
 for(const b of document.querySelectorAll('#cmpFssUmbrales button')){const activo=Number(b.dataset.valor)===u;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));}
 aviso.textContent='Cargando resultados FSS…';
 try{
-const todas=await cargarFss(referencia);if(token!==version||vistaMapas!=='fss')return;
+const todas=await cargarFss(referencia);if(token!==version||analisisPP!=='fss')return;
 const filas=fssFiltrar(todas,f,inicio,u,referencia),validas=filas.filter(r=>r.estado==='ok'&&fssNumero(r.fss)!==null&&modelosVerificacionPP.includes(r.modelo));
 const disponibles=modelosVerificacionPP.filter(m=>validas.some(r=>r.modelo===m));
 document.getElementById('cmpResumen').textContent=disponibles.length+' de '+modelosVerificacionPP.length+' modelos con FSS disponible';
@@ -1410,7 +1551,7 @@ const n=fssNumero(ref.n_celdas_comunes),porcentaje=fssNumero(ref.porcentaje_celd
 document.getElementById('cmpFssSoporte').textContent='Se evalúa la máscara común: celdas con datos válidos en '+nombreRef+' y en todos los campos incluidos en la comparación. Los faltantes no se consideran lluvia cero. Para calcular una fracción, al menos la mitad de las celdas de la ventana debe tener datos válidos. '+(n===null?'':'Área evaluada: '+n.toLocaleString('es-PE')+' celdas'+(porcentaje===null?'':' ('+porcentaje.toFixed(1)+' % de las celdas válidas de '+nombreRef+')')+'.');
 const margen=(ventanas.at(-1)-ventanas[0])*.03||.4;
 await Plotly.react('cmpFssGrafica',trazas,{margin:{l:52,r:14,t:10,b:90},font:{size:12},xaxis:{title:{text:'Tamaño de ventana (celdas)'},tickmode:'array',tickvals:ventanas,ticktext:ventanas.map(w=>w+'×'+w),range:[ventanas[0]-margen,ventanas.at(-1)+margen],fixedrange:true},yaxis:{title:{text:'FSS'},range:[0,1],dtick:.2,fixedrange:true},legend:{orientation:'h',x:.5,xanchor:'center',y:-.25,yanchor:'top',font:{size:12},groupclick:'togglegroup'},hovermode:'closest',uirevision:f+'|'+inicio+'|'+u+'|'+referencia},{responsive:true,displayModeBar:false,displaylogo:false});
-}catch(e){if(token!==version||vistaMapas!=='fss')return;marco.hidden=true;tablaMarco.hidden=true;aviso.textContent=e.message;document.getElementById('cmpResumen').textContent='FSS no disponible';}
+}catch(e){if(token!==version||analisisPP!=='fss')return;marco.hidden=true;tablaMarco.hidden=true;aviso.textContent=e.message;document.getElementById('cmpResumen').textContent='FSS no disponible';}
 }
 
 // MODE: una fila por modelo, inicialización, horizonte, umbral y radio.
@@ -1467,7 +1608,7 @@ p.innerHTML=`<h2>MODE · Objetos de lluvia</h2>
 <p class="fss-nota"><strong>Cómo leer MODE.</strong> Primero se suaviza el campo y se aplica el umbral para delimitar zonas conectadas de lluvia (objetos). El radio 0 conserva el campo sin suavizar; un radio mayor destaca estructuras más amplias y puede unir o eliminar objetos pequeños. El radio no es una ventana FSS ni una distancia máxima de asociación. Compare modelos con el mismo umbral y radio.</p>
 <p class="fss-nota">MODE asocia objetos por sus características espaciales y de intensidad; un grupo puede reunir varios objetos. No produce un único puntaje global. Menos desplazamiento y más superposición de los grupos asociados indican mejor correspondencia espacial; las áreas e intensidades M/O deben ser semejantes. Revise también los objetos sin asociar: la superposición no los incluye y no basta para ordenar modelos.</p>
 <p class="fss-nota">IoU = área de intersección / área de unión de los grupos asociados (0–100 %); 100 % indica superposición completa de esos grupos, no 100 % de aciertos del pronóstico. Sin grupos asociados, distancia e IoU no se definen. Las intensidades son promedios del campo original dentro de los objetos; no tienen por qué superar el umbral aplicado al campo suavizado. Áreas y distancias son aproximaciones nominales de la grilla. — indica un valor no disponible o no definido; cero se muestra como 0. La ausencia de objetos en ambos campos no se presenta como verificación perfecta.</p>`;
-document.getElementById('cmpDisposicion').append(p);
+document.getElementById('cmpAnalisisContenido').append(p);
 for(const u of fssUmbrales)document.getElementById('cmpModeUmbrales').append(boton(String(u),String(u),u===modeUmbral,()=>{modeUmbral=u;actualizar();}));
 return p;
 }
@@ -1502,7 +1643,7 @@ document.getElementById('cmpModeContexto').textContent='Precipitación acumulada
 for(const b of document.querySelectorAll('#cmpModeUmbrales button')){const activo=Number(b.dataset.valor)===u;b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));}
 aviso.textContent='Cargando resultados MODE…';
 try{
-const todas=await cargarMode();if(token!==version||vistaMapas!=='mode')return;
+const todas=await cargarMode();if(token!==version||analisisPP!=='mode')return;
 const filas=modeFiltrar(todas,f,inicio,u),validas=filas.filter(r=>r.estado==='ok'&&modelosVerificacionPP.includes(r.modelo));
 const radios=[...new Set(filas.map(r=>fssNumero(r.radio_objetivo_km)).filter(r=>r!==null&&r>=0))].sort((a,b)=>a-b);
 if(radios.length&&!radios.includes(modeRadio))modeRadio=radios.reduce((a,b)=>Math.abs(b-modeRadio)<Math.abs(a-modeRadio)?b:a);
@@ -1523,20 +1664,29 @@ const valores=radios.map(radio=>{const r=validas.find(r=>r.modelo===m&&Number(r.
 if(valores.some(v=>v!==null))trazas.push({x:radios,y:valores,name:m==='ecmwf'?'ECMWF':nombres[m],type:'scatter',mode:'lines+markers',connectgaps:false,line:{color:fssColores[m],width:2},marker:{size:6},hovertemplate:'<b>%{fullData.name}</b><br>Radio: %{x:.1f} km<br>IoU de grupos asociados: %{y:.1f} %<extra></extra>'});
 }
 if(trazas.length){marco.hidden=false;await Plotly.react('cmpModeGrafica',trazas,{margin:{l:60,r:14,t:10,b:90},font:{size:12},xaxis:{title:{text:'Radio de suavizado (km nominales)'},tickmode:'array',tickvals:radios,ticktext:radios.map(r=>r===0?'0':r.toFixed(1)),fixedrange:true},yaxis:{title:{text:'IoU de grupos asociados (%)'},range:[0,100],dtick:20,fixedrange:true},legend:{orientation:'h',x:.5,xanchor:'center',y:-.25,yanchor:'top',font:{size:12}},hovermode:'closest',uirevision:f+'|'+inicio+'|'+u},{responsive:true,displayModeBar:false,displaylogo:false});}
-}catch(error){if(token!==version||vistaMapas!=='mode')return;marco.hidden=true;tablaMarco.hidden=true;aviso.textContent=error.message;document.getElementById('cmpResumen').textContent='MODE no disponible';}
+}catch(error){if(token!==version||analisisPP!=='mode')return;marco.hidden=true;tablaMarco.hidden=true;aviso.textContent=error.message;document.getElementById('cmpResumen').textContent='MODE no disponible';}
 }
 
 let fechaInicialElegida=false;
 function elegirFechaInicial(){if(fechaInicialElegida)return;fechaInicialElegida=true;const actual=hoy(),primera=sumar(actual,-3),fechas=catalogo.filter(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha>=primera&&e.fecha<=actual).map(e=>e.fecha).sort();if(!fechas.length)return;fecha=fechas.at(-1);productos[0]=catalogo.some(e=>e.modelo==='observado'&&e.variable===variable&&e.fecha===fecha&&e.fuente==='interpolado')?'obs_interpolado':'obs_pisco';productos[1]='gfs';}
 async function refrescar(){fssPromesas.clear();modePromesas.clear();const b=document.getElementById('cmpRefrescar');b.disabled=true;destruir();estado('Consultando mapas disponibles…');try{await listado();elegirFechaInicial();cache.clear();actualizar();}catch(error){catalogo=[];actualizar();estado(error.message,true);}finally{b.disabled=false;}}
 function abrir(){if(pagina.hidden)return;if(!iniciado){iniciado=true;fecha=hoy();controles();refrescar();}else requestAnimationFrame(ajustarVisores);}
+function crearGrupoAnalisis(){
+ const grupo=document.createElement('div');grupo.id='cmpVerificacionPP';grupo.className='cmp-vistas';grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Evaluación de precipitación');
+ for(const [valor,texto] of [['fss','FSS'],['mode','MODE']])grupo.append(boton(texto,valor,false,()=>{
+   if(vistaMapas!=='comparacion'||variable!=='pp24h')return;
+   analisisPP=analisisPP===valor?'ninguno':valor;
+   actualizarAnalisisPP();requestAnimationFrame(ajustarVisores);
+ }));
+ return grupo;
+}
 function crearGrupoVistas(id,titulo,opciones){
 const grupo=document.createElement('div');grupo.id=id;grupo.className='cmp-vistas';grupo.setAttribute('role','group');
 const etiqueta=document.createElement('span');etiqueta.id=id+'Titulo';etiqueta.className='cmp-etiqueta';etiqueta.textContent=titulo;grupo.setAttribute('aria-labelledby',etiqueta.id);grupo.append(etiqueta);
 for(const [valor,texto]of opciones)grupo.append(boton(texto,valor,valor===vistaMapas,()=>{if(vistaMapas===valor)return;vistaMapas=valor;if(valor==='comparacion'||valor==='cuatro')cantidadCapas=valor==='cuatro'?4:2;actualizar();}));
 return grupo;
 }
-document.getElementById('cmpContexto').after(crearGrupoVistas('cmpVistas','VISTA',[['comparacion','Comparación'],['cuatro','Múltiple']]),crearGrupoVistas('cmpVerificacionPP','VERIFICACIÓN PP',[['fss','FSS'],['mode','MODE']]));prepararFiltroVisible();
+document.getElementById('cmpContexto').after(crearGrupoVistas('cmpVistas','VISTA',[['comparacion','Comparación'],['cuatro','Múltiple']]));document.getElementById('cmpAnalisisAcciones').append(crearGrupoAnalisis());prepararFiltroVisible();
 window.vmComparador={
  ajustar:ajustarVisores,
  encuadrar(){vistaCompartida=null;ajustarVisores();},
@@ -2879,7 +3029,7 @@ const mapa=root.querySelector('.panel-mapa'),ubicacion=crear('div','s-val-ubicac
 barra.remove();function seleccionActiva(){const nombre=document.querySelector('[data-val-tab][aria-selected="true"]').dataset.valTab;for(const [n,p] of paneles)p.hidden=n!==nombre;filasCiclo.get(nombre).append(ciclo);ubicaciones.get(nombre).append(filaSeleccion);}
 seleccionActiva();validacion.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){seleccionActiva();requestAnimationFrame(ajustar);}});
 // Visor de dos TIFF, sin barra superior ni acciones adicionales.
-const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVistas'),$('cmpVerificacionPP'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
+const maps=$('paginaMapas');maps.classList.add('exp-workspace');const cmp=maps.querySelector('.cmp-panel'),lateral=crear('aside','hmap-sidebar'),titulo=crear('div','hmap-side-title','CAMPOS METEOROLÓGICOS'),cuerpo=crear('div','hmap-side-body');lateral.setAttribute('aria-label','Controles de mapas');lateral.append(titulo,cuerpo);for(const nodo of [$('cmpMes'),$('cmpFechas'),cmp.querySelector('.cmp-controles'),$('cmpContexto'),$('cmpFiltroVisual'),$('cmpVistas'),$('cmpEstado')])cuerpo.append(nodo);lateral.append($('cmpResumen'));cmp.append(lateral);cmp.querySelector('.cmp-cabecera').hidden=true;cmp.querySelector('.cmp-ayuda').hidden=true;$('cmpRefrescar').hidden=true;$('cmpDisposicion').append($('cmpLeyenda'));
 let raf=0;const tamanos=new WeakMap();
 function ajustar(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--hmap-top',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');for(const m of [mapa,valMapaObj,dep.mapa,reg.mapa])if(m){const e=m.getContainer(),w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)continue;const previo=tamanos.get(m);if(!previo||previo[0]!==w||previo[1]!==h){m.invalidateSize({pan:false});limitarMapaPeru(m);tamanos.set(m,[w,h]);}}if(!maps.hidden)window.vmComparador?.ajustar();});}
 function navegar(){document.body.classList.toggle('hmap-activo',(location.hash||'#inicio').slice(1).split('?')[0]==='mapas');ajustar();}window.addEventListener('hashchange',navegar);window.addEventListener('resize',ajustar);
@@ -3335,120 +3485,126 @@ window.vmWorkspace={obtenerVista:()=>sharedView,restablecerVista:()=>{storeView(
 
 
 <script id="nwpLienzoBehavior">
-
 (()=>{'use strict';
-// Persistent cartographic canvas. The original scientific Leaflet instances and handlers remain untouched.
-const $=id=>document.getElementById(id), sel=(s,root=document)=>root.querySelector(s);
-const el=(tag,cl,text)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(text!==undefined)n.textContent=text;return n};
-let route='inicio',baseMap=null,baseReady=false,prevMap=null,currentMap=null,subscribed=new WeakSet(),mapTimer=0;
-const labels={inicio:['Inicio','Portada institucional'],pronosticos:['Pronósticos','Estaciones, modelos, ensambles y sondeos'],mapas:['Mapas','Campos meteorológicos · comparador geográfico'],validacion:['Verificación','Estaciones, departamentos y regiones']};
-const persist=$('nwpPersistentSurface'),dock=$('nwpDockbar');
-if(!persist||!dock)return;
-const status=sel('#nwpDockStatus'),detail=sel('#nwpDockDetail');
-const state={tools:true,results:true,mode:'analisis'};let mobilePanel='tools';
-try{const v=JSON.parse(localStorage.getItem('nwp-gadgets-v2')||'{}');state.tools=v.tools!==false;state.results=v.results!==false;state.mode=['mapa','analisis','expandido'].includes(v.mode)?v.mode:'analisis';}catch{}
-function save(){try{localStorage.setItem('nwp-gadgets-v2',JSON.stringify(state))}catch{}}
-function viewOf(m){try{const c=m.getCenter(),z=m.getZoom();return {centro:[c.lat,c.lng],zoom:z}}catch{return null}}
-function applyBase(v){if(!baseMap||!v)return;try{const c=baseMap.getCenter();if(!c||Math.abs(c.lat-v.centro[0])+Math.abs(c.lng-v.centro[1])>1e-7||baseMap.getZoom()!==v.zoom)baseMap.setView(v.centro,v.zoom,{animate:false});}catch{}}
-function getUserMap(){try{
- if(route==='pronosticos')return typeof mapa==='object'?mapa:null;
- if(route==='validacion'){
-  if(!$('valPorDepartamento')?.hidden)return typeof dep==='object'?dep.mapa:null;
-  if(!$('valPorRegion')?.hidden)return typeof reg==='object'?reg.mapa:null;
-  return typeof valMapaObj==='object'?valMapaObj:null;
- }
- if(route==='mapas')return window.vmComparador?.obtenerMapa?.()||null;
-}catch{}return null}
-function captureCamera(){const v=viewOf(getUserMap())||window.vmComparador?.obtenerVista?.();if(!v?.centro)return;applyBase(v);try{localStorage.setItem('nwp-canvas-camera',JSON.stringify(v))}catch{}}
-function applyCameraTo(m){if(!m||!baseMap)return;try{const v=viewOf(baseMap);if(v){m.setView(v.centro,v.zoom,{animate:false});m.invalidateSize({pan:false})}}catch{}}
-function bindMap(m){if(!m||subscribed.has(m))return;subscribed.add(m);m.on('moveend zoomend',()=>{if(m===getUserMap())captureCamera();});}
-function ensureBase(){if(baseReady||!window.L)return;baseReady=true;
- const raw=(()=>{try{return JSON.parse(localStorage.getItem('nwp-canvas-camera')||'null')}catch{return null}})();
- const cam=raw&&Array.isArray(raw.centro)&&Number.isFinite(raw.zoom)?raw:{centro:[-9.3,-75.1],zoom:5};
- try{baseMap=L.map('nwpPersistentMap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,boxZoom:false,doubleClickZoom:false,keyboard:false,touchZoom:false,preferCanvas:true}).setView(cam.centro,cam.zoom);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,keepBuffer:1,className:'vm-fondo-neutro'}).addTo(baseMap);
- }catch(error){console.warn('Mapa base no disponible',error)}
+const $=id=>document.getElementById(id);
+const select=(q,scope=document)=>scope?.querySelector(q);
+const nav=$('nwpDockbar'),panelBtn=$('nwpBtnFiltros'),resultBtn=$('nwpBtnAnalisis'),menuBtn=$('nwpBtnMas'),menu=$('nwpMasMenu');
+if(!nav)return;
+let route='inicio',baseMap=null,baseCreated=false,attachedMap=null,lastCamera=null;
+const visitedMaps=new WeakSet();
+let toolsOpen=false,resultsOpen=false,expandResult=false,autoOpen=true;
+const names={pronosticos:['Pronósticos','Selecciona una estación para consultar su pronóstico'],validacion:['Verificación','Selecciona estación, departamento o región'],mapas:['Comparar mapas','Campos meteorológicos y evaluación espacial']};
+try{lastCamera=JSON.parse(localStorage.getItem('nwp-c2-camera')||'null');}catch{}
+function routeNow(){const h=location.hash.slice(1).split('?')[0];return ['pronosticos','validacion','mapas'].includes(h)?h:'inicio'}
+function currentMap(){try{if(route==='pronosticos')return typeof mapa==='object'?mapa:null;
+if(route==='validacion'){
+ if(!$('valPorDepartamento')?.hidden)return typeof dep==='object'?dep.mapa:null;
+ if(!$('valPorRegion')?.hidden)return typeof reg==='object'?reg.mapa:null;
+ return typeof valMapaObj==='object'?valMapaObj:null;}
+if(route==='mapas')return window.vmComparador?.obtenerMapa?.()||null;
+}catch{}return null;}
+function camera(m){try{const c=m.getCenter();return {centro:[c.lat,c.lng],zoom:m.getZoom()};}catch{return null;}}
+function validCamera(v){return Array.isArray(v?.centro)&&v.centro.length===2&&v.centro.every(Number.isFinite)&&Number.isFinite(v.zoom);}
+function saveCamera(v){if(!validCamera(v))return;lastCamera=v;try{localStorage.setItem('nwp-c2-camera',JSON.stringify(v));}catch{}if(baseMap)try{baseMap.setView(v.centro,v.zoom,{animate:false});}catch{}}
+function remember(){saveCamera(camera(currentMap())||window.vmComparador?.obtenerVista?.());}
+function ensureBase(){if(baseCreated||!window.L)return;baseCreated=true;
+ const cam=validCamera(lastCamera)?lastCamera:{centro:[-9.3,-75.1],zoom:5};
+ try{baseMap=L.map('nwpPersistentMap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false,keyboard:false}).setView(cam.centro,cam.zoom);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,keepBuffer:1}).addTo(baseMap);
+ }catch(err){console.warn('No se pudo iniciar mapa base',err);}
 }
-function activeScope(){return route==='pronosticos'?sel('#paginaPronosticos .ws-workspace'):route==='validacion'?(Array.from(document.querySelectorAll('#paginaValidacion [id^="valPor"]')).find(x=>!x.hidden)):null}
-function uiButtons(){
- for(const b of dock.querySelectorAll('[data-nwp-mode]'))b.setAttribute('aria-pressed',String(state.mode===b.dataset.nwpMode));
- const tools=sel('[data-nwp-gadget="tools"]'),results=sel('[data-nwp-gadget="results"]');
- if(tools)tools.setAttribute('aria-pressed',String(state.tools&&(innerWidth>800||mobilePanel==='tools')));if(results)results.setAttribute('aria-pressed',String(state.results&&(innerWidth>800||mobilePanel==='results')));
- if(results)results.disabled=state.mode==='mapa'||route==='mapas';
- const compare=sel('#nwpCompareExpand');if(compare)compare.hidden=route!=='mapas';
+function subscribe(m){if(!m||visitedMaps.has(m))return;visitedMaps.add(m);m.on('moveend zoomend',()=>{if(m===currentMap())remember();});}
+function resize(){requestAnimationFrame(()=>{try{baseMap?.invalidateSize({pan:false});}catch{}try{const m=currentMap();if(m?.getContainer()?.offsetWidth){m.invalidateSize({pan:false});subscribe(m);}}catch{}
+ try{window.vmComparador?.ajustar?.();}catch{}
+ for(const el of document.querySelectorAll('.pagina:not([hidden]) .js-plotly-plot'))if(el.offsetWidth&&el.data&&window.Plotly){try{Plotly.Plots.resize(el)?.catch?.(()=>{});}catch{}}
+ });}
+function currentScope(){if(route==='pronosticos')return select('#paginaPronosticos .ws-workspace');
+ if(route==='validacion')return [...document.querySelectorAll('#paginaValidacion [id^="valPor"]')].find(x=>!x.hidden)||null;return null;}
+function isMobile(){return innerWidth<=800;}
+function targetPanels(){const scope=currentScope();return {tools:select('.ws-tools',scope),results:select('.ws-results',scope)};}
+function annotatePanel(p,kind){if(!p)return;const title=kind==='tools'?'Filtros del módulo':'Análisis y resultados';
+ p.classList.add('c2-docked');p.setAttribute('aria-label',title);
+ const header=kind==='tools'?p.querySelector('.ws-tools-label'):p.querySelector('.ws-results-header');
+ if(header&&kind==='tools')header.textContent='FILTROS · '+(route==='pronosticos'?'PRONÓSTICOS':'VERIFICACIÓN');
+ if(header&&kind==='results')header.style.cursor='default';
 }
-function setMode(mode){if(!['mapa','analisis','expandido'].includes(mode))return;state.mode=mode;save();
- if(route==='mapas'){const pane=$('paginaMapas');pane?.classList.toggle('nwp-cmp-sidebar-hidden',mode==='mapa');pane?.classList.toggle('nwp-cmp-max',mode==='expandido');const button=$('nwpCompareExpand');if(button)button.textContent=mode==='expandido'?'▱ Reducir comparador':'⛶ Ampliar comparador';}
- const scope=activeScope();if(scope){const button=sel('.ws-mode[data-ws-mode="'+mode+'"]',scope);button?.click();}
- applyGadgets();}
-function applyGadgets(){const scope=activeScope();const s=scope?[scope]:[];
- for(const root of s){const tools=sel('.ws-tools',root),results=sel('.ws-results',root);
- const mobile=innerWidth<=800;
- if(tools)tools.classList.toggle('nwp-gadget-hidden',!state.tools||(mobile&&mobilePanel!=='tools'));
- if(results)results.classList.toggle('nwp-gadget-hidden',!state.results||state.mode==='mapa'||(mobile&&mobilePanel!=='results'));
- }
- uiButtons();resizeMaps();}
-function resizeMaps(){const job=()=>{try{const m=getUserMap();if(m?.getContainer()?.offsetWidth){m.invalidateSize({pan:false});bindMap(m)}}catch{}try{baseMap?.invalidateSize({pan:false})}catch{}try{window.vmComparador?.ajustar?.()}catch{};
- const p=activeScope();if(p&&window.Plotly)for(const g of p.querySelectorAll('.js-plotly-plot')){if(g.offsetWidth&&g.data)try{const v=Plotly.Plots.resize(g);v?.catch?.(()=>{})}catch{}}};
- requestAnimationFrame(job);setTimeout(job,260);
-}
-// Gadget window mechanics: drag its header to move, restore using Dock > Reset.
-function moveable(panel,head,key){if(!panel||!head||head.dataset.nwpDragReady)return;head.dataset.nwpDragReady='1';
- let saved=null;try{saved=JSON.parse(localStorage.getItem('nwp-pos-'+key)||'null')}catch{}
- function restore(pos){if(!pos||window.innerWidth<800)return;panel.style.setProperty('left',Math.max(0,Math.min(pos.x,innerWidth-180))+'px','important');panel.style.setProperty('top',Math.max(90,Math.min(pos.y,innerHeight-70))+'px','important');panel.style.setProperty('right','auto','important');panel.style.setProperty('bottom','auto','important');}
- if(saved)restore(saved);
- let active=null;
- head.addEventListener('pointerdown',e=>{if(e.button!==0||innerWidth<800||e.target.closest('button,select,input,a,[role="button"]'))return;
- const r=panel.getBoundingClientRect();active={dx:e.clientX-r.left,dy:e.clientY-r.top};head.setPointerCapture(e.pointerId);e.preventDefault();});
- head.addEventListener('pointermove',e=>{if(!active)return;const w=panel.getBoundingClientRect().width,h=panel.getBoundingClientRect().height;restore({x:Math.min(Math.max(innerWidth-w-12,8),Math.max(8,e.clientX-active.dx)),y:Math.min(Math.max(innerHeight-Math.min(h,60)-8,100),Math.max(100,e.clientY-active.dy))});});
- head.addEventListener('pointerup',()=>{if(!active)return;active=null;const r=panel.getBoundingClientRect();try{localStorage.setItem('nwp-pos-'+key,JSON.stringify({x:r.left,y:r.top}))}catch{}});
- head.addEventListener('pointercancel',()=>{active=null});
-}
-function gadgetize(root){if(!root||root.dataset.nwpGadgetInit)return;root.dataset.nwpGadgetInit='1';
- const tools=sel('.ws-tools',root),results=sel('.ws-results',root);
- if(tools){const head=el('div','nwp-gadget-head'),title=el('strong','', '☷   HERRAMIENTAS');const mini=el('button','nwp-gadget-btn','−'),close=el('button','nwp-gadget-btn','×');
- mini.title='Minimizar herramientas';close.title='Ocultar herramientas';mini.type=close.type='button';mini.addEventListener('click',()=>tools.classList.toggle('nwp-gadget-minimized'));close.addEventListener('click',()=>{state.tools=false;save();applyGadgets()});head.append(title,mini,close);tools.prepend(head);moveable(tools,head,'tools');}
- if(results){const head=sel('.ws-results-header',results),mini=el('button','nwp-gadget-btn','−'),close=el('button','nwp-gadget-btn','×');
- mini.type=close.type='button';mini.title='Minimizar resultados';close.title='Ocultar resultados';mini.addEventListener('click',()=>results.classList.toggle('nwp-gadget-minimized'));close.addEventListener('click',()=>{state.results=false;save();applyGadgets()});head.append(mini,close);moveable(results,head,'results');}
-}
-function setup(){for(const root of document.querySelectorAll('#paginaPronosticos .ws-workspace,#paginaValidacion [id^="valPor"].ws-workspace'))gadgetize(root);
- for(const btn of dock.querySelectorAll('[data-nwp-gadget]'))btn.addEventListener('click',()=>{const k=btn.dataset.nwpGadget;if(route==='mapas'&&k==='tools'){$('paginaMapas')?.classList.toggle('nwp-cmp-sidebar-hidden');resizeMaps();return}
- if(innerWidth<=800){mobilePanel=mobilePanel===k?'none':k;state[k]=true;if(k==='results'&&state.mode==='mapa')setMode('analisis');}
- else state[k]=!state[k];save();applyGadgets()});
- for(const btn of dock.querySelectorAll('[data-nwp-mode]'))btn.addEventListener('click',()=>setMode(btn.dataset.nwpMode));
- sel('#nwpResetLayout')?.addEventListener('click',()=>{
-  for(const root of document.querySelectorAll('#paginaPronosticos .ws-workspace,#paginaValidacion [id^="valPor"].ws-workspace'))for(const kind of ['.ws-tools','.ws-results']){
-   const p=sel(kind,root);if(!p)continue;for(const k of ['left','top','right','bottom'])p.style.removeProperty(k);p.classList.remove('nwp-gadget-minimized');
-  }
-  try{localStorage.removeItem('nwp-pos-tools');localStorage.removeItem('nwp-pos-results')}catch{}
-  state.tools=true;state.results=true;save();applyGadgets();
- });
- sel('#nwpCompareExpand')?.addEventListener('click',()=>{const pane=$('paginaMapas');const expanded=pane.classList.toggle('nwp-cmp-max');sel('#nwpCompareExpand').textContent=expanded?'▱ Reducir comparador':'⛶ Ampliar comparador';resizeMaps()});
- // The original 3 view modes are shared. Hide their original toolbar, use global controls.
- if(window.vmWorkspace){const scope=activeScope();const existing=scope?.querySelector('.ws-mode[aria-pressed="true"]');if(existing?.dataset.wsMode)state.mode=existing.dataset.wsMode;}
-}
-function currentRoute(){const r=(location.hash.split('?')[0].slice(1)||'inicio');return ['inicio','pronosticos','validacion','mapas'].includes(r)?r:'inicio'}
-function runRoute(){const prev=route; if(prev!=='inicio')captureCamera();route=currentRoute();
- const live=route!=='inicio';document.body.classList.toggle('nwp-live',live);document.body.classList.toggle('nwp-maps',route==='mapas');
- const names=labels[route];status.textContent=names[0];detail.textContent=names[1];
- if(live){ensureBase();requestAnimationFrame(()=>{document.documentElement.style.setProperty('--nwp-head',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');baseMap?.invalidateSize({pan:false})});}
- for(const root of document.querySelectorAll('#paginaPronosticos .ws-workspace,#paginaValidacion [id^="valPor"].ws-workspace')){root.dataset.wsMode=state.mode;}
+function ui(){const {tools,results}=targetPanels();
+ document.body.classList.toggle('c2-tools-open',toolsOpen);
+ document.body.classList.toggle('c2-results-open',resultsOpen);
+ document.body.classList.toggle('c2-expand',expandResult);
+ panelBtn.disabled=route==='inicio';resultBtn.disabled=route==='inicio'||(route==='mapas'&&$('cmpAnalisisIntegrado')?.hidden===true);
  if(route==='mapas'){
-  sel('[data-nwp-gadget="results"]').disabled=true;
-  const cmp=$('paginaMapas');cmp?.classList.toggle('nwp-cmp-sidebar-hidden',state.mode==='mapa');cmp?.classList.toggle('nwp-cmp-max',state.mode==='expandido');
+   $('paginaMapas')?.classList.toggle('nwp-cmp-sidebar-hidden',!toolsOpen);
+   $('paginaMapas')?.classList.toggle('c2-cmp-focus',expandResult);
  }
- // Choose current scientific map with shared camera. Never resize/initialize a hidden Leaflet map.
- let count=0;const rr=route;const timer=()=>{if(rr!==route)return;const m=getUserMap();if(m){bindMap(m);if(count===0&&baseMap)applyCameraTo(m);resizeMaps();}else if(count<9){count++;setTimeout(timer,270)}};
- setTimeout(timer,30);setTimeout(()=>{if(rr===route){applyGadgets();resizeMaps();}},70);
- uiButtons();
+ for(const p of document.querySelectorAll('#paginaPronosticos .ws-tools,#paginaValidacion .ws-tools'))p.classList.add('nwp-gadget-hidden');
+ for(const p of document.querySelectorAll('#paginaPronosticos .ws-results,#paginaValidacion .ws-results'))p.classList.add('nwp-gadget-hidden');
+ if(tools){annotatePanel(tools,'tools');tools.classList.toggle('nwp-gadget-hidden',!toolsOpen);tools.classList.remove('nwp-gadget-minimized');}
+ if(results){annotatePanel(results,'results');results.classList.toggle('nwp-gadget-hidden',!resultsOpen);results.classList.remove('nwp-gadget-minimized');}
+ panelBtn.setAttribute('aria-expanded',String(toolsOpen));panelBtn.setAttribute('aria-pressed',String(toolsOpen));
+ resultBtn.setAttribute('aria-expanded',String(resultsOpen));resultBtn.setAttribute('aria-pressed',String(resultsOpen));
+ if(route==='mapas')resultBtn.title='Ir a FSS y MODE debajo de los mapas comparados';else resultBtn.removeAttribute('title');
+ resize();
 }
-window.addEventListener('hashchange',runRoute,false);
-$('paginaValidacion')?.addEventListener('click',e=>{if(!e.target.closest('[data-val-tab]'))return;captureCamera();setTimeout(()=>{const m=getUserMap();if(m){bindMap(m);applyCameraTo(m)}applyGadgets();resizeMaps()},100)},true);
-window.addEventListener('resize',()=>{document.documentElement.style.setProperty('--nwp-head',Math.ceil(document.querySelector('.masthead').getBoundingClientRect().height)+'px');resizeMaps()});
-setup();runRoute();
-window.nwpLienzo={getMapaBase:()=>baseMap,obtenerMapaActivo:()=>getUserMap(),capturarVista:captureCamera,restablecerLayout:()=>sel('#nwpResetLayout')?.click()};
+function showResults(){if(route==='mapas'||route==='inicio')return;resultsOpen=true;if(isMobile())toolsOpen=false;ui();}
+function dataSelected(){if(route==='pronosticos')return !!$('estacionSelect')?.value && !/seleccione/i.test($('estacionSelect')?.selectedOptions?.[0]?.textContent||'');
+ if(route==='validacion'){
+ if(!$('valPorEstacion')?.hidden)return !!$('valEstacion')?.value && !/seleccione/i.test($('valEstacion')?.selectedOptions?.[0]?.textContent||'');
+ return true; // Territorial analysis has a valid selection by default.
+ }return false;}
+function checkAuto(){if(!autoOpen||resultsOpen||route==='inicio'||route==='mapas')return;
+ if(dataSelected())showResults();}
+function setRoute(){const previous=route;if(previous!=='inicio')remember();route=routeNow();const live=route!=='inicio';
+ document.body.classList.toggle('nwp-live',live);document.body.classList.toggle('nwp-maps',route==='mapas');
+ const [title,subtitle]=names[route]||['Inicio',''];$('nwpDockStatus').textContent=title;$('nwpDockDetail').textContent=subtitle;
+ const header=document.querySelector('.masthead');if(header)document.documentElement.style.setProperty('--nwp-head',Math.ceil(header.getBoundingClientRect().height)+'px');
+ if(live)ensureBase();toolsOpen=!isMobile();resultsOpen=false;expandResult=false;autoOpen=true;
+ // The original scientific modules retain their own map layers and initializers.
+ const hash=route;let tries=0;const poll=()=>{if(route!==hash)return;const m=currentMap();if(m){subscribe(m);const cam=lastCamera;if(validCamera(cam)&&attachedMap!==m){try{m.setView(cam.centro,cam.zoom,{animate:false});}catch{}}attachedMap=m;resize();}else if(tries++<14)setTimeout(poll,180);};
+ setTimeout(poll,35);setTimeout(()=>{if(route===hash){ui();checkAuto();}},70);ui();
+}
+panelBtn.addEventListener('click',()=>{toolsOpen=!toolsOpen;if(isMobile()&&toolsOpen)resultsOpen=false;ui();});
+resultBtn.addEventListener('click',()=>{if(route==='mapas'){const a=$('cmpAnalisisIntegrado');if(!a?.hidden){a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}return;}resultsOpen=!resultsOpen;autoOpen=false;if(isMobile()&&resultsOpen)toolsOpen=false;ui();});
+menuBtn.addEventListener('click',()=>{menu.hidden=!menu.hidden;menuBtn.setAttribute('aria-expanded',String(!menu.hidden));});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.c2-mas-contenedor')){menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');}});
+$('nwpBtnExpandir').addEventListener('click',()=>{expandResult=!expandResult;if(route!=='mapas'&&expandResult)resultsOpen=true;menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');ui();});
+$('nwpBtnRestablecer').addEventListener('click',()=>{toolsOpen=!isMobile();resultsOpen=false;expandResult=false;autoOpen=true;try{localStorage.removeItem('nwp-pos-tools');localStorage.removeItem('nwp-pos-results');}catch{}
+ for(const p of document.querySelectorAll('.ws-tools,.ws-results')){for(const k of ['top','left','right','bottom','width','height'])p.style.removeProperty(k);p.classList.remove('nwp-gadget-minimized');}
+ menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');ui();});
+$('nwpBtnPeru').addEventListener('click',()=>{const m=currentMap();if(m)try{m.fitBounds([[-18.6,-81.6],[.2,-68.4]],{animate:false,padding:[20,20]});}catch{}
+ else try{window.vmComparador?.encuadrar?.();}catch{}menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');resize();});
+// Open a result only after a station or relevant territorial scope has been selected.
+for(const id of ['estacionSelect','valEstacion','depDepartamento','regDepartamento'])$(id)?.addEventListener('change',()=>setTimeout(checkAuto,80));
+$('mapa')?.addEventListener('click',()=>setTimeout(checkAuto,100));$('valMapa')?.addEventListener('click',()=>setTimeout(checkAuto,100));
+for(const id of ['infoEstacion','valInfo'])if($(id))new MutationObserver(()=>setTimeout(checkAuto,80)).observe($(id),{subtree:true,childList:true,characterData:true});
+if($('cmpAnalisisIntegrado'))new MutationObserver(()=>{if(route==='mapas')resultBtn.disabled=$('cmpAnalisisIntegrado').hidden;}).observe($('cmpAnalisisIntegrado'),{attributes:true,attributeFilter:['hidden']});
+$('paginaValidacion')?.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){remember();setTimeout(()=>{autoOpen=true;resultsOpen=false;ui();checkAuto();},120);}},true);
+window.addEventListener('resize',()=>{const h=document.querySelector('.masthead')?.getBoundingClientRect().height; if(h)document.documentElement.style.setProperty('--nwp-head',Math.ceil(h)+'px');resize();ui();});
+window.addEventListener('hashchange',setRoute,false);
+setRoute();
+window.nwpLienzo={getMapaBase:()=>baseMap,obtenerMapaActivo:currentMap,capturarVista:remember,restablecerLayout:()=>$('nwpBtnRestablecer').click()};
 })();
-
+</script>
+<script id="nwpC2Layout">
+(()=>{'use strict';
+const area=document.getElementById('cmpDisposicion');if(!area||document.getElementById('cmpVistaMapa'))return;
+const wrap=document.createElement('div');wrap.id='cmpVistaMapa';wrap.setAttribute('aria-label','Mapa de comparación meteorológica');
+const analysis=document.getElementById('cmpAnalisisIntegrado');area.insertBefore(wrap,area.firstChild);
+for(const id of ['cmpPaneles','cmpSelectoresCapas','cmpDivisor','cmpLeyenda']){const node=document.getElementById(id);if(node)wrap.append(node);}
+if(analysis)area.append(analysis);
+const vistas=document.getElementById('cmpVistas'),panelLateral=document.querySelector('#paginaMapas .hmap-side-body');
+if(vistas&&panelLateral)panelLateral.prepend(vistas);
+const update=()=>{const sel=document.querySelector('#cmpVistas button.activo')?.dataset.valor;
+const isMultiple=sel==='cuatro';area.classList.toggle('c2-vista-multiple',isMultiple);
+requestAnimationFrame(()=>{try{window.vmComparador?.ajustar?.();}catch{}});
+};
+area.addEventListener('click',e=>{if(e.target.closest('#cmpVerificacionPP button'))setTimeout(update,0);});
+document.getElementById('cmpVistas')?.addEventListener('click',()=>setTimeout(update,40));
+new MutationObserver(update).observe(area,{attributes:true,attributeFilter:['class']});
+if('ResizeObserver'in window)new ResizeObserver(()=>{try{window.vmComparador?.ajustar?.();}catch{}}).observe(wrap);
+update();
+})();
 </script>
 </body>
 </html>
