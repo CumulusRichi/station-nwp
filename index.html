@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>NWP Station · C2 Lienzo inteligente · SENAMHI</title>
+<title>NWP Station · C3 Lienzo integrado · SENAMHI</title>
 <meta content="Pronósticos de modelos atmosféricos, observaciones de estaciones y evaluación de su desempeño. Verificación de modelos · SENAMHI." name="description"/>
 <script src="https://cdn.plot.ly/plotly-3.1.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -1149,33 +1149,219 @@ body.nwp-live #paginaMapas.nwp-cmp-sidebar-hidden .hmap-sidebar{display:none!imp
 @media(prefers-reduced-motion:reduce){.nwp-action,.c2-menu button{transition:none!important}}
 
 </style>
+
+<style id="nwpC3Integrado">
+/* C3: full-height, non-overlapping scientific workspace. No floating windows. */
+:root{--nwp-rail:56px;--nwp-tools-width:244px;--c3-result-height:clamp(220px,36dvh,345px);--c3-map-gap:0px}
+body.nwp-live{overflow:hidden!important;background:var(--canvas)!important}
+body.nwp-live .ws-rail{width:var(--nwp-rail)!important;padding:8px 4px!important;gap:5px!important}
+body.nwp-live .ws-rail-logo,.ws-rail-logo,.ws-rail-bottom,.ws-rail-spacer{display:none!important}
+.ws-rail{width:var(--nwp-rail)!important;padding:8px 4px!important;gap:5px!important}
+.ws-rail a.ws-rail-link{min-height:53px!important;padding:5px 1px!important;gap:3px!important;border-radius:6px!important;font-size:9px!important;letter-spacing:0!important}
+.ws-rail-link .ws-rail-icon{font-size:17px!important}
+.ws-rail a.ws-rail-link[aria-current="page"]{border-color:#619a8150!important;background:#355c4b66!important}
+body{padding-left:var(--nwp-rail)!important}
+body.nwp-live .masthead{left:var(--nwp-rail)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
+body.nwp-live .masthead-bar{min-height:48px!important;padding:6px 17px!important}
+body.nwp-live .marca-plataforma{gap:10px!important}
+body.nwp-live .sello-senamhi{font-size:12px!important;letter-spacing:.12em!important}
+body.nwp-live .marca-separador{height:21px!important}
+body.nwp-live .marca-texto strong{font-size:12px!important}
+body.nwp-live .marca-texto small{font-size:9px!important}
+body.nwp-live .tema-control.tema-boton{min-height:28px!important;width:28px!important;height:28px!important;font-size:17px!important;margin-left:12px!important}
+body.nwp-live #nwpDockbar,#nwpDockbar,#nwpCmpWidget{display:none!important}
+/* Persistent background occupies the stage; data maps remain overlaid in the existing modules. */
+body.nwp-live #nwpPersistentSurface{inset:var(--nwp-head) 0 0 calc(var(--nwp-rail) + var(--nwp-tools-width))!important;box-shadow:none!important}
+body.nwp-live #nwpPersistentSurface:after{display:none!important}
+/* Fixed tools on the LEFT, flush with the map, without borders casting window shadows. */
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools,
+body.nwp-live #paginaValidacion .s-val-ubicacion.ws-core>.s-val-opciones.ws-tools{
+ position:fixed!important;top:var(--nwp-head)!important;bottom:0!important;
+ left:var(--nwp-rail)!important;right:auto!important;width:var(--nwp-tools-width)!important;
+ min-width:0!important;max-width:none!important;max-height:none!important;height:auto!important;
+ border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;
+ background:var(--surface)!important;box-shadow:none!important;backdrop-filter:none!important;
+ overflow-y:auto!important;overflow-x:hidden!important;resize:none!important;z-index:130!important;
+ padding:0!important;margin:0!important;pointer-events:auto;
+}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools-label,
+body.nwp-live .ws-tools .nwp-gadget-head{position:sticky!important;top:0;z-index:6;padding:10px 12px!important;height:36px!important;min-height:36px!important;display:flex!important;align-items:center;justify-content:center;
+ color:var(--ink);background:var(--surface)!important;font-size:10px!important;font-weight:750!important;letter-spacing:.045em!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important;}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools .nwp-gadget-head{display:none!important}
+body.nwp-live .ws-tools :is(.panel-opciones,.panel-pronostico,.r-val-seleccion,.val-ambito,.r-val-filtros,.val-dia-panel){margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--surface)!important;}
+body.nwp-live .ws-tools .panel-opciones summary{padding:9px 11px!important;font-size:10px!important;min-height:32px!important;text-align:left}
+body.nwp-live .ws-tools .panel-opciones .controles{padding:10px!important;gap:8px!important;align-items:stretch!important}
+body.nwp-live .ws-tools .grupo-control{width:100%!important;margin:0!important;gap:3px!important;text-align:left!important}
+body.nwp-live .ws-tools .grupo-control label{font-size:10px!important}
+body.nwp-live .ws-tools :is(select,#estacionSelect,#valEstacion){min-width:0!important;width:100%!important;max-width:100%!important;min-height:29px!important;height:auto;font-size:11px!important;padding:5px 7px!important;border-radius:4px!important}
+body.nwp-live .ws-tools .grupo-pronostico{padding:9px 10px!important;border-top:1px solid var(--line)!important}
+body.nwp-live .ws-tools :is(.titulo-pronostico,.val-etiqueta,.cmp-etiqueta){font-size:9px!important;margin:0 0 5px!important;letter-spacing:.04em!important;text-align:center!important}
+body.nwp-live .ws-tools :is(.modelo-checks,.ciclos-checks,.tipo-pronostico,.selector-variable,.val-tabs){gap:4px!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;margin:0!important}
+body.nwp-live .ws-tools :is(.modelo-check,.ciclo-check,.tipo-pronostico button,.selector-variable button,.val-tabs button,.btn-reset){min-height:27px!important;height:auto!important;font-size:10px!important;padding:5px 7px!important;border-radius:4px!important;line-height:1.25!important;box-shadow:none!important;letter-spacing:0!important}
+body.nwp-live .ws-tools .modelo-check input{margin:0!important}
+body.nwp-live .ws-tools .modelo-checks{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+body.nwp-live .ws-tools .modelo-check{justify-content:center!important;min-width:0!important;text-align:center!important;white-space:normal!important}
+body.nwp-live .ws-tools .btn-reset{width:100%!important;margin:2px 0 0!important}
+/* Actual map starts at the edge of sidebar, no floating title cards. */
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-stage,
+body.nwp-live #paginaValidacion .s-val-ubicacion.ws-core>.ws-map-stage{
+ position:fixed!important;top:var(--nwp-head)!important;left:calc(var(--nwp-rail) + var(--nwp-tools-width))!important;
+ right:0!important;bottom:0!important;width:auto!important;height:auto!important;min-height:0!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
+ overflow:hidden!important;z-index:3!important;pointer-events:none!important;
+}
+body.nwp-live.c3-results-visible :is(#paginaPronosticos,#paginaValidacion) .ws-map-stage,
+body.nwp-live.c3-results-visible #paginaValidacion .s-val-ubicacion.ws-core>.ws-map-stage{bottom:var(--c3-result-height)!important}
+body.nwp-live.c3-results-visible.c3-results-collapsed :is(#paginaPronosticos,#paginaValidacion) .ws-map-stage,
+body.nwp-live.c3-results-visible.c3-results-collapsed #paginaValidacion .s-val-ubicacion.ws-core>.ws-map-stage{bottom:38px!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-head{display:none!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content{inset:0!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content>.panel-mapa{inset:0!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content .panel-mapa :is(#mapa,#valMapa,#depMapa,#regMapa){border:0!important;border-radius:0!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content .panel-mapa>.titulo-panel{display:none!important}
+/* Results are a bottom split region, not a floating modal/card. */
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results{
+ position:fixed!important;z-index:140!important;left:calc(var(--nwp-rail) + var(--nwp-tools-width))!important;
+ right:0!important;top:auto!important;bottom:0!important;height:var(--c3-result-height)!important;
+ width:auto!important;min-width:0!important;max-height:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;resize:none!important;background:var(--surface)!important;
+ overflow:hidden!important;pointer-events:auto!important;
+}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results.c3-result-collapsed{height:38px!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results.c3-result-collapsed .ws-results-body{display:none!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results.nwp-gadget-hidden{display:none!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results-header{min-height:37px!important;height:37px!important;padding:7px 12px!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:var(--surface)!important;cursor:default!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results-header strong{font-size:11px!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results-header small{font-size:10px!important}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results-body{height:calc(100% - 37px)!important;padding:10px!important}
+.c3-result-toggle{margin-left:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);height:24px;min-width:30px;padding:0 6px;font-size:13px;cursor:pointer;border-radius:4px}
+.c3-mobile-toggle{display:none}
+body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-content :is(.mapa-leyenda,.dep-leyenda){left:12px!important;bottom:12px!important;max-width:calc(100% - 24px)!important;border-radius:5px!important;box-shadow:none!important;backdrop-filter:none!important;padding:5px 8px!important;font-size:10px!important}
+/* Validation scope bar: flush at top of MAP column, no card or shadow. */
+body.nwp-live #paginaValidacion>.val-barra{position:fixed!important;top:var(--nwp-head)!important;
+ left:calc(var(--nwp-rail) + var(--nwp-tools-width))!important;right:0!important;
+ width:auto!important;max-width:none!important;min-height:40px!important;height:auto!important;z-index:100!important;
+ margin:0!important;padding:6px 10px!important;gap:8px!important;background:var(--surface)!important;
+ border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;}
+body.nwp-live #paginaValidacion>.val-barra .val-etiqueta{font-size:9px!important;margin-bottom:3px!important}
+body.nwp-live #paginaValidacion>.val-barra .selector-variable button,body.nwp-live #paginaValidacion>.val-barra .val-tabs button{padding:5px 7px!important;min-height:27px!important;height:auto!important;font-size:10px!important;border-radius:4px!important}
+body.nwp-live #paginaValidacion>.val-barra .val-inicializacion{padding-left:8px!important}
+body.nwp-live #paginaValidacion .ws-tools .r-val-filtros{display:flex!important;flex-direction:column!important;padding:6px 9px!important;margin:0!important}
+body.nwp-live #paginaValidacion .ws-tools .r-val-filtros>div{padding:8px 0!important;min-width:0!important;width:100%!important}
+body.nwp-live #paginaValidacion .ws-tools .r-val-filtros button{min-height:28px!important;height:auto!important;max-width:none!important;padding:5px 6px!important;font-size:10px!important;border-radius:3px!important}
+body.nwp-live #paginaValidacion .ws-tools .r-val-filtros .r-val-dias button{min-height:34px!important}
+/* Comparison is the main workspace, with docked inputs and adjacent map. */
+body.nwp-live #paginaMapas.exp-workspace,body.nwp-live #paginaMapas.exp-workspace.c2-cmp-focus,
+body.nwp-live #paginaMapas.exp-workspace.nwp-cmp-max{
+ position:fixed!important;inset:var(--nwp-head) 0 0 var(--nwp-rail)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--canvas)!important;
+ overflow:hidden!important;z-index:35!important;}
+body.nwp-live #paginaMapas .cmp-panel{position:absolute!important;inset:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--canvas)!important;}
+body.nwp-live #paginaMapas .hmap-toolbar{height:0!important;min-height:0!important;padding:0!important;border:0!important;overflow:hidden!important;display:none!important}
+body.nwp-live #paginaMapas .hmap-sidebar{position:absolute!important;top:0!important;bottom:0!important;left:0!important;
+ right:auto!important;width:var(--nwp-tools-width)!important;height:auto!important;max-height:none!important;
+ border:0!important;border-right:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--surface)!important;overflow:hidden!important;z-index:520!important;display:flex!important;flex-direction:column!important;}
+body.nwp-live #paginaMapas .hmap-side-title{position:sticky!important;top:0!important;z-index:5!important;
+ min-height:36px!important;height:36px!important;flex:0 0 36px!important;padding:8px 11px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ font-size:10px!important;letter-spacing:.04em!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;background:var(--surface)!important;}
+body.nwp-live #paginaMapas .hmap-side-body{display:block!important;flex:1!important;padding:8px 10px 12px!important;overflow-y:auto!important;overflow-x:hidden!important;text-align:center!important;}
+body.nwp-live #paginaMapas #cmpDisposicion,body.nwp-live #paginaMapas.nwp-cmp-sidebar-hidden #cmpDisposicion{
+ position:absolute!important;inset:0 0 0 var(--nwp-tools-width)!important;width:auto!important;height:auto!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;pointer-events:auto!important;background:var(--canvas)!important;
+}
+body.nwp-live #paginaMapas #cmpVistaMapa{min-height:240px!important}
+body.nwp-live #paginaMapas #cmpLeyenda{
+ position:absolute!important;left:0!important;right:0!important;bottom:0!important;
+ transform:none!important;width:100%!important;max-width:none!important;margin:0!important;
+ padding:5px 14px 0!important;background:var(--surface)!important;border:0!important;
+ border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;
+}
+body.nwp-live #paginaMapas #cmpLeyenda .cmp-escala-titulo{font-size:9px!important;margin-bottom:4px!important}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis #cmpVistaMapa{height:clamp(270px,58dvh,600px)!important}
+body.nwp-live #paginaMapas #cmpAnalisisIntegrado{padding:12px 15px 24px!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important}
+body.nwp-live #paginaMapas #cmpAnalisisAcciones .cmp-vistas button{min-width:60px!important;min-height:28px!important;padding:5px 10px!important;font-size:11px!important;border-radius:4px!important}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpVistas{gap:4px!important;margin:0 0 8px!important;padding:3px 0 8px!important;flex-wrap:wrap!important;}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpVistas button{min-height:29px!important;padding:5px 7px!important;flex:1 1 0!important;min-width:0!important;max-width:none!important;font-size:10px!important;border-radius:4px!important}
+body.nwp-live #paginaMapas #cmpMes{font-size:9px!important;margin:0 0 5px!important;padding:0!important;letter-spacing:.03em!important}
+body.nwp-live #paginaMapas #cmpFechas{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:0!important;padding:0 0 9px!important;}
+body.nwp-live #paginaMapas #cmpFechas button{aspect-ratio:auto!important;min-height:45px!important;max-height:50px!important;padding:3px 2px!important;gap:0!important;border-radius:3px!important;box-shadow:none!important;}
+body.nwp-live #paginaMapas #cmpFechas strong{font-size:16px!important;line-height:1!important}
+body.nwp-live #paginaMapas #cmpFechas small{font-size:8px!important;line-height:1.1!important}
+body.nwp-live #paginaMapas .cmp-controles{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;padding:9px 0!important;margin:0!important}
+body.nwp-live #paginaMapas .cmp-controles>div{width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
+body.nwp-live #paginaMapas .hmap-sidebar .cmp-etiqueta{font-size:9px!important;margin:0 0 5px!important;text-align:center!important;letter-spacing:.03em!important}
+body.nwp-live #paginaMapas .hmap-sidebar .cmp-opciones{gap:3px!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;}
+body.nwp-live #paginaMapas .hmap-sidebar .cmp-opciones button{
+ width:auto!important;flex:1 1 auto;max-width:100%;min-height:26px!important;padding:4px 6px!important;
+ font-size:10px!important;line-height:1.15!important;border-radius:3px!important;box-shadow:none!important;
+}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpVariables{display:flex!important;flex-direction:column!important;gap:3px!important}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpVariables button{width:100%!important;min-height:26px!important}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpAntelacion{flex-wrap:nowrap!important;gap:3px!important}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpAntelacion button{flex:1 1 0!important;min-width:0!important;padding:4px 2px!important;font-size:9px!important;white-space:normal!important}
+body.nwp-live #paginaMapas .hmap-sidebar #cmpResumen{padding:6px 9px!important;font-size:9px!important}
+body.nwp-live #paginaMapas .hmap-side-body #cmpVistas{display:flex!important;width:100%!important}
+/* Avoid shadows / oversized rounded cards left from the previous visual experiment. */
+body.nwp-live :is(#paginaMapas .hmap-sidebar,#paginaMapas #cmpDisposicion,#paginaMapas .cmp-panel,
+#paginaPronosticos .panel-opciones,#paginaPronosticos .panel-pronostico,#paginaValidacion .r-val-seleccion){box-shadow:none!important;border-radius:0!important;}
+/* Dark mode still uses the existing theme tokens; controls keep native accessibility focus. */
+body.nwp-live :is(button,select):focus-visible{outline:2px solid var(--blue)!important;outline-offset:1px!important}
+@media(max-width:1050px){:root{--nwp-tools-width:220px}}
+@media(max-width:800px){
+ :root{--nwp-rail:0px;--nwp-tools-width:100%;--c3-mobile-h:40px;--c3-result-height:clamp(215px,38dvh,330px)}
+ body.nwp-live.c3-filters-expanded{--c3-mobile-h:clamp(240px,48dvh,440px)}
+ body{padding-left:0!important}
+ body.nwp-live .masthead{left:0!important}
+ body.nwp-live .masthead-bar{min-height:75px!important;padding:7px 10px!important;gap:6px!important}
+ body.nwp-live .masthead .nav{display:flex!important;width:100%!important;gap:3px!important;margin:0!important}
+ body.nwp-live .masthead .nav a{font-size:10px!important;padding:5px 6px!important;flex:1!important;text-align:center!important}
+ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools,
+ body.nwp-live #paginaValidacion .s-val-ubicacion.ws-core>.s-val-opciones.ws-tools,
+ body.nwp-live #paginaMapas .hmap-sidebar{
+  left:0!important;right:0!important;top:var(--nwp-head)!important;bottom:auto!important;width:100%!important;
+  min-width:0!important;max-width:none!important;max-height:var(--c3-mobile-h)!important;
+  height:var(--c3-mobile-h)!important;overflow:hidden!important;border:0!important;border-bottom:1px solid var(--line)!important;
+ }
+ body.nwp-live.c3-filters-expanded :is(#paginaPronosticos,#paginaValidacion) .ws-tools,
+ body.nwp-live.c3-filters-expanded #paginaValidacion .s-val-ubicacion.ws-core>.s-val-opciones.ws-tools,
+ body.nwp-live.c3-filters-expanded #paginaMapas .hmap-sidebar{
+  --c3-mobile-h:clamp(240px,48dvh,440px);overflow-y:auto!important;
+ }
+ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-tools-label,
+ body.nwp-live #paginaMapas .hmap-side-title{height:40px!important;min-height:40px!important;justify-content:space-between!important;padding:8px 12px!important}
+ .c3-mobile-toggle{display:block!important;border:1px solid var(--line);background:var(--accent);color:var(--ink);border-radius:4px;padding:5px 9px;font-size:10px;font-weight:650;cursor:pointer}
+ body.nwp-live #nwpPersistentSurface{inset:calc(var(--nwp-head) + var(--c3-mobile-h)) 0 0 0!important}
+ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-map-stage,
+ body.nwp-live #paginaValidacion .s-val-ubicacion.ws-core>.ws-map-stage{
+  top:calc(var(--nwp-head) + var(--c3-mobile-h))!important;left:0!important;right:0!important;bottom:0!important;
+ }
+ body.nwp-live.c3-results-visible :is(#paginaPronosticos,#paginaValidacion) .ws-map-stage,
+ body.nwp-live.c3-results-visible #paginaValidacion .s-val-ubicacion.ws-core>.ws-map-stage{bottom:var(--c3-result-height)!important}
+ body.nwp-live :is(#paginaPronosticos,#paginaValidacion) .ws-results{left:0!important;right:0!important;bottom:0!important;top:auto!important;height:var(--c3-result-height)!important}
+ body.nwp-live #paginaMapas.exp-workspace{inset:var(--nwp-head) 0 0 0!important}
+ body.nwp-live #paginaMapas .hmap-sidebar{top:0!important}
+ body.nwp-live #paginaMapas #cmpDisposicion,body.nwp-live #paginaMapas.nwp-cmp-sidebar-hidden #cmpDisposicion{
+  inset:var(--c3-mobile-h) 0 0 0!important;width:auto!important;height:auto!important;
+ }
+ body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis #cmpVistaMapa{height:clamp(240px,50dvh,450px)!important}
+ body.nwp-live #paginaValidacion>.val-barra{top:calc(var(--nwp-head) + var(--c3-mobile-h))!important;left:0!important;right:0!important;padding:4px 7px!important;max-height:80px!important;overflow:auto!important}
+ body.nwp-live #paginaValidacion>.val-barra .val-tabs button,body.nwp-live #paginaValidacion>.val-barra .selector-variable button{font-size:9px!important;min-height:26px!important}
+}
+</style>
+
 </head>
 <body>
 
 <div id="nwpPersistentSurface" aria-hidden="true"><div id="nwpPersistentMap"></div><div id="nwpPersistentHint">Mapa base persistente · la información temática cambia según el módulo</div></div>
-<nav id="nwpDockbar" aria-label="Barra de herramientas del espacio de trabajo">
-  <div class="nwp-dock-brand"><span class="nwp-led" aria-hidden="true"></span><span><strong id="nwpDockStatus">Pronósticos</strong><small id="nwpDockDetail">Selecciona una estación en el mapa</small></span></div>
-  <div class="nwp-dock-actions">
-    <button class="nwp-action" id="nwpBtnFiltros" type="button" aria-expanded="false">☷ Filtros</button>
-    <button class="nwp-action" id="nwpBtnAnalisis" type="button" aria-expanded="false">▤ Análisis</button>
-    <div class="c2-mas-contenedor"><button class="nwp-action nwp-mas" id="nwpBtnMas" type="button" aria-controls="nwpMasMenu" aria-expanded="false" aria-label="Más opciones">⋯ <span>Más</span></button>
-      <div id="nwpMasMenu" class="c2-menu" hidden role="group" aria-label="Opciones de visualización">
-        <button type="button" id="nwpBtnExpandir">⛶ Ampliar análisis</button>
-        <button type="button" id="nwpBtnRestablecer">↺ Restablecer vista</button>
-        <button type="button" id="nwpBtnPeru">⌖ Ver todo el Perú</button>
-      </div>
-    </div>
-  </div>
-</nav>
-
-
 <aside class="ws-rail" id="wsRail" aria-label="Navegación del espacio de trabajo">
-<a class="ws-rail-logo" href="#inicio" aria-label="NWP Station: inicio">N</a>
 <a class="ws-rail-link" data-rail-page="inicio" href="#inicio"><span class="ws-rail-icon">⌂</span>Inicio</a>
 <a class="ws-rail-link" data-rail-page="pronosticos" href="#pronosticos"><span class="ws-rail-icon">≋</span>Pronóst.</a>
 <a class="ws-rail-link" data-rail-page="mapas" href="#mapas"><span class="ws-rail-icon">▦</span>Mapas</a>
 <a class="ws-rail-link" data-rail-page="validacion" href="#validacion"><span class="ws-rail-icon">◫</span>Verific.</a>
-<div class="ws-rail-spacer"></div><span class="ws-rail-bottom">NWP · ESTUDIO</span></aside>
+</aside>
 <a class="saltar-contenido" href="#contenidoPrincipal">Ir al contenido</a>
 <header class="masthead"><div class="masthead-bar"><a aria-label="Verificación de modelos, inicio" class="marca-plataforma" href="#inicio"><span class="sello-senamhi">SENAMHI</span><span class="marca-separador"></span><span class="marca-texto"><strong>Verificación de modelos</strong><small>Modelos y observaciones</small></span></a><nav aria-label="Navegación principal" class="nav"><a aria-current="page" class="activo" data-seccion="inicio" href="#inicio">Inicio</a><a data-seccion="pronosticos" href="#pronosticos">Pronósticos</a><a data-seccion="mapas" href="#mapas">Mapas</a><a data-seccion="validacion" href="#validacion">Verificación</a></nav><button aria-label="Activar modo oscuro" aria-pressed="false" class="tema-control tema-boton" id="temaApariencia" type="button">☾</button></div><div class="masthead-scale"></div></header>
 <main class="contenedor" id="contenidoPrincipal" tabindex="-1">
@@ -3484,108 +3670,113 @@ window.vmWorkspace={obtenerVista:()=>sharedView,restablecerVista:()=>{storeView(
 </script>
 
 
+
 <script id="nwpLienzoBehavior">
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const select=(q,scope=document)=>scope?.querySelector(q);
-const nav=$('nwpDockbar'),panelBtn=$('nwpBtnFiltros'),resultBtn=$('nwpBtnAnalisis'),menuBtn=$('nwpBtnMas'),menu=$('nwpMasMenu');
-if(!nav)return;
-let route='inicio',baseMap=null,baseCreated=false,attachedMap=null,lastCamera=null;
-const visitedMaps=new WeakSet();
-let toolsOpen=false,resultsOpen=false,expandResult=false,autoOpen=true;
-const names={pronosticos:['Pronósticos','Selecciona una estación para consultar su pronóstico'],validacion:['Verificación','Selecciona estación, departamento o región'],mapas:['Comparar mapas','Campos meteorológicos y evaluación espacial']};
-try{lastCamera=JSON.parse(localStorage.getItem('nwp-c2-camera')||'null');}catch{}
-function routeNow(){const h=location.hash.slice(1).split('?')[0];return ['pronosticos','validacion','mapas'].includes(h)?h:'inicio'}
-function currentMap(){try{if(route==='pronosticos')return typeof mapa==='object'?mapa:null;
-if(route==='validacion'){
- if(!$('valPorDepartamento')?.hidden)return typeof dep==='object'?dep.mapa:null;
- if(!$('valPorRegion')?.hidden)return typeof reg==='object'?reg.mapa:null;
- return typeof valMapaObj==='object'?valMapaObj:null;}
-if(route==='mapas')return window.vmComparador?.obtenerMapa?.()||null;
-}catch{}return null;}
-function camera(m){try{const c=m.getCenter();return {centro:[c.lat,c.lng],zoom:m.getZoom()};}catch{return null;}}
-function validCamera(v){return Array.isArray(v?.centro)&&v.centro.length===2&&v.centro.every(Number.isFinite)&&Number.isFinite(v.zoom);}
-function saveCamera(v){if(!validCamera(v))return;lastCamera=v;try{localStorage.setItem('nwp-c2-camera',JSON.stringify(v));}catch{}if(baseMap)try{baseMap.setView(v.centro,v.zoom,{animate:false});}catch{}}
-function remember(){saveCamera(camera(currentMap())||window.vmComparador?.obtenerVista?.());}
-function ensureBase(){if(baseCreated||!window.L)return;baseCreated=true;
- const cam=validCamera(lastCamera)?lastCamera:{centro:[-9.3,-75.1],zoom:5};
- try{baseMap=L.map('nwpPersistentMap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false,keyboard:false}).setView(cam.centro,cam.zoom);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,keepBuffer:1}).addTo(baseMap);
- }catch(err){console.warn('No se pudo iniciar mapa base',err);}
-}
-function subscribe(m){if(!m||visitedMaps.has(m))return;visitedMaps.add(m);m.on('moveend zoomend',()=>{if(m===currentMap())remember();});}
-function resize(){requestAnimationFrame(()=>{try{baseMap?.invalidateSize({pan:false});}catch{}try{const m=currentMap();if(m?.getContainer()?.offsetWidth){m.invalidateSize({pan:false});subscribe(m);}}catch{}
- try{window.vmComparador?.ajustar?.();}catch{}
- for(const el of document.querySelectorAll('.pagina:not([hidden]) .js-plotly-plot'))if(el.offsetWidth&&el.data&&window.Plotly){try{Plotly.Plots.resize(el)?.catch?.(()=>{});}catch{}}
- });}
-function currentScope(){if(route==='pronosticos')return select('#paginaPronosticos .ws-workspace');
- if(route==='validacion')return [...document.querySelectorAll('#paginaValidacion [id^="valPor"]')].find(x=>!x.hidden)||null;return null;}
-function isMobile(){return innerWidth<=800;}
-function targetPanels(){const scope=currentScope();return {tools:select('.ws-tools',scope),results:select('.ws-results',scope)};}
-function annotatePanel(p,kind){if(!p)return;const title=kind==='tools'?'Filtros del módulo':'Análisis y resultados';
- p.classList.add('c2-docked');p.setAttribute('aria-label',title);
- const header=kind==='tools'?p.querySelector('.ws-tools-label'):p.querySelector('.ws-results-header');
- if(header&&kind==='tools')header.textContent='FILTROS · '+(route==='pronosticos'?'PRONÓSTICOS':'VERIFICACIÓN');
- if(header&&kind==='results')header.style.cursor='default';
-}
-function ui(){const {tools,results}=targetPanels();
- document.body.classList.toggle('c2-tools-open',toolsOpen);
- document.body.classList.toggle('c2-results-open',resultsOpen);
- document.body.classList.toggle('c2-expand',expandResult);
- panelBtn.disabled=route==='inicio';resultBtn.disabled=route==='inicio'||(route==='mapas'&&$('cmpAnalisisIntegrado')?.hidden===true);
- if(route==='mapas'){
-   $('paginaMapas')?.classList.toggle('nwp-cmp-sidebar-hidden',!toolsOpen);
-   $('paginaMapas')?.classList.toggle('c2-cmp-focus',expandResult);
+const query=q=>document.querySelector(q);
+let route='inicio',mapBase=null,mapCreated=false,cameraShared=null,knownActive=null;
+const observedMaps=new WeakSet();
+try{const stored=JSON.parse(localStorage.getItem('nwp-c3-camera')||localStorage.getItem('nwp-c2-camera')||'null');if(valid(stored))cameraShared=stored;}catch{}
+function valid(v){return !!(v&&Array.isArray(v.centro)&&v.centro.length===2&&v.centro.every(Number.isFinite)&&Number.isFinite(v.zoom));}
+function actualRoute(){const h=location.hash.slice(1).split('?')[0];return ['pronosticos','validacion','mapas'].includes(h)?h:'inicio';}
+function activeValidation(){return Array.from(document.querySelectorAll('#paginaValidacion [id^="valPor"]')).find(n=>!n.hidden&&n.matches('#valPorEstacion,#valPorDepartamento,#valPorRegion'))||null;}
+function currentScope(){return route==='pronosticos'?query('#paginaPronosticos .ws-workspace'):route==='validacion'?activeValidation():null;}
+function currentMap(){try{
+ if(route==='pronosticos')return typeof mapa==='object'?mapa:null;
+ if(route==='validacion'){
+  if(!$('valPorDepartamento')?.hidden)return typeof dep==='object'?dep.mapa:null;
+  if(!$('valPorRegion')?.hidden)return typeof reg==='object'?reg.mapa:null;
+  return typeof valMapaObj==='object'?valMapaObj:null;
  }
- for(const p of document.querySelectorAll('#paginaPronosticos .ws-tools,#paginaValidacion .ws-tools'))p.classList.add('nwp-gadget-hidden');
+ if(route==='mapas')return window.vmComparador?.obtenerMapa?.()||null;
+}catch{}return null;}
+function viewOf(m){try{const pos=m.getCenter();return {centro:[pos.lat,pos.lng],zoom:m.getZoom()};}catch{return null;}}
+function saveCamera(v){if(!valid(v))return;cameraShared=v;
+ try{localStorage.setItem('nwp-c3-camera',JSON.stringify(v));}catch{}
+ try{mapBase?.setView(v.centro,v.zoom,{animate:false});}catch{}
+}
+function remember(){saveCamera(viewOf(currentMap())||window.vmComparador?.obtenerVista?.());}
+function subscribe(m){if(!m||observedMaps.has(m))return;observedMaps.add(m);m.on('moveend zoomend',()=>{if(m===currentMap())remember();});}
+function makeBase(){if(mapCreated||!window.L)return;mapCreated=true;
+ const cam=cameraShared||{centro:[-9.3,-75.1],zoom:5};
+ try{mapBase=L.map('nwpPersistentMap',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false,keyboard:false}).setView(cam.centro,cam.zoom);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,keepBuffer:1}).addTo(mapBase);
+ }catch(e){console.warn('Mapa base',e);}
+}
+function resize(){requestAnimationFrame(()=>{
+ try{mapBase?.invalidateSize({pan:false});}catch{}
+ const m=currentMap();try{if(m?.getContainer()?.offsetWidth){m.invalidateSize({pan:false});subscribe(m);}}catch{}
+ try{window.vmComparador?.ajustar?.();}catch{}
+ for(const el of document.querySelectorAll('.pagina:not([hidden]) .js-plotly-plot'))if(el.offsetWidth&&el.data&&window.Plotly?.Plots?.resize){try{Plotly.Plots.resize(el)?.catch?.(()=>{});}catch{}}
+ });}
+function selected(){
+ if(route==='pronosticos')return !!$('estacionSelect')?.value&&!/seleccione/i.test($('estacionSelect')?.selectedOptions?.[0]?.textContent||'');
+ if(route==='validacion'){
+  if(!$('valPorEstacion')?.hidden)return !!$('valEstacion')?.value&&!/seleccione/i.test($('valEstacion')?.selectedOptions?.[0]?.textContent||'');
+  return true;
+ }
+ return false;
+}
+let userCollapsed=false;
+function updateResults(force){
+ const scope=currentScope(),pane=scope?.querySelector('.ws-results');
+ if(route==='inicio'||route==='mapas'){document.body.classList.remove('c3-results-visible');return;}
+ const has=selected();
  for(const p of document.querySelectorAll('#paginaPronosticos .ws-results,#paginaValidacion .ws-results'))p.classList.add('nwp-gadget-hidden');
- if(tools){annotatePanel(tools,'tools');tools.classList.toggle('nwp-gadget-hidden',!toolsOpen);tools.classList.remove('nwp-gadget-minimized');}
- if(results){annotatePanel(results,'results');results.classList.toggle('nwp-gadget-hidden',!resultsOpen);results.classList.remove('nwp-gadget-minimized');}
- panelBtn.setAttribute('aria-expanded',String(toolsOpen));panelBtn.setAttribute('aria-pressed',String(toolsOpen));
- resultBtn.setAttribute('aria-expanded',String(resultsOpen));resultBtn.setAttribute('aria-pressed',String(resultsOpen));
- if(route==='mapas')resultBtn.title='Ir a FSS y MODE debajo de los mapas comparados';else resultBtn.removeAttribute('title');
+ if(pane){pane.classList.toggle('nwp-gadget-hidden',!has);pane.classList.toggle('c3-result-collapsed',userCollapsed);}
+ document.body.classList.toggle('c3-results-visible',has);
+ if(has&&force){document.body.classList.remove('c3-filters-expanded');}
  resize();
 }
-function showResults(){if(route==='mapas'||route==='inicio')return;resultsOpen=true;if(isMobile())toolsOpen=false;ui();}
-function dataSelected(){if(route==='pronosticos')return !!$('estacionSelect')?.value && !/seleccione/i.test($('estacionSelect')?.selectedOptions?.[0]?.textContent||'');
- if(route==='validacion'){
- if(!$('valPorEstacion')?.hidden)return !!$('valEstacion')?.value && !/seleccione/i.test($('valEstacion')?.selectedOptions?.[0]?.textContent||'');
- return true; // Territorial analysis has a valid selection by default.
- }return false;}
-function checkAuto(){if(!autoOpen||resultsOpen||route==='inicio'||route==='mapas')return;
- if(dataSelected())showResults();}
-function setRoute(){const previous=route;if(previous!=='inicio')remember();route=routeNow();const live=route!=='inicio';
- document.body.classList.toggle('nwp-live',live);document.body.classList.toggle('nwp-maps',route==='mapas');
- const [title,subtitle]=names[route]||['Inicio',''];$('nwpDockStatus').textContent=title;$('nwpDockDetail').textContent=subtitle;
- const header=document.querySelector('.masthead');if(header)document.documentElement.style.setProperty('--nwp-head',Math.ceil(header.getBoundingClientRect().height)+'px');
- if(live)ensureBase();toolsOpen=!isMobile();resultsOpen=false;expandResult=false;autoOpen=true;
- // The original scientific modules retain their own map layers and initializers.
- const hash=route;let tries=0;const poll=()=>{if(route!==hash)return;const m=currentMap();if(m){subscribe(m);const cam=lastCamera;if(validCamera(cam)&&attachedMap!==m){try{m.setView(cam.centro,cam.zoom,{animate:false});}catch{}}attachedMap=m;resize();}else if(tries++<14)setTimeout(poll,180);};
- setTimeout(poll,35);setTimeout(()=>{if(route===hash){ui();checkAuto();}},70);ui();
+function bindResultHeaders(){
+ for(const pane of document.querySelectorAll('#paginaPronosticos .ws-results,#paginaValidacion .ws-results')){
+  const head=pane.querySelector('.ws-results-header');if(!head||head.querySelector('.c3-result-toggle'))continue;
+  const b=document.createElement('button');b.type='button';b.className='c3-result-toggle';b.textContent='▾';b.title='Contraer o ampliar el análisis';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded','true');
+  head.append(b);b.addEventListener('click',()=>{userCollapsed=!userCollapsed;document.body.classList.toggle('c3-results-collapsed',userCollapsed);for(const e of document.querySelectorAll('.ws-results'))e.classList.toggle('c3-result-collapsed',userCollapsed);
+    for(const n of document.querySelectorAll('.c3-result-toggle')){n.textContent=userCollapsed?'▴':'▾';n.setAttribute('aria-expanded',String(!userCollapsed));}resize();});
+ }
 }
-panelBtn.addEventListener('click',()=>{toolsOpen=!toolsOpen;if(isMobile()&&toolsOpen)resultsOpen=false;ui();});
-resultBtn.addEventListener('click',()=>{if(route==='mapas'){const a=$('cmpAnalisisIntegrado');if(!a?.hidden){a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}return;}resultsOpen=!resultsOpen;autoOpen=false;if(isMobile()&&resultsOpen)toolsOpen=false;ui();});
-menuBtn.addEventListener('click',()=>{menu.hidden=!menu.hidden;menuBtn.setAttribute('aria-expanded',String(!menu.hidden));});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.c2-mas-contenedor')){menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');}});
-$('nwpBtnExpandir').addEventListener('click',()=>{expandResult=!expandResult;if(route!=='mapas'&&expandResult)resultsOpen=true;menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');ui();});
-$('nwpBtnRestablecer').addEventListener('click',()=>{toolsOpen=!isMobile();resultsOpen=false;expandResult=false;autoOpen=true;try{localStorage.removeItem('nwp-pos-tools');localStorage.removeItem('nwp-pos-results');}catch{}
- for(const p of document.querySelectorAll('.ws-tools,.ws-results')){for(const k of ['top','left','right','bottom','width','height'])p.style.removeProperty(k);p.classList.remove('nwp-gadget-minimized');}
- menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');ui();});
-$('nwpBtnPeru').addEventListener('click',()=>{const m=currentMap();if(m)try{m.fitBounds([[-18.6,-81.6],[.2,-68.4]],{animate:false,padding:[20,20]});}catch{}
- else try{window.vmComparador?.encuadrar?.();}catch{}menu.hidden=true;menuBtn.setAttribute('aria-expanded','false');resize();});
-// Open a result only after a station or relevant territorial scope has been selected.
-for(const id of ['estacionSelect','valEstacion','depDepartamento','regDepartamento'])$(id)?.addEventListener('change',()=>setTimeout(checkAuto,80));
-$('mapa')?.addEventListener('click',()=>setTimeout(checkAuto,100));$('valMapa')?.addEventListener('click',()=>setTimeout(checkAuto,100));
-for(const id of ['infoEstacion','valInfo'])if($(id))new MutationObserver(()=>setTimeout(checkAuto,80)).observe($(id),{subtree:true,childList:true,characterData:true});
-if($('cmpAnalisisIntegrado'))new MutationObserver(()=>{if(route==='mapas')resultBtn.disabled=$('cmpAnalisisIntegrado').hidden;}).observe($('cmpAnalisisIntegrado'),{attributes:true,attributeFilter:['hidden']});
-$('paginaValidacion')?.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){remember();setTimeout(()=>{autoOpen=true;resultsOpen=false;ui();checkAuto();},120);}},true);
-window.addEventListener('resize',()=>{const h=document.querySelector('.masthead')?.getBoundingClientRect().height; if(h)document.documentElement.style.setProperty('--nwp-head',Math.ceil(h)+'px');resize();ui();});
-window.addEventListener('hashchange',setRoute,false);
-setRoute();
-window.nwpLienzo={getMapaBase:()=>baseMap,obtenerMapaActivo:currentMap,capturarVista:remember,restablecerLayout:()=>$('nwpBtnRestablecer').click()};
+function bindMobileFilters(){
+ const sections=[...document.querySelectorAll('#paginaPronosticos .ws-tools,#paginaValidacion .ws-tools,#paginaMapas .hmap-sidebar')];
+ for(const panel of sections){
+  const title=panel.querySelector('.ws-tools-label,.hmap-side-title');if(!title||title.querySelector('.c3-mobile-toggle'))continue;
+  const b=document.createElement('button');b.type='button';b.className='c3-mobile-toggle';b.textContent='Parámetros  ▾';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Mostrar u ocultar parámetros');
+  title.append(b);b.addEventListener('click',()=>{const isExpanded=!document.body.classList.contains('c3-filters-expanded');document.body.classList.toggle('c3-filters-expanded',isExpanded);
+   document.querySelectorAll('.c3-mobile-toggle').forEach(x=>{x.textContent=isExpanded?'Ocultar  ▴':'Parámetros  ▾';x.setAttribute('aria-expanded',String(isExpanded));});resize();});
+ }
+}
+function activateRoute(){
+ if(route!=='inicio')remember();route=actualRoute();const live=route!=='inicio';
+ document.body.classList.toggle('nwp-live',live);document.body.classList.toggle('nwp-maps',route==='mapas');
+ document.body.classList.remove('c3-filters-expanded','c3-results-collapsed');
+ document.querySelectorAll('.c3-mobile-toggle').forEach(x=>{x.textContent='Parámetros  ▾';x.setAttribute('aria-expanded','false');});
+ const header=query('.masthead');if(header)document.documentElement.style.setProperty('--nwp-head',Math.ceil(header.getBoundingClientRect().height)+'px');
+ if(live)makeBase();userCollapsed=false;
+ for(const p of document.querySelectorAll('.ws-tools')){p.classList.remove('nwp-gadget-hidden','nwp-gadget-minimized');p.style.removeProperty('width');p.style.removeProperty('height');}
+ for(const p of document.querySelectorAll('.ws-results'))p.classList.remove('c3-result-collapsed');
+ document.querySelectorAll('.c3-result-toggle').forEach(x=>{x.textContent='▾';x.setAttribute('aria-expanded','true');});
+ let token=route;
+ for(const delay of [60,240,600,1200,2400])setTimeout(()=>{if(route!==token)return;const m=currentMap();if(m){if(m!==knownActive){
+  if(valid(cameraShared))try{m.setView(cameraShared.centro,cameraShared.zoom,{animate:false});}catch{}
+  knownActive=m;
+ }subscribe(m);}
+ resize();updateResults(false);
+ },delay);
+ updateResults(false);
+}
+for(const id of ['estacionSelect','valEstacion','depDepartamento','regDepartamento'])$(id)?.addEventListener('change',()=>setTimeout(()=>updateResults(true),75));
+$('mapa')?.addEventListener('click',()=>setTimeout(()=>updateResults(true),80));
+$('valMapa')?.addEventListener('click',()=>setTimeout(()=>updateResults(true),80));
+for(const id of ['infoEstacion','valInfo'])if($(id))new MutationObserver(()=>setTimeout(()=>updateResults(true),90)).observe($(id),{subtree:true,childList:true,characterData:true});
+$('paginaValidacion')?.addEventListener('click',e=>{if(e.target.closest('[data-val-tab]')){remember();userCollapsed=false;setTimeout(()=>{resize();updateResults(false);},140);}},true);
+window.addEventListener('resize',()=>{const h=query('.masthead')?.getBoundingClientRect().height;if(h)document.documentElement.style.setProperty('--nwp-head',Math.ceil(h)+'px');resize();});
+window.addEventListener('hashchange',activateRoute);
+bindResultHeaders();bindMobileFilters();activateRoute();
+window.nwpLienzo={getMapaBase:()=>mapBase,obtenerMapaActivo:currentMap,capturarVista:remember,restablecerLayout:()=>{userCollapsed=false;document.body.classList.remove('c3-filters-expanded');updateResults(false);resize();}};
 })();
 </script>
+
 <script id="nwpC2Layout">
 (()=>{'use strict';
 const area=document.getElementById('cmpDisposicion');if(!area||document.getElementById('cmpVistaMapa'))return;
