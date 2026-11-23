@@ -1,785 +1,6 @@
 {
-  "actualizacion": "2026-11-23T21:56:16Z",
+  "actualizacion": "2026-11-23T23:22:26Z",
   "ciclos": {
-    "2026110700": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf1_cn": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_cusco": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_lima": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens01": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens02": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens03": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens04": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens05": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens06": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens07": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens08": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026110712": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026110800": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf1_cn": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_cusco": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_lima": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens01": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens02": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens03": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens04": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens05": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens06": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens07": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens08": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026110812": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026110900": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf1_cn": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_cusco": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_lima": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens01": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens02": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens03": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens04": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens05": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens06": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens07": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens08": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026110912": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026111000": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf1_cn": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_cusco": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_lima": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens01": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens02": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens03": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens04": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens05": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens06": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens07": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens08": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026111012": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026111100": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf1_cn": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_cusco": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_lima": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens01": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens02": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens03": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens04": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens05": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens06": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens07": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens08": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026111112": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026111200": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_eqm": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta22_scal": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "mpas15": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf1_cn": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_cusco": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf2_lima": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens01": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens02": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens03": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens04": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens05": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens06": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens07": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf8_ens08": [
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
-    "2026111212": {
-      "ecmwf": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "eta5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "gfs": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ],
-      "wrf5": [
-        "t2m",
-        "pp6h",
-        "tmax",
-        "tmin",
-        "pp24h"
-      ]
-    },
     "2026111300": {
       "ecmwf": [
         "t2m",
@@ -1381,6 +602,757 @@
     },
     "2026111712": {
       "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026111800": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens01": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens02": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens03": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens04": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens05": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens06": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens07": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens08": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026111812": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026111900": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens01": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens02": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens03": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens04": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens05": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens06": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens07": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens08": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026111912": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112000": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens01": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens02": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens03": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens04": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens05": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens06": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens07": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens08": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112012": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112100": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens01": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens02": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens03": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens04": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens05": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens06": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens07": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens08": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112112": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112200": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens01": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens02": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens03": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens04": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens05": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens06": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens07": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf8_ens08": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112212": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026112300": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_eqm": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "gfs": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
         "t2m",
         "pp6h",
         "tmax",
