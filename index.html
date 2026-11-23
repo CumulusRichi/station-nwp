@@ -1163,11 +1163,11 @@ body.nwp-live .ws-rail-logo,.ws-rail-logo,.ws-rail-bottom,.ws-rail-spacer{displa
 body{padding-left:var(--nwp-rail)!important}
 body.nwp-live .masthead{left:var(--nwp-rail)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important}
 body.nwp-live .masthead-bar{min-height:48px!important;padding:6px 17px!important}
-body.nwp-live .marca-plataforma{gap:10px!important}
-body.nwp-live .sello-senamhi{font-size:12px!important;letter-spacing:.12em!important}
-body.nwp-live .marca-separador{height:21px!important}
-body.nwp-live .marca-texto strong{font-size:12px!important}
-body.nwp-live .marca-texto small{font-size:9px!important}
+
+
+
+
+
 body.nwp-live .tema-control.tema-boton{min-height:28px!important;width:28px!important;height:28px!important;font-size:17px!important;margin-left:12px!important}
 body.nwp-live #nwpDockbar,#nwpDockbar,#nwpCmpWidget{display:none!important}
 /* Persistent background occupies the stage; data maps remain overlaid in the existing modules. */
@@ -1459,7 +1459,24 @@ body.nwp-live #paginaMapas #cmpLeyenda :is(.cmp-escala-lluvia,.cmp-escala-temper
 body.nwp-live #paginaMapas #cmpLeyenda .cmp-escala-titulo{margin:0 0 2px!important;line-height:1.1}
 body.nwp-live #paginaMapas #cmpLeyenda :is(.cmp-marcas-lluvia,.cmp-marcas-temperatura){height:17px;margin-top:1px}
 body.nwp-live #paginaMapas #cmpLeyenda :is(.cmp-marcas-lluvia,.cmp-marcas-temperatura) span{font-size:11px!important;line-height:1.1;color:var(--ink)!important;font-weight:650;font-variant-numeric:tabular-nums}
-</style></head>
+</style>
+<style id="ajustes-verificacion-mapas">
+/* Territorial scale: centered over the map; explanation stays in the tools. */
+body.nwp-live #paginaValidacion .ws-map-content .dep-leyenda{left:50%!important;right:auto!important;bottom:12px!important;transform:translateX(-50%);width:min(720px,calc(100% - 24px));max-width:calc(100% - 24px)!important;padding:5px 14px!important;background:var(--surface)!important}
+body.nwp-live #paginaValidacion .dep-leyenda .territorio-escala{max-width:none;width:100%}
+.territorio-indicador-nota{margin:9px 0 4px;padding:7px 5px;font:11px/1.5 var(--font);color:var(--muted);text-align:center}
+/* Multiple maps and swipe comparison share the same analysis split. */
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis.c2-vista-multiple #cmpVistaMapa{height:50%!important}
+body.nwp-live #paginaMapas #cmpDisposicion.c2-con-analisis.c2-vista-multiple.c4-expanded #cmpVistaMapa{height:24%!important}
+body.analysis-full.nwp-live #paginaMapas #cmpDisposicion.c4-expanded #cmpVistaMapa{display:none!important}
+body #paginaMapas #cmpSelectoresCapas select,body #paginaMapas #cmpSelectoresCapas :is(option,optgroup){text-align:center!important;text-align-last:center!important;font-size:11px!important}
+#paginaMapas #cmpAnalisisAcciones .analisis-titulo-compacto{margin:0 auto 0 0;font:700 15px/1.25 var(--font);color:var(--ink)}
+body.nwp-live #paginaMapas #cmpAnalisisContenido{padding-top:0!important}
+#paginaMapas #cmpAnalisisContenido>section>:is(.fss-subtitulo,.fss-nota):first-child{margin-top:0}
+/* Keep masthead geometry identical to the home page across routes. */
+
+</style>
+</head>
 <body>
 
 
@@ -1739,7 +1756,7 @@ if(!entrada){const n=document.createElement('div');n.className='hmap-sin-datos';
 const pintar=valores=>{const v=valores[0];if(!valido(v)||!pasaFiltroVisible(v,variableActual))return null;return escala.find(([a,b])=>v>=a&&v<b)?.[2]||null;};const capa=new GeoRasterLayer({georaster:raster,opacity:.88,resolution:64,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,resampleMethod:'nearest',pixelValuesToColorFn:pintar});capa.addTo(mapa);Object.assign(visores.get('panel'+i),{capa,pintar});visor.consultar=e=>{const p=Number(raster.projection)===3857?L.CRS.EPSG3857.project(e.latlng):{x:e.latlng.lng,y:e.latlng.lat},fila=Math.floor((raster.ymax-p.y)/raster.pixelHeight),col=Math.floor((p.x-raster.xmin)/raster.pixelWidth);let valor='Sin datos en esta ubicación';if(fila>=0&&fila<raster.height&&col>=0&&col<raster.width){const v=raster.values[0][fila][col];if(valido(v))valor=`<strong>${v.toFixed(variableActual==='pp24h'?2:1)} ${unidad}</strong>`;}L.popup().setLatLng(e.latlng).setContent(valor).openOn(mapa);};mapa.on("click",visor.consultar);
 }catch(error){if(!vigente()||error.name==='AbortError')return;const v=visores.get('panel'+i);if(v){div.parentElement.querySelector('.hmap-sin-datos')?.remove();const aviso=document.createElement('div');aviso.className='hmap-sin-datos';aviso.textContent='No se pudo cargar '+titulo+'. '+error.message;div.parentElement.append(aviso);}else vacio(div,'No se pudo cargar '+titulo,error.message);}}
 function actualizar(foco){
-if(vistaMapas!=='comparacion'||variable!=='pp24h')analisisPP='ninguno';
+if(variable!=='pp24h')analisisPP='ninguno';
 if(!esVerificacionPP()&&!document.getElementById('cmpDisposicion').classList.contains('hmap-fss')&&document.getElementById('cmpDisposicion').classList.contains('hmap-cuatro')===(vistaMapas==='cuatro')&&visores.size===cantidadCapas){
   actualizarVistasFss();prepararFiltroVisible();controles();
   document.getElementById('cmpSelectoresCapas').replaceChildren();selectoresCapas();datosContexto();
@@ -1791,14 +1808,14 @@ for(const b of document.querySelectorAll('#cmpVistas button')){
 for(const b of document.querySelectorAll('#cmpVerificacionPP button')){
  const activo=b.dataset.valor===analisisPP;
  b.classList.toggle('activo',activo);b.setAttribute('aria-pressed',String(activo));
- b.disabled=variable!=='pp24h'||vistaMapas!=='comparacion';
- b.title=b.disabled?'Disponible únicamente en Comparación de precipitación 24 h':b.dataset.valor==='mode'?'Verificación por objetos de lluvia':'Fractions Skill Score';
+ b.disabled=false;
+ b.title=(b.dataset.valor==='mode'?'Verificación por objetos de lluvia':'Fractions Skill Score')+' · Precipitación de 24 h';
 }
 }
 function actualizarAnalisisPP(){
  const root=document.getElementById('cmpAnalisisIntegrado'),out=document.getElementById('cmpAnalisisContenido');
  if(!root||!out)return;
- if(vistaMapas!=='comparacion'||variable!=='pp24h')analisisPP='ninguno';
+ if(variable!=='pp24h')analisisPP='ninguno';
  root.hidden=analisisPP==='ninguno';
  document.getElementById('cmpDisposicion').classList.toggle('c2-con-analisis',!root.hidden);
  if(root.hidden){analisisPP='ninguno';root.classList.remove('c2-activo');}
@@ -1964,9 +1981,10 @@ function abrir(){if(pagina.hidden){analisisPP='ninguno';actualizarAnalisisPP();r
 function crearGrupoAnalisis(){
  const grupo=document.createElement('div');grupo.id='cmpVerificacionPP';grupo.className='cmp-vistas';grupo.setAttribute('role','group');grupo.setAttribute('aria-label','Evaluación de precipitación');
  for(const [valor,texto] of [['fss','FSS'],['mode','MODE']])grupo.append(boton(texto,valor,false,()=>{
-   if(vistaMapas!=='comparacion'||variable!=='pp24h')return;
+   const cambiarVariable=variable!=='pp24h';
+   if(cambiarVariable)variable='pp24h';
    analisisPP=analisisPP===valor?'ninguno':valor;
-   actualizarAnalisisPP();requestAnimationFrame(ajustarVisores);
+   if(cambiarVariable)actualizar();else actualizarAnalisisPP();requestAnimationFrame(ajustarVisores);
  }));
  return grupo;
 }
@@ -3243,6 +3261,11 @@ const estilo=f=>{const clave=depClave(depNombre(f)),media=depResumen(dep.grupos.
 if(!dep.capa){dep.capa=L.geoJSON(dep.geo,{style:estilo,onEachFeature:(f,capa)=>{capa.bindTooltip("");capa.on("click",()=>{dep.seleccion=depClave(depNombre(f));document.dispatchEvent(new Event("territorioSeleccionado"));depActualizarVista();irAResultado(prefijo+"Tabla");});}}).addTo(dep.mapa);limitarMapaPeru(dep.mapa);encuadreNacional(dep.mapa);}else dep.capa.setStyle(estilo);
 dep.capa.eachLayer(capa=>{const nombre=depNombre(capa.feature),r=depResumen(dep.grupos.get(depClave(nombre))?.modelos.get(dep.modelo)||[],dep.metrica);capa.setTooltipContent(`<strong>${escaparHTML(nombre)}</strong><br>${MODELOS_VALIDACION[dep.modelo].nombre} · ${depEtiquetas[dep.metrica]}: ${depFormatear(r.media)}<br>Promedio de ${r.n} estaciones`);});
 ui.getElementById("depLeyenda").innerHTML=leyendaEscalaTerritorial(escala,depEtiquetas[dep.metrica],depUnidad());
+const leyenda=ui.getElementById("depLeyenda"),explicacion=leyenda.querySelector('.territorio-unidad');
+let nota=ui.getElementById('depIndicadorNota');
+if(!nota){nota=document.createElement('p');nota.id=prefijo+'IndicadorNota';nota.className='territorio-indicador-nota';ui.getElementById('depHorizonte').after(nota);}
+nota.textContent=explicacion?.textContent||'';
+explicacion?.remove();
 ui.getElementById("depTituloMapa").innerHTML=`${MODELOS_VALIDACION[dep.modelo].nombre} · ${depEtiquetas[dep.metrica]}<small>Promedio entre estaciones · ${nombreDia(dep.horizonte)} · ${val.ciclo}Z</small>`;
 }
 
@@ -3791,8 +3814,26 @@ if('ResizeObserver'in window)new ResizeObserver(()=>{try{window.vmComparador?.aj
 update();
 })();
 </script>
+
+<script id="ajustes-titulos-analisis">
+(()=>{
+ const acciones=document.getElementById('cmpAnalisisAcciones');
+ const contenido=document.getElementById('cmpAnalisisContenido');
+ const titulo=document.createElement('h2');titulo.className='analisis-titulo-compacto';acciones.prepend(titulo);
+ function actualizarTitulo(){
+  const panel=[...contenido.children].find(n=>!n.hidden);
+  const h=panel?.querySelector('h2');
+  const texto=h?.textContent||'';
+  if(titulo.textContent!==texto)titulo.textContent=texto;
+  if(h&&!h.hidden)h.hidden=true;
+ }
+ new MutationObserver(actualizarTitulo).observe(contenido,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+ actualizarTitulo();
+})();
+</script>
 </body>
 </html>
+
 
 
 
