@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-11-25T11:47:24Z",
+  "actualizacion": "2026-11-25T15:48:37Z",
   "ciclos": {
     "2026111500": {
       "ecmwf": [
@@ -1293,12 +1293,26 @@
       ]
     },
     "2026112500": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "eta22_eqm": [
         "tmax",
         "tmin",
         "pp24h"
       ],
       "eta22_scal": [
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
         "tmax",
         "tmin",
         "pp24h"
@@ -1310,7 +1324,28 @@
         "tmin",
         "pp24h"
       ],
+      "mpas15": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
         "t2m",
         "pp6h",
         "tmax",
