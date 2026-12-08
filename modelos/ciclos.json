@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-12-07T21:55:18Z",
+  "actualizacion": "2026-12-08T04:56:07Z",
   "ciclos": {
     "2026113000": {
       "ecmwf": [
@@ -989,6 +989,20 @@
       ]
     },
     "2026120712": {
+      "ecmwf": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "gfs": [
         "t2m",
         "pp6h",
