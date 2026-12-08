@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-12-08T15:48:06Z",
+  "actualizacion": "2026-12-08T21:56:36Z",
   "ciclos": {
     "2026113000": {
       "ecmwf": [
@@ -1098,6 +1098,22 @@
         "pp24h"
       ],
       "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ]
+    },
+    "2026120812": {
+      "gfs": [
         "t2m",
         "pp6h",
         "tmax",
