@@ -1,5 +1,5 @@
 {
-  "actualizacion": "2026-12-11T11:46:32Z",
+  "actualizacion": "2026-12-11T15:47:08Z",
   "ciclos": {
     "2026120100": {
       "ecmwf": [
@@ -1378,6 +1378,13 @@
         "tmin",
         "pp24h"
       ],
+      "eta5": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "gfs": [
         "t2m",
         "pp6h",
@@ -1385,7 +1392,21 @@
         "tmin",
         "pp24h"
       ],
+      "wrf1_cn": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
       "wrf2_cusco": [
+        "t2m",
+        "pp6h",
+        "tmax",
+        "tmin",
+        "pp24h"
+      ],
+      "wrf2_lima": [
         "t2m",
         "pp6h",
         "tmax",
